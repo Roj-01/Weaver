@@ -6,7 +6,7 @@ turns the entity-join and chat hooks into real actions. This page lists what
 changed and how to upgrade a 2.0-era mod.
 
 The current versions are `WeaverApi.VERSION = "2.1.0"`,
-`WeaverGameApi.VERSION = "26.3"`, and project version `2.3.2`.
+`WeaverGameApi.VERSION = "26.3"`, and project version `2.3.3`.
 
 ## What changed
 

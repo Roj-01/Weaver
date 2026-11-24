@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "id": "crashtest",
+  "name": "Weaver safe mode test",
+  "version": "1.0.0",
+  "mainClass": "net.weaver.crashtest.CrashTestMod",
+  "minecraft": "26.3",
+  "side": "both",
+  "mixins": [
+    "crashtest.mixins.json"
+  ]
+}

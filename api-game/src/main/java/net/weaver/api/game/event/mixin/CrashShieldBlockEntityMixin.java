@@ -18,6 +18,25 @@ public abstract class CrashShieldBlockEntityMixin {
             target = "Lnet/minecraft/world/level/block/entity/BlockEntityTicker;tick(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/BlockEntity;)V"))
     private void weaver$guardBlockEntity(BlockEntityTicker<BlockEntity> ticker, Level level, BlockPos pos,
             BlockState state, BlockEntity blockEntity, Operation<Void> original) {
+        if (net.weaver.api.profile.ModProfiler.active) {
+            long nested = net.weaver.api.profile.ModProfiler.nested();
+            long started = System.nanoTime();
+            try {
+                weaver$guardBlockEntityTick(ticker, level, pos, state, blockEntity, original);
+            } finally {
+                net.weaver.api.profile.ModProfiler.add(
+                        blockEntity.getType().builtInRegistryHolder().key().identifier().getNamespace(),
+                        net.weaver.api.profile.ModProfiler.BLOCK_ENTITIES, System.nanoTime() - started
+                                - (net.weaver.api.profile.ModProfiler.nested() - nested));
+            }
+            return;
+        }
+        weaver$guardBlockEntityTick(ticker, level, pos, state, blockEntity, original);
+    }
+
+    @org.spongepowered.asm.mixin.Unique
+    private static void weaver$guardBlockEntityTick(BlockEntityTicker<BlockEntity> ticker, Level level, BlockPos pos,
+            BlockState state, BlockEntity blockEntity, Operation<Void> original) {
         if (!CrashShield.ENABLED) {
             original.call(ticker, level, pos, state, blockEntity);
             return;

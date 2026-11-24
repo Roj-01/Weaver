@@ -122,13 +122,16 @@ public record GamePayload(byte[] body) implements CustomPacketPayload
         {
             if (entry instanceof CustomPacketPayload.TypeAndCodec<?, ?> typed)
             {
-                if (!TYPE.id().equals(typed.type().id()))
+                if (!TYPE.id().equals(typed.type().id())
+                        && !net.weaver.api.game.network.sync.ModSyncPayload.ID.equals(typed.type().id()))
                 {
                     copy.add(typed);
                 }
             }
         }
         copy.add(new CustomPacketPayload.TypeAndCodec(GamePayload.TYPE, GamePayload.STREAM_CODEC));
+        copy.add(new CustomPacketPayload.TypeAndCodec(net.weaver.api.game.network.sync.ModSyncPayload.TYPE,
+                net.weaver.api.game.network.sync.ModSyncPayload.STREAM_CODEC));
         return copy;
     }
 

@@ -232,12 +232,50 @@ final class ProofChecks {
         }
     }
 
+    /** Ticks waited for the proof area's entities to load. */
+    private static final java.util.concurrent.atomic.AtomicInteger AREA_WAIT = new java.util.concurrent.atomic.AtomicInteger();
+    /** Chunks forced around the test position while the proofs run (they reach about 60 blocks out). */
+    private static final int AREA_RADIUS = 4;
+    private static final AtomicBoolean AREA_FORCED = new AtomicBoolean();
+    /** The longest wait: after it the proofs run anyway and report what they could not see. */
+    private static final int AREA_WAIT_LIMIT = 200;
+
     static void onServerTick() {
         if (!SERVER_WORK.get()) {
             ServerLevel level = SERVER_LEVEL.get();
             if (level == null) {
                 return;
             }
+            // Entities spawned in a chunk whose entities are not loaded yet are not visible to
+            // entity lookups (getEntity, getEntities), so a strike or explosion check missed its
+            // target on the first tick of some starts. Wait until the proof area's entities load.
+            // The proofs reach several chunks out from the test position. Nothing keeps those chunks'
+            // entities loaded on a server without players, and an entity added to a chunk whose
+            // entities are not loaded is invisible to entity lookups: force them for the proof run.
+            BlockPos center = testPosition(level);
+            if (AREA_FORCED.compareAndSet(false, true)) {
+                for (int dx = -AREA_RADIUS; dx <= AREA_RADIUS; dx++) {
+                    for (int dz = -AREA_RADIUS; dz <= AREA_RADIUS; dz++) {
+                        level.setChunkForced((center.getX() >> 4) + dx, (center.getZ() >> 4) + dz, true);
+                    }
+                }
+            }
+            int loaded = 0;
+            int wanted = 0;
+            for (int dx = -AREA_RADIUS; dx <= AREA_RADIUS; dx++) {
+                for (int dz = -AREA_RADIUS; dz <= AREA_RADIUS; dz++) {
+                    wanted++;
+                    if (level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.pack(
+                            (center.getX() >> 4) + dx, (center.getZ() >> 4) + dz))) {
+                        loaded++;
+                    }
+                }
+            }
+            if (loaded < wanted && AREA_WAIT.incrementAndGet() < AREA_WAIT_LIMIT) {
+                return;
+            }
+            System.out.println("PROOF AREA waited_ticks=" + AREA_WAIT.get()
+                    + " entities_loaded=" + loaded + "/" + wanted);
             if (!SERVER_WORK.compareAndSet(false, true)) {
                 return;
             }
@@ -256,6 +294,13 @@ final class ProofChecks {
                 GameEventsProof.runOnce(level, testPosition(level));
             } catch (Throwable failure) {
                 System.out.println("GAME EVENTS PROOF RESULT ok=false failed=" + failure);
+            } finally {
+                // forced chunks are saved with the world: release them again
+                for (int dx = -AREA_RADIUS; dx <= AREA_RADIUS; dx++) {
+                    for (int dz = -AREA_RADIUS; dz <= AREA_RADIUS; dz++) {
+                        level.setChunkForced((center.getX() >> 4) + dx, (center.getZ() >> 4) + dz, false);
+                    }
+                }
             }
         }
         maybeRunOptionalHooks();
@@ -549,12 +594,24 @@ final class ProofChecks {
         return text.replaceAll("\\s+", " ");
     }
 
+    /**
+     * The proofs work at fixed offsets above this position. It comes from the generator's terrain
+     * height, not from the live heightmap: a block an earlier run left in the spawn column used to
+     * raise the heightmap, so every proof position moved onto that run's leftovers and a world
+     * passed only the first time. A structure at spawn can stand above the terrain, so the
+     * position then climbs to the first free block.
+     */
     private static BlockPos testPosition(ServerLevel level) {
         BlockPos spawn = level.getRespawnData().pos();
         int x = spawn.getX();
         int z = spawn.getZ();
-        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) + 1;
-        return new BlockPos(x, y, z);
+        int y = level.getChunkSource().getGenerator().getBaseHeight(x, z,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, level, level.getChunkSource().randomState());
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, y, z);
+        for (int i = 0; i < 24 && !level.getBlockState(pos).isAir(); i++) {
+            pos.move(0, 1, 0);
+        }
+        return pos.immutable();
     }
 
     private static void maybeFinish() {

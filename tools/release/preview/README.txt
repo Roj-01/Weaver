@@ -1,4 +1,4 @@
-Weaver 2.3.2 - Minecraft 26.3
+Weaver 2.3.3 - Minecraft 26.3
 ====================================
 
 [العربية في الأسفل]
@@ -55,7 +55,7 @@ mods              First Mod (an example mod)
 tools             the launcher scripts
 docs              release notes and the developer guide
 source            the full Weaver source code as one git bundle
-                  (git clone source\weaver-v2.3.2.bundle weaver)
+                  (git clone source\weaver-v2.3.3.bundle weaver)
 LICENSE           LGPL-2.1-only; Copyright 2026 Abdullah Haitham Al-Nuaimi
 NOTICE            copyright, license, and third-party attribution
 README-LICENSE.md licensing details (LGPL-2.1-only)
@@ -63,7 +63,7 @@ THIRD-PARTY.txt   licenses of the libraries Weaver uses
 
 
 ==================================================
-Weaver 2.3.2 - نسخة بيتا للمطوّرين - Minecraft 26.3
+Weaver 2.3.3 - نسخة بيتا للمطوّرين - Minecraft 26.3
 ==================================================
 
 Weaver محمّل مودات جديد لماينكرافت 26.3. هذه نسخة تجريبية مبكرة للتجربة،

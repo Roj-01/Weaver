@@ -535,7 +535,7 @@ The event API follows the policy in `WeaverApi`:
   process-local configuration, not an event.
 
 The current versions are `WeaverApi.VERSION = "2.1.0"` and
-`WeaverGameApi.VERSION = "26.3"`. The project version is `2.3.2`.
+`WeaverGameApi.VERSION = "26.3"`. The project version is `2.3.3`.
 
 ## Related
 

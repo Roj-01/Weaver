@@ -1,6 +1,6 @@
 val weaverRoot = rootDir.parentFile.parentFile.parentFile
 val weaverApiJar = System.getenv("WEAVER_API_JAR")
-    ?: File(weaverRoot, "api/build/libs/api-2.3.2.jar").absolutePath
+    ?: File(weaverRoot, "api/build/libs/api-2.3.3.jar").absolutePath
 val fixtureRepo = layout.projectDirectory.dir("../repo")
 val fixtureArtifacts = listOf("fixture-transitive", "fixture-lib", "fixture-optional")
 

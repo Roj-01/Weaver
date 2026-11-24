@@ -174,6 +174,8 @@ if ($Side -eq "client") {
         "--add-exports", "java.base/jdk.internal.misc=ALL-UNNAMED"
     )
     $jvmArguments += $hotSwapArguments
+    # Extra JVM arguments, space-separated (for example -Dweaver.sync.serveMods=true).
+    if ($env:WEAVER_JVM_ARGS) { $jvmArguments += @($env:WEAVER_JVM_ARGS -split '\s+' | Where-Object { $_ }) }
     if ($Debug) {
         $jvmArguments += "-agentlib:jdwp=transport=dt_socket,server=y,suspend=$debugSuspendValue,address=*:$DebugPort"
     }
@@ -240,6 +242,8 @@ if ($Side -eq "client") {
         "--enable-native-access=ALL-UNNAMED"
     )
     $jvmArguments += $hotSwapArguments
+    # Extra JVM arguments, space-separated (for example -Dweaver.sync.serveMods=true).
+    if ($env:WEAVER_JVM_ARGS) { $jvmArguments += @($env:WEAVER_JVM_ARGS -split '\s+' | Where-Object { $_ }) }
     if ($Debug) {
         $jvmArguments += "-agentlib:jdwp=transport=dt_socket,server=y,suspend=$debugSuspendValue,address=*:$DebugPort"
     }

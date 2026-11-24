@@ -10,12 +10,12 @@ Requirements: JDK 26 and the repository Gradle wrapper (9.7.1).
 
 | Module | Artifact | Contents |
 | --- | --- | --- |
-| `api` | `api/build/libs/api-2.3.2.jar` | Game-independent mod API: lifecycle contracts, event bus, registry API, SPI. No Minecraft classes. |
-| `api-game` | `api-game/build/libs/api-game-2.3.2.jar` | Optional game-typed API (`net.weaver.api.game.*`): `GameWeaverMod`, typed events, `GameRegistries`, `TypedGameEventFactory`. Compiled against Minecraft 26.3; game classes are compile-only and never bundled. |
+| `api` | `api/build/libs/api-2.3.3.jar` | Game-independent mod API: lifecycle contracts, event bus, registry API, SPI. No Minecraft classes. |
+| `api-game` | `api-game/build/libs/api-game-2.3.3.jar` | Optional game-typed API (`net.weaver.api.game.*`): `GameWeaverMod`, typed events, `GameRegistries`, `TypedGameEventFactory`. Compiled against Minecraft 26.3; game classes are compile-only and never bundled. |
 | `core` | `core/build/agent/weaver-agent.jar` | Loader agent: shared class space, metadata, lifecycle, event scanner, hooks, registry backend, access transformers, and the `core/jij` nested-jar reader. The runnable agent jar plus `core/build/agent/lib/`. |
-| `mixin` | `mixin/build/libs/mixin-2.3.2.jar` | Mixin engine integration. |
-| `diagnostics` | `diagnostics/build/libs/diagnostics-2.3.2.jar` | Crash-report diagnostics. |
-| `sync` | `sync/build/libs/sync-2.3.2.jar` | Manifest, mirror, and resume support. |
+| `mixin` | `mixin/build/libs/mixin-2.3.3.jar` | Mixin engine integration. |
+| `diagnostics` | `diagnostics/build/libs/diagnostics-2.3.3.jar` | Crash-report diagnostics. |
+| `sync` | `sync/build/libs/sync-2.3.3.jar` | Manifest, mirror, and resume support. |
 
 `core` has no compile dependency on `api-game`. When the game API is available
 it adds it as a `runtimeOnly` project dependency, so the agent runtime classpath
@@ -135,8 +135,8 @@ A skipped build is an intentionally incomplete distribution:
 `:core:agentJar` builds `weaver-agent.jar` and copies the resolved
 `runtimeClasspath` into `core/build/agent/lib/`. The jar manifest lists every
 lib entry in `Class-Path` as `lib/<file name>`, including exactly one
-`lib/api-2.3.2.jar`. When `api-game` is built it also includes exactly
-one `lib/api-game-2.3.2.jar`; when it is skipped that entry and the jar
+`lib/api-2.3.3.jar`. When `api-game` is built it also includes exactly
+one `lib/api-game-2.3.3.jar`; when it is skipped that entry and the jar
 are absent, and `agentLibs` removes any stale copy. The agent jar itself
 contains only `net.weaver.core` classes (including `net.weaver.core.jij`).
 
@@ -174,14 +174,14 @@ weaver {
     modId.set("my-mod")
     modVersion.set("1.0.0")
     minecraftVersion.set("26.3")
-    gameApiJar.set(rootProject.file("api-game/build/libs/api-game-2.3.2.jar").absolutePath)
+    gameApiJar.set(rootProject.file("api-game/build/libs/api-game-2.3.3.jar").absolutePath)
 }
 ```
 
 `weaver.apiJar` and `weaver.gameApiJar` are added to `compileOnly` when the
 files exist. Their defaults are relative to the root project:
-`<root>/api/build/libs/api-2.3.2.jar` and
-`<root>/api-game/build/libs/api-game-2.3.2.jar`. Those defaults fit
+`<root>/api/build/libs/api-2.3.3.jar` and
+`<root>/api-game/build/libs/api-game-2.3.3.jar`. Those defaults fit
 the Weaver repository; a mod project outside it should set `apiJar` and
 `gameApiJar` explicitly or use `WEAVER_API_JAR` / `WEAVER_GAME_API_JAR`. A
 missing game API jar only logs a warning, so base-API-only projects keep
@@ -606,7 +606,7 @@ weaver {
 
 ## Versioning
 
-- Project version: `2.3.2` (root `build.gradle.kts`, all projects).
+- Project version: `2.3.3` (root `build.gradle.kts`, all projects).
 - Base API version: `WeaverApi.VERSION = "2.1.0"`, also written to the `api`
   jar manifest as `Weaver-Api-Version: V2`.
 - Game API version: `WeaverGameApi.VERSION = "26.3"`, also written to the

@@ -1,5 +1,6 @@
 package net.weaver.mixin.core;
 
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -47,7 +48,10 @@ public final class ConfigParser {
      * @param compatibilityLevel declared {@code compatibilityLevel}, or {@code null}
      * @param priority           declared {@code priority}, or {@code null}
      * @param pluginClass        declared {@code plugin} class, or {@code null}
-     * @param injectorConfig     declared {@code injectors.defaultRequire}, or {@code null}
+     * @param defaultRequire     declared {@code injectors.defaultRequire}, or {@code null} (Mixin's
+     *                           own default is 0)
+     * @param injectionPoints    custom injection point classes declared in
+     *                           {@code injectors.injectionPoints}, in config order
      * @param side               {@code client}, {@code server} or {@code both}
      * @param sideSkipped        entries removed because they belong to the other side
      * @param duplicates         entries listed more than once and collapsed
@@ -70,7 +74,8 @@ public final class ConfigParser {
             String compatibilityLevel,
             Integer priority,
             String pluginClass,
-            String injectorConfig,
+            Integer defaultRequire,
+            List<String> injectionPoints,
             String side,
             int sideSkipped,
             int duplicates) {
@@ -211,13 +216,66 @@ public final class ConfigParser {
         String minVersion = string(json, "minVersion");
         String compatibilityLevel = string(json, "compatibilityLevel");
         String pluginClass = string(json, "plugin");
-        String injectorConfig = string(json, "injectors.defaultRequire");
+        Integer defaultRequire = null;
+        List<String> injectionPoints = List.of();
+        JsonElement injectorsElement = json.get("injectors");
+        if (injectorsElement != null && !injectorsElement.isJsonNull()) {
+            // Mixin reads this object with Gson into typed fields: a wrong type fails its config
+            // load, so it is rejected here with a reason instead of later without one.
+            if (!injectorsElement.isJsonObject()) {
+                throw new Rejected("json:injectors-not-an-object", "json");
+            }
+            JsonObject injectors = injectorsElement.getAsJsonObject();
+            defaultRequire = readDefaultRequire(injectors);
+            injectionPoints = readStringList(injectors, "injectionPoints", "injectors.injectionPoints");
+        }
         Integer priority = readPriority(json);
         String synthetic = "weaver/" + modId + "/" + configName;
         return new Parsed(modId, configName, synthetic, List.copyOf(classes), Set.copyOf(targets),
                 java.util.Map.copyOf(targetsByMixin), refmap, parent, accessors, invokers,
                 required, json, minVersion, compatibilityLevel, priority, pluginClass,
-                injectorConfig, effectiveSide, sideSkipped, duplicates);
+                defaultRequire, injectionPoints, effectiveSide, sideSkipped, duplicates);
+    }
+
+    /**
+     * {@code injectors.defaultRequire}: absent → {@code null}; otherwise a non-negative whole
+     * number, as Mixin's own {@code int} field requires.
+     */
+    static Integer readDefaultRequire(JsonObject injectors) throws Rejected {
+        JsonElement value = injectors.get("defaultRequire");
+        if (value == null || value.isJsonNull()) {
+            return null;
+        }
+        if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber()) {
+            throw new Rejected("json:injectors-defaultRequire-not-a-number", "json");
+        }
+        java.math.BigDecimal number = value.getAsBigDecimal();
+        if (number.signum() < 0 || number.stripTrailingZeros().scale() > 0
+                || number.compareTo(java.math.BigDecimal.valueOf(Integer.MAX_VALUE)) > 0) {
+            throw new Rejected("json:injectors-defaultRequire-invalid:" + value, "json");
+        }
+        return number.intValueExact();
+    }
+
+    /** An optional array of non-blank strings; absent → empty list. */
+    private static List<String> readStringList(JsonObject json, String key, String label)
+            throws Rejected {
+        JsonElement element = json.get(key);
+        if (element == null || element.isJsonNull()) {
+            return List.of();
+        }
+        if (!element.isJsonArray()) {
+            throw new Rejected("json:" + label + "-not-an-array", "json");
+        }
+        List<String> out = new ArrayList<>();
+        for (JsonElement item : element.getAsJsonArray()) {
+            if (!item.isJsonPrimitive() || !item.getAsJsonPrimitive().isString()
+                    || item.getAsString().isBlank()) {
+                throw new Rejected("json:" + label + "-entry-not-a-name", "json");
+            }
+            out.add(item.getAsString().trim());
+        }
+        return List.copyOf(out);
     }
 
     private static Integer readPriority(JsonObject json) throws Rejected {

@@ -26,14 +26,52 @@ details, [Toolchain](toolchain.md) for build and publishing commands, and
 | Dimension | Supported | Verified in this pass | Notes |
 |---|---|---|---|
 | Minecraft | 26.3 | Yes, real dedicated server and client | No other game version is accepted by `WeaverApi.isCompatibleGame`. |
-| Weaver API | `2.1.0` binary surface, feature level `2.2` | Yes | `WeaverGameApi.VERSION = 26.3`. Project version is `2.3.2`. |
+| Weaver API | `2.1.0` binary surface, feature level `2.2` | Yes | `WeaverGameApi.VERSION = 26.3`. Project version is `2.3.3`. |
 | Java | 26 | Yes, JDK 26.0.1 | Older and newer major JDKs are not supported for builds or game launch. |
 | Gradle | Wrapper in the repository | Yes, Gradle 9.7.1 | Use `gradlew.bat` or `./gradlew`; do not rely on a system Gradle. |
 | Windows | PowerShell 5.1 | Yes, Windows 11 | All proof and CI scripts were exercised on this platform. |
-| Linux | Gradle build and JUnit tests are platform-neutral | Not exercised end to end | The proof and CI scripts are Windows PowerShell 5.1 scripts that invoke `powershell.exe`; a Linux run would need a port and has not been recorded. |
+| Linux | Bash twins of the launcher and the main proofs | Yes, Ubuntu 24.04 (x86-64), JDK 26 | See [Linux and macOS](#linux-and-macos) below. |
+| macOS | The same Bash scripts | Build and unit tests only, in CI | No game run on macOS has been recorded. |
 | `api` | Required, game-free | Yes | No `net.minecraft.*` or `com.mojang.*` references. |
 | `api-game` | Optional, compile-only game dependency | Yes | Built when a classpath is present; skipped by explicit build properties when absent. |
 | `core` agent | Runtime loader | Yes | Not a compile dependency of a mod; distributed through the agent lib. |
+
+## Linux and macOS
+
+The scripts server owners need have Bash twins (`.sh` next to each `.ps1`):
+
+| Script | What it does |
+|---|---|
+| `tools/launcher/launch.sh` | Starts a Weaver client or dedicated server. `--jvm-arg` or `WEAVER_JVM_ARGS` adds JVM options. |
+| `tools/fetch-game/fetch-game.sh`, `fetch-server.sh` | Download and check the client and server from Mojang. |
+| `examples/proof/build.sh`, `run-server.sh` | The dedicated-server proof (game events, hooks, mixins). |
+| `examples/multiplayer/build.sh`, `run.sh` | Two processes: a real server and real clients over `127.0.0.1`, including mod sync. |
+| `examples/bench/*.sh` | Boot time, memory and tick time against vanilla and NeoForge, and a long run. |
+
+Recorded on Ubuntu 24.04 with JDK 26 (no graphics card):
+
+- **Server proof:** `run-server.sh` passes, with 621 checks.
+- **Multiplayer:** `run.sh` passes all eight checks:
+  - a matching client joins, and its data arrives over the network;
+  - three mismatched clients are refused with the right reason;
+  - a client declines the server's files and is refused;
+  - a client accepts them, restarts, installs them, and joins;
+  - a client with another version is upgraded, and its old jar is set aside.
+- **How the clients ran:** with no display set, `run.sh` starts Xvfb, and the
+  game draws with Mesa's software OpenGL (llvmpipe, OpenGL 4.5 core). Xvfb has
+  no sRGB GLX visual, so the script sets `SDL_VIDEO_FORCE_EGL=1`. Without it,
+  26.3 fails with "Couldn't find matching GLX visual".
+- **Server settings for the test:** `run.sh` sets the server to offline mode
+  with no whitelist, and restores `server.properties` when it exits.
+- **First-launch screens:** quick play cannot get past them, so `run.sh` marks
+  them as seen in the game folder's `options.txt`.
+
+Not covered:
+
+- macOS game runs.
+- Wayland without XWayland.
+- Linux with a real graphics card. CI can run that on self-hosted machines; see
+  the `gpu` job in `.github/workflows/ci.yml`.
 
 The build accepts three explicit game-API modes:
 

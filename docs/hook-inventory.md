@@ -49,6 +49,45 @@ rather than events.
 | Deferred | 0 |
 | Total | 267 |
 
+Weaver now fires more than NeoForge does: batches 8 to 8d added 69 events
+NeoForge has no counterpart for (leaves decay, burning and spreading fire, melting and
+drying blocks, sponges, dispensers and droppers, hoppers, TNT priming, bells,
+falling blocks, signs, weather, server status, igniting entities, fireworks,
+item merging, vehicles, paintings and item frames, eggs, mob pickup, love mode,
+wool, charged creepers, piglin bartering, merchant trades, food, exhaustion,
+durability, composters, furnace fuel, raids, natural lightning, experience
+bottles, villager professions and restocks, allays, elytra, Mending, recipe
+unlocks, kicks, shearing, cauldrons, cooking results, item frames, brewing
+fuel, cook times, block-interaction loot, crafters, beehives, vaults, container
+loot, hanging items, splash and lingering potions, dyeing sheep, lighting
+creepers, door breaking, endermen, beacons, books, sprinting, sneaking, armor
+stands). Batch 9 added 49 more (118 in all): lecterns, copper weathering,
+waxing and tool block transforms, concrete hardening, coral dying, turtle and
+sniffer eggs, sculk sensors, shriekers, wardens and catalysts, trial spawners,
+jukeboxes, respawn anchors, redstone dust power, dragon eggs, lighting fires,
+anvils wearing out, fishing bites, catches and pulls, buckets, picking up
+arrows, riptide, firework boosts, loom, stonecutter and cartography results,
+lodestones, spectating, resource pack answers, area effect clouds, golems and
+the wither, the wandering trader, maps, the world border, structures, world
+clocks, end portals and gateways, ender dragon phases, warden anger, mount
+jumps, goat rams and armadillos. Batch 10 added 11 more (129 in all):
+lightning cleaning copper, enchantments replacing blocks (Frost Walker), sculk
+spreading, bundles, chiseled bookshelves, brushing, decorated pots, creaking
+spawns and resin, and copper golems moving items; the experimental redstone now
+fires `RedstoneWirePowerEvent` too. Batch 11 added 5 more (134 in all):
+sniffers digging, wind charges bursting, mace smashes, vault keys and ominous
+item spawners. Batch 12 added 19 more (153 in all): dried ghasts and
+ghastlings, copper golem statues, shelves, spear hits, Lunge, leashes, babies
+growing up, golden dandelions, spawn variants, deflected projectiles,
+conduits, goat horns, copper bulbs, big dripleaves, panda sneezes and putting
+equipment on mobs. They are listed in
+[hooks](hooks.md#beyond-neoforge-batch-8),
+[batch 9](hooks.md#beyond-neoforge-batch-9),
+[batch 10](hooks.md#beyond-neoforge-batch-10),
+[batch 11](hooks.md#beyond-neoforge-batch-11) and
+[batch 12](hooks.md#beyond-neoforge-batch-12), not in the table below, which
+maps NeoForge's own events.
+
 ### Changes in 2.2.0-preview.2
 
 Found while porting sixteen NeoForge mods to Weaver:

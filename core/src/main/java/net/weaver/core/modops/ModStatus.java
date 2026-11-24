@@ -31,5 +31,8 @@ public enum ModStatus {
     REJECTED_VERSION,
 
     /** A fatal loader policy rejected the mod or aborted the load. */
-    REJECTED_POLICY
+    REJECTED_POLICY,
+
+    /** Safe mode left the mod out because it crashed the last start (until its jar changes). */
+    SKIPPED_SAFE_MODE
 }

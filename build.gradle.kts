@@ -10,7 +10,7 @@ plugins {
 
 allprojects {
     group = "net.weaver"
-    version = "2.3.2"
+    version = "2.3.3"
     // The copyright holder named in LICENSE and NOTICE. Stamped into every jar
     // manifest so an artifact found on its own still says who owns it.
     extra["weaver.vendor"] = "Abdullah Haitham Al-Nuaimi"

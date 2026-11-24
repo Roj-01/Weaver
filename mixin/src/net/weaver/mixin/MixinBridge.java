@@ -855,12 +855,91 @@ public final class MixinBridge {
         return null;
     }
 
+    /**
+     * Registers Mixin's metadata for a class woven in an earlier boot and served from the cache, so
+     * later weaves of its subclasses see the members its mixins added.
+     */
+    public static void registerClassInfo(String internalName, byte[] woven) throws ReflectiveOperationException {
+        forgetClassInfo(internalName);
+        org.objectweb.asm.tree.ClassNode node = new org.objectweb.asm.tree.ClassNode();
+        new org.objectweb.asm.ClassReader(woven).accept(node, org.objectweb.asm.ClassReader.SKIP_FRAMES);
+        Class<?> type = Class.forName("org.spongepowered.asm.mixin.transformer.ClassInfo");
+        java.lang.reflect.Method fromClassNode = type.getDeclaredMethod("fromClassNode",
+                org.objectweb.asm.tree.ClassNode.class);
+        fromClassNode.setAccessible(true);
+        fromClassNode.invoke(null, node);
+    }
+
+    /** Tells one config its target was handled (served from the cache), so Mixin's audit stays quiet. */
+    public static void markHandled(String configName, String dotted) {
+        Object config = selectedConfig(configName);
+        if (config == null) {
+            return;
+        }
+        try {
+            java.lang.reflect.Field field = config.getClass().getDeclaredField("unhandledTargets");
+            field.setAccessible(true);
+            Object value = field.get(config);
+            if (value instanceof java.util.Set<?> set) {
+                @SuppressWarnings("unchecked")
+                java.util.Set<Object> unhandled = (java.util.Set<Object>) set;
+                unhandled.remove(dotted);
+                unhandled.remove(dotted.replace('.', '/'));
+            }
+        } catch (ReflectiveOperationException ignored) {
+            // warning bookkeeping only
+        }
+    }
+
     /** Drops Mixin's cached metadata of one class, so a retried transform starts clean. */
+    private static volatile java.lang.reflect.Field classInfoCache;
+
+    /**
+     * Whether every MixinExtras {@code LocalRef} implementation a woven class links against is
+     * defined already. MixinExtras defines one the first time a weave needs it; a class served from
+     * the transform cache skips that weave, so it may only be served once another weave made them.
+     */
+    public static boolean localRefsDefined(byte[] woven) {
+        String prefix = "com/llamalad7/mixinextras/sugar/impl/ref/generated/";
+        String text = new String(woven, java.nio.charset.StandardCharsets.ISO_8859_1);
+        int at = text.indexOf(prefix);
+        if (at < 0) {
+            return true;
+        }
+        ClassLoader loader;
+        try {
+            loader = Class.forName("com.llamalad7.mixinextras.sugar.impl.ref.generated.GeneratedImplDummy", false,
+                    MixinBridge.class.getClassLoader()).getClassLoader();
+        } catch (ClassNotFoundException | LinkageError missing) {
+            return false;
+        }
+        while (at >= 0) {
+            int end = at + prefix.length();
+            while (end < text.length() && (Character.isLetterOrDigit(text.charAt(end)) || text.charAt(end) == '$')) {
+                end++;
+            }
+            String name = text.substring(at, end).replace('/', '.');
+            if (!name.endsWith("GeneratedImplDummy")) {
+                try {
+                    Class.forName(name, false, loader);
+                } catch (ClassNotFoundException | LinkageError notYet) {
+                    return false;
+                }
+            }
+            at = text.indexOf(prefix, end);
+        }
+        return true;
+    }
+
     public static void forgetClassInfo(String internalName) {
         try {
-            Class<?> type = Class.forName("org.spongepowered.asm.mixin.transformer.ClassInfo");
-            java.lang.reflect.Field field = type.getDeclaredField("cache");
-            field.setAccessible(true);
+            java.lang.reflect.Field field = classInfoCache;
+            if (field == null) {
+                Class<?> type = Class.forName("org.spongepowered.asm.mixin.transformer.ClassInfo");
+                field = type.getDeclaredField("cache");
+                field.setAccessible(true);
+                classInfoCache = field;
+            }
             Object cache = field.get(null);
             if (cache instanceof java.util.Map<?, ?> map) {
                 map.remove(internalName);

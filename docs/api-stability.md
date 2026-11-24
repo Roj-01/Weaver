@@ -56,7 +56,7 @@ line is never recorded inside 2.x.
   network handshake check. It stays `2.1.0` across additive releases, as the
   `WeaverApi` documentation explains; `WeaverApi.FEATURE_LEVEL` (`2.2`) names the
   feature level.
-- The release version (`2.3.2`) names the build: the artifacts, the
+- The release version (`2.3.3`) names the build: the artifacts, the
   loader's mod list, and the package.
 - `WeaverApi.GAME_VERSION` is the Minecraft version (`26.3`). A new Minecraft
   version is a new Weaver release; the API above stays the same where the game

@@ -445,31 +445,40 @@ public final class EventBus
 
     private void dispatch(DispatchSnapshot snapshot, Event event, boolean recordStats)
     {
+        // Hot path: one entity-tick post can reach hundreds of listeners. Invocations are
+        // counted locally and added to the shared counter once per post, and the filter
+        // call is skipped for listeners registered without one.
+        int invoked = 0;
         for (Registration registration : snapshot.registrations())
         {
-            if (event.isCanceled() && !registration.receiveCanceled)
+            if (!registration.receiveCanceled && event.isCanceled())
             {
                 continue;
             }
-            try
+            if (registration.filtered)
             {
-                if (!registration.filter.accept(event))
+                try
                 {
+                    if (!registration.filter.accept(event))
+                    {
+                        continue;
+                    }
+                }
+                catch (Throwable failure)
+                {
+                    if (recordStats)
+                    {
+                        stats.recordException();
+                    }
+                    notifyException(event, registration.listener, failure);
                     continue;
                 }
             }
-            catch (Throwable failure)
+            invoked++;
+            if (net.weaver.api.profile.ModProfiler.active)
             {
-                if (recordStats)
-                {
-                    stats.recordException();
-                }
-                notifyException(event, registration.listener, failure);
+                invokeTimed(registration, event, recordStats);
                 continue;
-            }
-            if (recordStats)
-            {
-                stats.recordInvocation();
             }
             try
             {
@@ -483,6 +492,32 @@ public final class EventBus
                 }
                 notifyException(event, registration.listener, failure);
             }
+        }
+        if (recordStats && invoked != 0)
+        {
+            stats.recordInvocations(invoked);
+        }
+    }
+
+    /** A listener call while {@code /weaver lag} profiles: the time goes to the listener's mod. */
+    private void invokeTimed(Registration registration, Event event, boolean recordStats)
+    {
+        long started = System.nanoTime();
+        try
+        {
+            registration.listener.invoke(event);
+        }
+        catch (Throwable failure)
+        {
+            if (recordStats)
+            {
+                stats.recordException();
+            }
+            notifyException(event, registration.listener, failure);
+        }
+        finally
+        {
+            net.weaver.api.profile.ModProfiler.listener(registration.mod(), System.nanoTime() - started);
         }
     }
 
@@ -735,6 +770,10 @@ public final class EventBus
         private final EventPriority priority;
         private final boolean receiveCanceled;
         private final EventFilter filter;
+        /** False for {@link EventFilter#ALL}, so dispatch skips the call. */
+        private final boolean filtered;
+        /** The mod the listener belongs to, found the first time a profile needs it. */
+        private String mod;
         private final long sequence;
         private ListenerHandle handle;
 
@@ -749,7 +788,18 @@ public final class EventBus
             this.priority = priority;
             this.receiveCanceled = receiveCanceled;
             this.filter = filter;
+            this.filtered = filter != EventFilter.ALL;
             this.sequence = sequence;
+        }
+
+        private String mod()
+        {
+            String known = mod;
+            if (known == null)
+            {
+                mod = known = net.weaver.api.profile.ModProfiler.ownerOf(listener);
+            }
+            return known;
         }
     }
 
@@ -777,9 +827,9 @@ public final class EventBus
             }
         }
 
-        private void recordInvocation()
+        private void recordInvocations(int count)
         {
-            listenerInvocations.incrementAndGet();
+            listenerInvocations.addAndGet(count);
         }
 
         private void recordException()

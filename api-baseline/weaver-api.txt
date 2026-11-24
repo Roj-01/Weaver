@@ -3044,6 +3044,41 @@ api-game net/weaver/api/game/event/block/AlterGroundEvent method level()Lnet/min
 api-game net/weaver/api/game/event/block/AlterGroundEvent method newState()Lnet/minecraft/world/level/block/state/BlockState;
 api-game net/weaver/api/game/event/block/AlterGroundEvent method pos()Lnet/minecraft/core/BlockPos;
 api-game net/weaver/api/game/event/block/AlterGroundEvent method setNewState(Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/AnvilDamageEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/AnvilDamageEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;Lnet/weaver/api/game/event/block/AnvilDamageEvent$Cause;)V
+api-game net/weaver/api/game/event/block/AnvilDamageEvent method cause()Lnet/weaver/api/game/event/block/AnvilDamageEvent$Cause;
+api-game net/weaver/api/game/event/block/AnvilDamageEvent method entity()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/block/AnvilDamageEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/AnvilDamageEvent method newState()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/AnvilDamageEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/AnvilDamageEvent method setNewState(Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/AnvilDamageEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/AnvilDamageEvent$Cause enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/block/AnvilDamageEvent$Cause field FALL Lnet/weaver/api/game/event/block/AnvilDamageEvent$Cause; static final
+api-game net/weaver/api/game/event/block/AnvilDamageEvent$Cause field USE Lnet/weaver/api/game/event/block/AnvilDamageEvent$Cause; static final
+api-game net/weaver/api/game/event/block/AnvilDamageEvent$Cause method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/block/AnvilDamageEvent$Cause; static
+api-game net/weaver/api/game/event/block/AnvilDamageEvent$Cause method values()[Lnet/weaver/api/game/event/block/AnvilDamageEvent$Cause; static
+api-game net/weaver/api/game/event/block/BeehiveEnterEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BeehiveEnterEvent method <init>(Lnet/minecraft/world/level/block/entity/BeehiveBlockEntity;Lnet/minecraft/world/entity/animal/bee/Bee;)V
+api-game net/weaver/api/game/event/block/BeehiveEnterEvent method bee()Lnet/minecraft/world/entity/animal/bee/Bee;
+api-game net/weaver/api/game/event/block/BeehiveEnterEvent method hive()Lnet/minecraft/world/level/block/entity/BeehiveBlockEntity;
+api-game net/weaver/api/game/event/block/BellRingEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BellRingEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lnet/minecraft/world/entity/Entity;)V
+api-game net/weaver/api/game/event/block/BellRingEvent method direction()Lnet/minecraft/core/Direction;
+api-game net/weaver/api/game/event/block/BellRingEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/BellRingEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BellRingEvent method ringer()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/block/BigDripleafTiltEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BigDripleafTiltEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/properties/Tilt;Lnet/minecraft/world/level/block/state/properties/Tilt;)V
+api-game net/weaver/api/game/event/block/BigDripleafTiltEvent method from()Lnet/minecraft/world/level/block/state/properties/Tilt;
+api-game net/weaver/api/game/event/block/BigDripleafTiltEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/BigDripleafTiltEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BigDripleafTiltEvent method to()Lnet/minecraft/world/level/block/state/properties/Tilt;
+api-game net/weaver/api/game/event/block/BlockBurnEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BlockBurnEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/BlockBurnEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/BlockBurnEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BlockBurnEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
 api-game net/weaver/api/game/event/block/BlockDropsEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/block/BlockDropsEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/ItemStack;Ljava/util/List;)V
 api-game net/weaver/api/game/event/block/BlockDropsEvent method blockEntity()Lnet/minecraft/world/level/block/entity/BlockEntity;
@@ -3053,11 +3088,112 @@ api-game net/weaver/api/game/event/block/BlockDropsEvent method level()Lnet/mine
 api-game net/weaver/api/game/event/block/BlockDropsEvent method pos()Lnet/minecraft/core/BlockPos;
 api-game net/weaver/api/game/event/block/BlockDropsEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
 api-game net/weaver/api/game/event/block/BlockDropsEvent method tool()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/BlockEggHatchEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BlockEggHatchEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;IZLnet/weaver/api/game/event/block/BlockEggHatchEvent$Kind;)V
+api-game net/weaver/api/game/event/block/BlockEggHatchEvent method hatching()Z
+api-game net/weaver/api/game/event/block/BlockEggHatchEvent method kind()Lnet/weaver/api/game/event/block/BlockEggHatchEvent$Kind;
+api-game net/weaver/api/game/event/block/BlockEggHatchEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/BlockEggHatchEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BlockEggHatchEvent method stage()I
+api-game net/weaver/api/game/event/block/BlockEggHatchEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BlockEggHatchEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/block/BlockEggHatchEvent$Kind field SNIFFER Lnet/weaver/api/game/event/block/BlockEggHatchEvent$Kind; static final
+api-game net/weaver/api/game/event/block/BlockEggHatchEvent$Kind field TURTLE Lnet/weaver/api/game/event/block/BlockEggHatchEvent$Kind; static final
+api-game net/weaver/api/game/event/block/BlockEggHatchEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/block/BlockEggHatchEvent$Kind; static
+api-game net/weaver/api/game/event/block/BlockEggHatchEvent$Kind method values()[Lnet/weaver/api/game/event/block/BlockEggHatchEvent$Kind; static
+api-game net/weaver/api/game/event/block/BlockFadeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BlockFadeEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/weaver/api/game/event/block/BlockFadeEvent$Cause;)V
+api-game net/weaver/api/game/event/block/BlockFadeEvent method cause()Lnet/weaver/api/game/event/block/BlockFadeEvent$Cause;
+api-game net/weaver/api/game/event/block/BlockFadeEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/BlockFadeEvent method newState()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BlockFadeEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BlockFadeEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BlockFadeEvent$Cause enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/block/BlockFadeEvent$Cause field CORAL_DEATH Lnet/weaver/api/game/event/block/BlockFadeEvent$Cause; static final
+api-game net/weaver/api/game/event/block/BlockFadeEvent$Cause field FARMLAND_DRY Lnet/weaver/api/game/event/block/BlockFadeEvent$Cause; static final
+api-game net/weaver/api/game/event/block/BlockFadeEvent$Cause field GRASS_DECAY Lnet/weaver/api/game/event/block/BlockFadeEvent$Cause; static final
+api-game net/weaver/api/game/event/block/BlockFadeEvent$Cause field ICE_MELT Lnet/weaver/api/game/event/block/BlockFadeEvent$Cause; static final
+api-game net/weaver/api/game/event/block/BlockFadeEvent$Cause field SNOW_MELT Lnet/weaver/api/game/event/block/BlockFadeEvent$Cause; static final
+api-game net/weaver/api/game/event/block/BlockFadeEvent$Cause method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/block/BlockFadeEvent$Cause; static
+api-game net/weaver/api/game/event/block/BlockFadeEvent$Cause method values()[Lnet/weaver/api/game/event/block/BlockFadeEvent$Cause; static
+api-game net/weaver/api/game/event/block/BlockFallEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BlockFallEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/BlockFallEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/BlockFallEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BlockFallEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BlockFormEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BlockFormEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;Lnet/weaver/api/game/event/block/BlockFormEvent$Cause;)V
+api-game net/weaver/api/game/event/block/BlockFormEvent method cause()Lnet/weaver/api/game/event/block/BlockFormEvent$Cause;
+api-game net/weaver/api/game/event/block/BlockFormEvent method entity()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/block/BlockFormEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/BlockFormEvent method newState()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BlockFormEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BlockFormEvent method setNewState(Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/BlockFormEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BlockFormEvent$Cause enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/block/BlockFormEvent$Cause field CONCRETE_POWDER Lnet/weaver/api/game/event/block/BlockFormEvent$Cause; static final
+api-game net/weaver/api/game/event/block/BlockFormEvent$Cause field SNOW_GOLEM Lnet/weaver/api/game/event/block/BlockFormEvent$Cause; static final
+api-game net/weaver/api/game/event/block/BlockFormEvent$Cause method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/block/BlockFormEvent$Cause; static
+api-game net/weaver/api/game/event/block/BlockFormEvent$Cause method values()[Lnet/weaver/api/game/event/block/BlockFormEvent$Cause; static
 api-game net/weaver/api/game/event/block/BlockGrowFeatureEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/block/BlockGrowFeatureEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
 api-game net/weaver/api/game/event/block/BlockGrowFeatureEvent method level()Lnet/minecraft/server/level/ServerLevel;
 api-game net/weaver/api/game/event/block/BlockGrowFeatureEvent method pos()Lnet/minecraft/core/BlockPos;
 api-game net/weaver/api/game/event/block/BlockGrowFeatureEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BlockHarvestLootEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BlockHarvestLootEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/resources/ResourceKey;Ljava/util/List;)V
+api-game net/weaver/api/game/event/block/BlockHarvestLootEvent method drops()Ljava/util/List;
+api-game net/weaver/api/game/event/block/BlockHarvestLootEvent method entity()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/block/BlockHarvestLootEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/BlockHarvestLootEvent method lootTable()Lnet/minecraft/resources/ResourceKey;
+api-game net/weaver/api/game/event/block/BlockHarvestLootEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BlockHarvestLootEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BlockIgniteEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BlockIgniteEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;Lnet/weaver/api/game/event/block/BlockIgniteEvent$Cause;)V
+api-game net/weaver/api/game/event/block/BlockIgniteEvent method cause()Lnet/weaver/api/game/event/block/BlockIgniteEvent$Cause;
+api-game net/weaver/api/game/event/block/BlockIgniteEvent method igniter()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/block/BlockIgniteEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/BlockIgniteEvent method newState()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BlockIgniteEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BlockIgniteEvent$Cause enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/block/BlockIgniteEvent$Cause field FIRE_CHARGE Lnet/weaver/api/game/event/block/BlockIgniteEvent$Cause; static final
+api-game net/weaver/api/game/event/block/BlockIgniteEvent$Cause field FLINT_AND_STEEL Lnet/weaver/api/game/event/block/BlockIgniteEvent$Cause; static final
+api-game net/weaver/api/game/event/block/BlockIgniteEvent$Cause field LAVA Lnet/weaver/api/game/event/block/BlockIgniteEvent$Cause; static final
+api-game net/weaver/api/game/event/block/BlockIgniteEvent$Cause field LIGHTNING Lnet/weaver/api/game/event/block/BlockIgniteEvent$Cause; static final
+api-game net/weaver/api/game/event/block/BlockIgniteEvent$Cause method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/block/BlockIgniteEvent$Cause; static
+api-game net/weaver/api/game/event/block/BlockIgniteEvent$Cause method values()[Lnet/weaver/api/game/event/block/BlockIgniteEvent$Cause; static
+api-game net/weaver/api/game/event/block/BlockSpreadEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BlockSpreadEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/BlockSpreadEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/BlockSpreadEvent method newState()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BlockSpreadEvent method source()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BlockSpreadEvent method target()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BlockTransformEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BlockTransformEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/core/component/BlockTransformer$BlockTransformData;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/BlockTransformEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/BlockTransformEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/BlockTransformEvent method newState()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BlockTransformEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/block/BlockTransformEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BlockTransformEvent method setNewState(Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/BlockTransformEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BlockTransformEvent method transform()Lnet/minecraft/core/component/BlockTransformer$BlockTransformData;
+api-game net/weaver/api/game/event/block/BlockWaxEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BlockWaxEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/BlockWaxEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/BlockWaxEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/BlockWaxEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/block/BlockWaxEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BlockWaxEvent method setWaxedState(Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/BlockWaxEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BlockWaxEvent method waxedState()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BlockWeatheringEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BlockWeatheringEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/BlockWeatheringEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/BlockWeatheringEvent method newState()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BlockWeatheringEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BlockWeatheringEvent method setNewState(Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/BlockWeatheringEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
 api-game net/weaver/api/game/event/block/BonemealEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/block/BonemealEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)V
 api-game net/weaver/api/game/event/block/BonemealEvent method level()Lnet/minecraft/world/level/Level;
@@ -3065,6 +3201,88 @@ api-game net/weaver/api/game/event/block/BonemealEvent method player()Lnet/minec
 api-game net/weaver/api/game/event/block/BonemealEvent method pos()Lnet/minecraft/core/BlockPos;
 api-game net/weaver/api/game/event/block/BonemealEvent method stack()Lnet/minecraft/world/item/ItemStack;
 api-game net/weaver/api/game/event/block/BonemealEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/BrewingFuelEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BrewingFuelEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BrewingStandBlockEntity;Lnet/minecraft/world/item/ItemStack;I)V
+api-game net/weaver/api/game/event/block/BrewingFuelEvent method fuel()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/BrewingFuelEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/BrewingFuelEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BrewingFuelEvent method setUses(I)V
+api-game net/weaver/api/game/event/block/BrewingFuelEvent method stand()Lnet/minecraft/world/level/block/entity/BrewingStandBlockEntity;
+api-game net/weaver/api/game/event/block/BrewingFuelEvent method uses()I
+api-game net/weaver/api/game/event/block/BrushCompleteEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/BrushCompleteEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/block/BrushCompleteEvent method entity()Lnet/minecraft/world/entity/LivingEntity;
+api-game net/weaver/api/game/event/block/BrushCompleteEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/BrushCompleteEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/BrushCompleteEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/BrushCompleteEvent method setItem(Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/block/BrushCompleteEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/CauldronLevelChangeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/CauldronLevelChangeEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/weaver/api/game/event/block/CauldronLevelChangeEvent$Cause;)V
+api-game net/weaver/api/game/event/block/CauldronLevelChangeEvent method cause()Lnet/weaver/api/game/event/block/CauldronLevelChangeEvent$Cause;
+api-game net/weaver/api/game/event/block/CauldronLevelChangeEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/CauldronLevelChangeEvent method newState()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/CauldronLevelChangeEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/CauldronLevelChangeEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/CauldronLevelChangeEvent$Cause enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/block/CauldronLevelChangeEvent$Cause field DRIPSTONE Lnet/weaver/api/game/event/block/CauldronLevelChangeEvent$Cause; static final
+api-game net/weaver/api/game/event/block/CauldronLevelChangeEvent$Cause field PRECIPITATION Lnet/weaver/api/game/event/block/CauldronLevelChangeEvent$Cause; static final
+api-game net/weaver/api/game/event/block/CauldronLevelChangeEvent$Cause field USE Lnet/weaver/api/game/event/block/CauldronLevelChangeEvent$Cause; static final
+api-game net/weaver/api/game/event/block/CauldronLevelChangeEvent$Cause method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/block/CauldronLevelChangeEvent$Cause; static
+api-game net/weaver/api/game/event/block/CauldronLevelChangeEvent$Cause method values()[Lnet/weaver/api/game/event/block/CauldronLevelChangeEvent$Cause; static
+api-game net/weaver/api/game/event/block/ChiseledBookshelfEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/ChiseledBookshelfEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;ILnet/minecraft/world/item/ItemStack;Lnet/weaver/api/game/event/block/ChiseledBookshelfEvent$Kind;)V
+api-game net/weaver/api/game/event/block/ChiseledBookshelfEvent method book()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/ChiseledBookshelfEvent method kind()Lnet/weaver/api/game/event/block/ChiseledBookshelfEvent$Kind;
+api-game net/weaver/api/game/event/block/ChiseledBookshelfEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/ChiseledBookshelfEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/block/ChiseledBookshelfEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/ChiseledBookshelfEvent method slot()I
+api-game net/weaver/api/game/event/block/ChiseledBookshelfEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/block/ChiseledBookshelfEvent$Kind field ADD Lnet/weaver/api/game/event/block/ChiseledBookshelfEvent$Kind; static final
+api-game net/weaver/api/game/event/block/ChiseledBookshelfEvent$Kind field REMOVE Lnet/weaver/api/game/event/block/ChiseledBookshelfEvent$Kind; static final
+api-game net/weaver/api/game/event/block/ChiseledBookshelfEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/block/ChiseledBookshelfEvent$Kind; static
+api-game net/weaver/api/game/event/block/ChiseledBookshelfEvent$Kind method values()[Lnet/weaver/api/game/event/block/ChiseledBookshelfEvent$Kind; static
+api-game net/weaver/api/game/event/block/ComposterFillEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/ComposterFillEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/Entity;I)V
+api-game net/weaver/api/game/event/block/ComposterFillEvent method entity()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/block/ComposterFillEvent method layers()I
+api-game net/weaver/api/game/event/block/ComposterFillEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/ComposterFillEvent method originalLayers()I
+api-game net/weaver/api/game/event/block/ComposterFillEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/ComposterFillEvent method setLayers(I)V
+api-game net/weaver/api/game/event/block/ConduitActivateEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/ConduitActivateEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;ZI)V
+api-game net/weaver/api/game/event/block/ConduitActivateEvent method active()Z
+api-game net/weaver/api/game/event/block/ConduitActivateEvent method frameBlocks()I
+api-game net/weaver/api/game/event/block/ConduitActivateEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/ConduitActivateEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/ConduitAttackEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/ConduitAttackEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/LivingEntity;F)V
+api-game net/weaver/api/game/event/block/ConduitAttackEvent method damage()F
+api-game net/weaver/api/game/event/block/ConduitAttackEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/ConduitAttackEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/ConduitAttackEvent method setDamage(F)V
+api-game net/weaver/api/game/event/block/ConduitAttackEvent method target()Lnet/minecraft/world/entity/LivingEntity;
+api-game net/weaver/api/game/event/block/ConduitEffectEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/ConduitEffectEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/effect/MobEffectInstance;)V
+api-game net/weaver/api/game/event/block/ConduitEffectEvent method effect()Lnet/minecraft/world/effect/MobEffectInstance;
+api-game net/weaver/api/game/event/block/ConduitEffectEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/ConduitEffectEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/block/ConduitEffectEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/ConduitEffectEvent method setEffect(Lnet/minecraft/world/effect/MobEffectInstance;)V
+api-game net/weaver/api/game/event/block/CopperBulbToggleEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/CopperBulbToggleEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)V
+api-game net/weaver/api/game/event/block/CopperBulbToggleEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/CopperBulbToggleEvent method lit()Z
+api-game net/weaver/api/game/event/block/CopperBulbToggleEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/CopperBulbToggleEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/CrafterCraftEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/CrafterCraftEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/block/CrafterCraftEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/CrafterCraftEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/CrafterCraftEvent method result()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/CrafterCraftEvent method setResult(Lnet/minecraft/world/item/ItemStack;)V
 api-game net/weaver/api/game/event/block/CreateFluidSourceEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/block/CreateFluidSourceEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)V
 api-game net/weaver/api/game/event/block/CreateFluidSourceEvent method canConvert()Z
@@ -3083,6 +3301,46 @@ api-game net/weaver/api/game/event/block/CropGrowPreEvent method <init>(Lnet/min
 api-game net/weaver/api/game/event/block/CropGrowPreEvent method level()Lnet/minecraft/server/level/ServerLevel;
 api-game net/weaver/api/game/event/block/CropGrowPreEvent method pos()Lnet/minecraft/core/BlockPos;
 api-game net/weaver/api/game/event/block/CropGrowPreEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/DecoratedPotInsertEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/DecoratedPotInsertEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/block/DecoratedPotInsertEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/DecoratedPotInsertEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/DecoratedPotInsertEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/block/DecoratedPotInsertEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/DecoratedPotShatterEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/DecoratedPotShatterEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/projectile/Projectile;)V
+api-game net/weaver/api/game/event/block/DecoratedPotShatterEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/DecoratedPotShatterEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/DecoratedPotShatterEvent method projectile()Lnet/minecraft/world/entity/projectile/Projectile;
+api-game net/weaver/api/game/event/block/DispenseItemEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/DispenseItemEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;ILnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/block/DispenseItemEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/DispenseItemEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/DispenseItemEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/DispenseItemEvent method slot()I
+api-game net/weaver/api/game/event/block/DispenseItemEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/DragonEggTeleportEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/DragonEggTeleportEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)V
+api-game net/weaver/api/game/event/block/DragonEggTeleportEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/DragonEggTeleportEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/DragonEggTeleportEvent method target()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/DriedGhastHydrationEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/DriedGhastHydrationEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)V
+api-game net/weaver/api/game/event/block/DriedGhastHydrationEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/DriedGhastHydrationEvent method newHydration()I
+api-game net/weaver/api/game/event/block/DriedGhastHydrationEvent method oldHydration()I
+api-game net/weaver/api/game/event/block/DriedGhastHydrationEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/DriedGhastHydrationEvent method setNewHydration(I)V
+api-game net/weaver/api/game/event/block/DriedGhastHydrationEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/EnchantmentReplaceBlockEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/EnchantmentReplaceBlockEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/block/EnchantmentReplaceBlockEvent method entity()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/block/EnchantmentReplaceBlockEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/EnchantmentReplaceBlockEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/EnchantmentReplaceBlockEvent method newState()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/EnchantmentReplaceBlockEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/EnchantmentReplaceBlockEvent method setNewState(Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/EnchantmentReplaceBlockEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
 api-game net/weaver/api/game/event/block/FarmlandTrampleEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/block/FarmlandTrampleEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;D)V
 api-game net/weaver/api/game/event/block/FarmlandTrampleEvent method entity()Lnet/minecraft/world/entity/Entity;
@@ -3090,6 +3348,12 @@ api-game net/weaver/api/game/event/block/FarmlandTrampleEvent method fallDistanc
 api-game net/weaver/api/game/event/block/FarmlandTrampleEvent method level()Lnet/minecraft/server/level/ServerLevel;
 api-game net/weaver/api/game/event/block/FarmlandTrampleEvent method pos()Lnet/minecraft/core/BlockPos;
 api-game net/weaver/api/game/event/block/FarmlandTrampleEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/FireSpreadEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/FireSpreadEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/FireSpreadEvent method fire()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/FireSpreadEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/FireSpreadEvent method source()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/FireSpreadEvent method target()Lnet/minecraft/core/BlockPos;
 api-game net/weaver/api/game/event/block/FluidPlaceBlockEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/block/FluidPlaceBlockEvent method <init>(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
 api-game net/weaver/api/game/event/block/FluidPlaceBlockEvent method level()Lnet/minecraft/world/level/LevelAccessor;
@@ -3097,6 +3361,90 @@ api-game net/weaver/api/game/event/block/FluidPlaceBlockEvent method liquidPos()
 api-game net/weaver/api/game/event/block/FluidPlaceBlockEvent method newState()Lnet/minecraft/world/level/block/state/BlockState;
 api-game net/weaver/api/game/event/block/FluidPlaceBlockEvent method pos()Lnet/minecraft/core/BlockPos;
 api-game net/weaver/api/game/event/block/FluidPlaceBlockEvent method setNewState(Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/FurnaceBurnEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/FurnaceBurnEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;Lnet/minecraft/world/item/ItemStack;I)V
+api-game net/weaver/api/game/event/block/FurnaceBurnEvent method burnTime()I
+api-game net/weaver/api/game/event/block/FurnaceBurnEvent method fuel()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/FurnaceBurnEvent method furnace()Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;
+api-game net/weaver/api/game/event/block/FurnaceBurnEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/FurnaceBurnEvent method originalBurnTime()I
+api-game net/weaver/api/game/event/block/FurnaceBurnEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/FurnaceBurnEvent method setBurnTime(I)V
+api-game net/weaver/api/game/event/block/FurnaceCookTimeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/FurnaceCookTimeEvent method <init>(Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;I)V
+api-game net/weaver/api/game/event/block/FurnaceCookTimeEvent method cookTime()I
+api-game net/weaver/api/game/event/block/FurnaceCookTimeEvent method furnace()Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;
+api-game net/weaver/api/game/event/block/FurnaceCookTimeEvent method setCookTime(I)V
+api-game net/weaver/api/game/event/block/HopperTransferEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/HopperTransferEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/weaver/api/game/event/block/HopperTransferEvent$Kind;Lnet/minecraft/world/Container;Lnet/minecraft/world/Container;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/item/ItemEntity;)V
+api-game net/weaver/api/game/event/block/HopperTransferEvent method destination()Lnet/minecraft/world/Container;
+api-game net/weaver/api/game/event/block/HopperTransferEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/HopperTransferEvent method itemEntity()Lnet/minecraft/world/entity/item/ItemEntity;
+api-game net/weaver/api/game/event/block/HopperTransferEvent method kind()Lnet/weaver/api/game/event/block/HopperTransferEvent$Kind;
+api-game net/weaver/api/game/event/block/HopperTransferEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/HopperTransferEvent method source()Lnet/minecraft/world/Container;
+api-game net/weaver/api/game/event/block/HopperTransferEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/block/HopperTransferEvent$Kind field PICKUP Lnet/weaver/api/game/event/block/HopperTransferEvent$Kind; static final
+api-game net/weaver/api/game/event/block/HopperTransferEvent$Kind field PULL Lnet/weaver/api/game/event/block/HopperTransferEvent$Kind; static final
+api-game net/weaver/api/game/event/block/HopperTransferEvent$Kind field PUSH Lnet/weaver/api/game/event/block/HopperTransferEvent$Kind; static final
+api-game net/weaver/api/game/event/block/HopperTransferEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/block/HopperTransferEvent$Kind; static
+api-game net/weaver/api/game/event/block/HopperTransferEvent$Kind method values()[Lnet/weaver/api/game/event/block/HopperTransferEvent$Kind; static
+api-game net/weaver/api/game/event/block/ItemCookEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/ItemCookEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/weaver/api/game/event/block/ItemCookEvent$Source;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/block/ItemCookEvent method input()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/ItemCookEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/ItemCookEvent method originalResult()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/ItemCookEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/ItemCookEvent method result()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/ItemCookEvent method setResult(Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/block/ItemCookEvent method source()Lnet/weaver/api/game/event/block/ItemCookEvent$Source;
+api-game net/weaver/api/game/event/block/ItemCookEvent$Source enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/block/ItemCookEvent$Source field CAMPFIRE Lnet/weaver/api/game/event/block/ItemCookEvent$Source; static final
+api-game net/weaver/api/game/event/block/ItemCookEvent$Source field FURNACE Lnet/weaver/api/game/event/block/ItemCookEvent$Source; static final
+api-game net/weaver/api/game/event/block/ItemCookEvent$Source method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/block/ItemCookEvent$Source; static
+api-game net/weaver/api/game/event/block/ItemCookEvent$Source method values()[Lnet/weaver/api/game/event/block/ItemCookEvent$Source; static
+api-game net/weaver/api/game/event/block/JukeboxPlayEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/JukeboxPlayEvent method <init>(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Holder;)V
+api-game net/weaver/api/game/event/block/JukeboxPlayEvent method level()Lnet/minecraft/world/level/LevelAccessor;
+api-game net/weaver/api/game/event/block/JukeboxPlayEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/JukeboxPlayEvent method song()Lnet/minecraft/core/Holder;
+api-game net/weaver/api/game/event/block/JukeboxStopEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/JukeboxStopEvent method <init>(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Holder;)V
+api-game net/weaver/api/game/event/block/JukeboxStopEvent method level()Lnet/minecraft/world/level/LevelAccessor;
+api-game net/weaver/api/game/event/block/JukeboxStopEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/JukeboxStopEvent method song()Lnet/minecraft/core/Holder;
+api-game net/weaver/api/game/event/block/LeavesDecayEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/LeavesDecayEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/LeavesDecayEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/LeavesDecayEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/LeavesDecayEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/LecternBookEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/LecternBookEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/weaver/api/game/event/block/LecternBookEvent$Kind;)V
+api-game net/weaver/api/game/event/block/LecternBookEvent method book()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/LecternBookEvent method entity()Lnet/minecraft/world/entity/LivingEntity;
+api-game net/weaver/api/game/event/block/LecternBookEvent method kind()Lnet/weaver/api/game/event/block/LecternBookEvent$Kind;
+api-game net/weaver/api/game/event/block/LecternBookEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/LecternBookEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/LecternBookEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/block/LecternBookEvent$Kind field PLACE Lnet/weaver/api/game/event/block/LecternBookEvent$Kind; static final
+api-game net/weaver/api/game/event/block/LecternBookEvent$Kind field TAKE Lnet/weaver/api/game/event/block/LecternBookEvent$Kind; static final
+api-game net/weaver/api/game/event/block/LecternBookEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/block/LecternBookEvent$Kind; static
+api-game net/weaver/api/game/event/block/LecternBookEvent$Kind method values()[Lnet/weaver/api/game/event/block/LecternBookEvent$Kind; static
+api-game net/weaver/api/game/event/block/LecternPageTurnEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/LecternPageTurnEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;II)V
+api-game net/weaver/api/game/event/block/LecternPageTurnEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/LecternPageTurnEvent method oldPage()I
+api-game net/weaver/api/game/event/block/LecternPageTurnEvent method page()I
+api-game net/weaver/api/game/event/block/LecternPageTurnEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/LecternPageTurnEvent method setPage(I)V
+api-game net/weaver/api/game/event/block/LightningCopperCleanEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/LightningCopperCleanEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Z)V
+api-game net/weaver/api/game/event/block/LightningCopperCleanEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/LightningCopperCleanEvent method newState()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/LightningCopperCleanEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/LightningCopperCleanEvent method setNewState(Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/LightningCopperCleanEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/LightningCopperCleanEvent method struck()Z
 api-game net/weaver/api/game/event/block/NeighborNotifyEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/block/NeighborNotifyEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/core/Direction;)V
 api-game net/weaver/api/game/event/block/NeighborNotifyEvent method level()Lnet/minecraft/server/level/ServerLevel;
@@ -3140,6 +3488,135 @@ api-game net/weaver/api/game/event/block/PotionBrewPreEvent method <init>(Lnet/m
 api-game net/weaver/api/game/event/block/PotionBrewPreEvent method level()Lnet/minecraft/server/level/ServerLevel;
 api-game net/weaver/api/game/event/block/PotionBrewPreEvent method pos()Lnet/minecraft/core/BlockPos;
 api-game net/weaver/api/game/event/block/PotionBrewPreEvent method stand()Lnet/minecraft/world/level/block/entity/BrewingStandBlockEntity;
+api-game net/weaver/api/game/event/block/RedstoneWirePowerEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/RedstoneWirePowerEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;II)V
+api-game net/weaver/api/game/event/block/RedstoneWirePowerEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/RedstoneWirePowerEvent method oldPower()I
+api-game net/weaver/api/game/event/block/RedstoneWirePowerEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/RedstoneWirePowerEvent method power()I
+api-game net/weaver/api/game/event/block/RedstoneWirePowerEvent method setPower(I)V
+api-game net/weaver/api/game/event/block/ResinSpreadEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/ResinSpreadEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/ResinSpreadEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/ResinSpreadEvent method newState()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/ResinSpreadEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/ResinSpreadEvent method setNewState(Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/RespawnAnchorChargeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/RespawnAnchorChargeEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;I)V
+api-game net/weaver/api/game/event/block/RespawnAnchorChargeEvent method charge()I
+api-game net/weaver/api/game/event/block/RespawnAnchorChargeEvent method entity()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/block/RespawnAnchorChargeEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/RespawnAnchorChargeEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/RespawnAnchorChargeEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/SculkCatalystEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/SculkCatalystEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/LivingEntity;I)V
+api-game net/weaver/api/game/event/block/SculkCatalystEvent method charge()I
+api-game net/weaver/api/game/event/block/SculkCatalystEvent method entity()Lnet/minecraft/world/entity/LivingEntity;
+api-game net/weaver/api/game/event/block/SculkCatalystEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/SculkCatalystEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/SculkCatalystEvent method setCharge(I)V
+api-game net/weaver/api/game/event/block/SculkSensorActivateEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/SculkSensorActivateEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;II)V
+api-game net/weaver/api/game/event/block/SculkSensorActivateEvent method frequency()I
+api-game net/weaver/api/game/event/block/SculkSensorActivateEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/SculkSensorActivateEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/SculkSensorActivateEvent method power()I
+api-game net/weaver/api/game/event/block/SculkSensorActivateEvent method setPower(I)V
+api-game net/weaver/api/game/event/block/SculkSensorActivateEvent method source()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/block/SculkSensorActivateEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/SculkShriekEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/SculkShriekEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/Entity;I)V
+api-game net/weaver/api/game/event/block/SculkShriekEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/SculkShriekEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/SculkShriekEvent method source()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/block/SculkShriekEvent method warningLevel()I
+api-game net/weaver/api/game/event/block/SculkSpreadEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/SculkSpreadEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/weaver/api/game/event/block/SculkSpreadEvent$Kind;)V
+api-game net/weaver/api/game/event/block/SculkSpreadEvent method kind()Lnet/weaver/api/game/event/block/SculkSpreadEvent$Kind;
+api-game net/weaver/api/game/event/block/SculkSpreadEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/SculkSpreadEvent method newState()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/SculkSpreadEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/SculkSpreadEvent method setNewState(Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/block/SculkSpreadEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/SculkSpreadEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/block/SculkSpreadEvent$Kind field GROWTH Lnet/weaver/api/game/event/block/SculkSpreadEvent$Kind; static final
+api-game net/weaver/api/game/event/block/SculkSpreadEvent$Kind field SCULK Lnet/weaver/api/game/event/block/SculkSpreadEvent$Kind; static final
+api-game net/weaver/api/game/event/block/SculkSpreadEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/block/SculkSpreadEvent$Kind; static
+api-game net/weaver/api/game/event/block/SculkSpreadEvent$Kind method values()[Lnet/weaver/api/game/event/block/SculkSpreadEvent$Kind; static
+api-game net/weaver/api/game/event/block/ShelfSwapEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/ShelfSwapEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/weaver/api/game/event/block/ShelfSwapEvent$Kind;ILnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/block/ShelfSwapEvent method held()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/ShelfSwapEvent method kind()Lnet/weaver/api/game/event/block/ShelfSwapEvent$Kind;
+api-game net/weaver/api/game/event/block/ShelfSwapEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/ShelfSwapEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/block/ShelfSwapEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/ShelfSwapEvent method slot()I
+api-game net/weaver/api/game/event/block/ShelfSwapEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/block/ShelfSwapEvent$Kind field HOTBAR Lnet/weaver/api/game/event/block/ShelfSwapEvent$Kind; static final
+api-game net/weaver/api/game/event/block/ShelfSwapEvent$Kind field SINGLE Lnet/weaver/api/game/event/block/ShelfSwapEvent$Kind; static final
+api-game net/weaver/api/game/event/block/ShelfSwapEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/block/ShelfSwapEvent$Kind; static
+api-game net/weaver/api/game/event/block/ShelfSwapEvent$Kind method values()[Lnet/weaver/api/game/event/block/ShelfSwapEvent$Kind; static
+api-game net/weaver/api/game/event/block/SignChangeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/SignChangeEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;ZLjava/util/List;)V
+api-game net/weaver/api/game/event/block/SignChangeEvent method front()Z
+api-game net/weaver/api/game/event/block/SignChangeEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/SignChangeEvent method lines()Ljava/util/List;
+api-game net/weaver/api/game/event/block/SignChangeEvent method linesChanged()Z
+api-game net/weaver/api/game/event/block/SignChangeEvent method originalLines()Ljava/util/List;
+api-game net/weaver/api/game/event/block/SignChangeEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/block/SignChangeEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/SpongeAbsorbEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/SpongeAbsorbEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)V
+api-game net/weaver/api/game/event/block/SpongeAbsorbEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/SpongeAbsorbEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/TntPrimeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/TntPrimeEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/LivingEntity;)V
+api-game net/weaver/api/game/event/block/TntPrimeEvent method igniter()Lnet/minecraft/world/entity/LivingEntity;
+api-game net/weaver/api/game/event/block/TntPrimeEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/TntPrimeEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/TrialSpawnerOminousEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/TrialSpawnerOminousEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)V
+api-game net/weaver/api/game/event/block/TrialSpawnerOminousEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/TrialSpawnerOminousEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/TrialSpawnerRewardEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/TrialSpawnerRewardEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/resources/ResourceKey;Ljava/util/List;)V
+api-game net/weaver/api/game/event/block/TrialSpawnerRewardEvent method items()Ljava/util/List;
+api-game net/weaver/api/game/event/block/TrialSpawnerRewardEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/TrialSpawnerRewardEvent method lootTable()Lnet/minecraft/resources/ResourceKey;
+api-game net/weaver/api/game/event/block/TrialSpawnerRewardEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/TrialSpawnerSpawnEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/TrialSpawnerSpawnEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/Entity;Z)V
+api-game net/weaver/api/game/event/block/TrialSpawnerSpawnEvent method entity()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/block/TrialSpawnerSpawnEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/TrialSpawnerSpawnEvent method ominous()Z
+api-game net/weaver/api/game/event/block/TrialSpawnerSpawnEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/TurtleEggTrampleEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/TurtleEggTrampleEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;)V
+api-game net/weaver/api/game/event/block/TurtleEggTrampleEvent method entity()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/block/TurtleEggTrampleEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/block/TurtleEggTrampleEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/TurtleEggTrampleEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/block/VaultKeyUseEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/VaultKeyUseEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;ZZZ)V
+api-game net/weaver/api/game/event/block/VaultKeyUseEvent method alreadyRewarded()Z
+api-game net/weaver/api/game/event/block/VaultKeyUseEvent method key()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/block/VaultKeyUseEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/VaultKeyUseEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/block/VaultKeyUseEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/VaultKeyUseEvent method rewardAgain()Z
+api-game net/weaver/api/game/event/block/VaultKeyUseEvent method setRewardAgain(Z)V
+api-game net/weaver/api/game/event/block/VaultKeyUseEvent method validKey()Z
+api-game net/weaver/api/game/event/block/VaultRewardEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/VaultRewardEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;)V
+api-game net/weaver/api/game/event/block/VaultRewardEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/VaultRewardEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/block/VaultRewardEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/VaultRewardEvent method rewards()Ljava/util/List;
+api-game net/weaver/api/game/event/block/WardenSummonEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/block/WardenSummonEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;I)V
+api-game net/weaver/api/game/event/block/WardenSummonEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/block/WardenSummonEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/block/WardenSummonEvent method warningLevel()I
 api-game net/weaver/api/game/event/client/AddClientReloadListenersEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/client/AddClientReloadListenersEvent method <init>(Lnet/minecraft/server/packs/resources/ReloadableResourceManager;)V
 api-game net/weaver/api/game/event/client/AddClientReloadListenersEvent method addListener(Lnet/minecraft/server/packs/resources/PreparableReloadListener;)V
@@ -3486,6 +3963,33 @@ api-game net/weaver/api/game/event/client/ToastAddEvent method toast()Lnet/minec
 api-game net/weaver/api/game/event/client/WindowResizeEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/client/WindowResizeEvent method <init>(Lcom/mojang/blaze3d/platform/Window;)V
 api-game net/weaver/api/game/event/client/WindowResizeEvent method window()Lcom/mojang/blaze3d/platform/Window;
+api-game net/weaver/api/game/event/living/AgeLockEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/AgeLockEvent method <init>(Lnet/minecraft/world/entity/Mob;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Z)V
+api-game net/weaver/api/game/event/living/AgeLockEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/living/AgeLockEvent method lock()Z
+api-game net/weaver/api/game/event/living/AgeLockEvent method mob()Lnet/minecraft/world/entity/Mob;
+api-game net/weaver/api/game/event/living/AgeLockEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/living/AllayDuplicateEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/AllayDuplicateEvent method <init>(Lnet/minecraft/world/entity/animal/allay/Allay;)V
+api-game net/weaver/api/game/event/living/AllayDuplicateEvent method allay()Lnet/minecraft/world/entity/animal/allay/Allay;
+api-game net/weaver/api/game/event/living/AnimalLoveEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/AnimalLoveEvent method <init>(Lnet/minecraft/world/entity/animal/Animal;Lnet/minecraft/world/entity/player/Player;)V
+api-game net/weaver/api/game/event/living/AnimalLoveEvent method animal()Lnet/minecraft/world/entity/animal/Animal;
+api-game net/weaver/api/game/event/living/AnimalLoveEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/living/ArmadilloRollEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/ArmadilloRollEvent method <init>(Lnet/minecraft/world/entity/animal/armadillo/Armadillo;Z)V
+api-game net/weaver/api/game/event/living/ArmadilloRollEvent method armadillo()Lnet/minecraft/world/entity/animal/armadillo/Armadillo;
+api-game net/weaver/api/game/event/living/ArmadilloRollEvent method rollingUp()Z
+api-game net/weaver/api/game/event/living/ArmadilloScuteEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/ArmadilloScuteEvent method <init>(Lnet/minecraft/world/entity/animal/armadillo/Armadillo;Lnet/minecraft/world/entity/Entity;Lnet/weaver/api/game/event/living/ArmadilloScuteEvent$Cause;)V
+api-game net/weaver/api/game/event/living/ArmadilloScuteEvent method armadillo()Lnet/minecraft/world/entity/animal/armadillo/Armadillo;
+api-game net/weaver/api/game/event/living/ArmadilloScuteEvent method brusher()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/living/ArmadilloScuteEvent method cause()Lnet/weaver/api/game/event/living/ArmadilloScuteEvent$Cause;
+api-game net/weaver/api/game/event/living/ArmadilloScuteEvent$Cause enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/living/ArmadilloScuteEvent$Cause field BRUSH Lnet/weaver/api/game/event/living/ArmadilloScuteEvent$Cause; static final
+api-game net/weaver/api/game/event/living/ArmadilloScuteEvent$Cause field TIME Lnet/weaver/api/game/event/living/ArmadilloScuteEvent$Cause; static final
+api-game net/weaver/api/game/event/living/ArmadilloScuteEvent$Cause method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/living/ArmadilloScuteEvent$Cause; static
+api-game net/weaver/api/game/event/living/ArmadilloScuteEvent$Cause method values()[Lnet/weaver/api/game/event/living/ArmadilloScuteEvent$Cause; static
 api-game net/weaver/api/game/event/living/ArmorHurtEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/living/ArmorHurtEvent method <init>(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/item/ItemStack;I)V
 api-game net/weaver/api/game/event/living/ArmorHurtEvent method armor()Lnet/minecraft/world/item/ItemStack;
@@ -3493,12 +3997,43 @@ api-game net/weaver/api/game/event/living/ArmorHurtEvent method damage()I
 api-game net/weaver/api/game/event/living/ArmorHurtEvent method entity()Lnet/minecraft/world/entity/LivingEntity;
 api-game net/weaver/api/game/event/living/ArmorHurtEvent method setDamage(I)V
 api-game net/weaver/api/game/event/living/ArmorHurtEvent method slot()Lnet/minecraft/world/entity/EquipmentSlot;
+api-game net/weaver/api/game/event/living/BabyGrowUpEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/BabyGrowUpEvent method <init>(Lnet/minecraft/world/entity/AgeableMob;Lnet/minecraft/server/level/ServerLevel;II)V
+api-game net/weaver/api/game/event/living/BabyGrowUpEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/living/BabyGrowUpEvent method mob()Lnet/minecraft/world/entity/AgeableMob;
+api-game net/weaver/api/game/event/living/BabyGrowUpEvent method newAge()I
+api-game net/weaver/api/game/event/living/BabyGrowUpEvent method oldAge()I
 api-game net/weaver/api/game/event/living/CanContinueSleepingEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/living/CanContinueSleepingEvent method <init>(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;)V
 api-game net/weaver/api/game/event/living/CanContinueSleepingEvent method continueSleeping()Z
 api-game net/weaver/api/game/event/living/CanContinueSleepingEvent method entity()Lnet/minecraft/world/entity/LivingEntity;
 api-game net/weaver/api/game/event/living/CanContinueSleepingEvent method problem()Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
 api-game net/weaver/api/game/event/living/CanContinueSleepingEvent method setContinueSleeping(Z)V
+api-game net/weaver/api/game/event/living/CopperGolemStatueEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/CopperGolemStatueEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/weaver/api/game/event/living/CopperGolemStatueEvent$Kind;Lnet/minecraft/world/entity/animal/golem/CopperGolem;Lnet/minecraft/world/entity/player/Player;)V
+api-game net/weaver/api/game/event/living/CopperGolemStatueEvent method golem()Lnet/minecraft/world/entity/animal/golem/CopperGolem;
+api-game net/weaver/api/game/event/living/CopperGolemStatueEvent method kind()Lnet/weaver/api/game/event/living/CopperGolemStatueEvent$Kind;
+api-game net/weaver/api/game/event/living/CopperGolemStatueEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/living/CopperGolemStatueEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/living/CopperGolemStatueEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/living/CopperGolemStatueEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/living/CopperGolemStatueEvent$Kind field REVIVE Lnet/weaver/api/game/event/living/CopperGolemStatueEvent$Kind; static final
+api-game net/weaver/api/game/event/living/CopperGolemStatueEvent$Kind field TO_STATUE Lnet/weaver/api/game/event/living/CopperGolemStatueEvent$Kind; static final
+api-game net/weaver/api/game/event/living/CopperGolemStatueEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/living/CopperGolemStatueEvent$Kind; static
+api-game net/weaver/api/game/event/living/CopperGolemStatueEvent$Kind method values()[Lnet/weaver/api/game/event/living/CopperGolemStatueEvent$Kind; static
+api-game net/weaver/api/game/event/living/CreeperChargeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/CreeperChargeEvent method <init>(Lnet/minecraft/world/entity/monster/Creeper;Lnet/minecraft/world/entity/LightningBolt;)V
+api-game net/weaver/api/game/event/living/CreeperChargeEvent method bolt()Lnet/minecraft/world/entity/LightningBolt;
+api-game net/weaver/api/game/event/living/CreeperChargeEvent method creeper()Lnet/minecraft/world/entity/monster/Creeper;
+api-game net/weaver/api/game/event/living/CreeperIgniteEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/CreeperIgniteEvent method <init>(Lnet/minecraft/world/entity/monster/Creeper;)V
+api-game net/weaver/api/game/event/living/CreeperIgniteEvent method creeper()Lnet/minecraft/world/entity/monster/Creeper;
+api-game net/weaver/api/game/event/living/DragonPhaseChangeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/DragonPhaseChangeEvent method <init>(Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;)V
+api-game net/weaver/api/game/event/living/DragonPhaseChangeEvent method dragon()Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;
+api-game net/weaver/api/game/event/living/DragonPhaseChangeEvent method oldPhase()Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+api-game net/weaver/api/game/event/living/DragonPhaseChangeEvent method phase()Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+api-game net/weaver/api/game/event/living/DragonPhaseChangeEvent method setPhase(Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;)V
 api-game net/weaver/api/game/event/living/EffectParticleModificationEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/living/EffectParticleModificationEvent method <init>(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/core/particles/ParticleOptions;Z)V
 api-game net/weaver/api/game/event/living/EffectParticleModificationEvent method effect()Lnet/minecraft/world/effect/MobEffectInstance;
@@ -3507,10 +4042,45 @@ api-game net/weaver/api/game/event/living/EffectParticleModificationEvent method
 api-game net/weaver/api/game/event/living/EffectParticleModificationEvent method setOptions(Lnet/minecraft/core/particles/ParticleOptions;)V
 api-game net/weaver/api/game/event/living/EffectParticleModificationEvent method setVisible(Z)V
 api-game net/weaver/api/game/event/living/EffectParticleModificationEvent method visible()Z
+api-game net/weaver/api/game/event/living/EnchantmentImpulseEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/EnchantmentImpulseEvent method <init>(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/ItemStack;ILnet/minecraft/world/phys/Vec3;)V
+api-game net/weaver/api/game/event/living/EnchantmentImpulseEvent method enchantmentLevel()I
+api-game net/weaver/api/game/event/living/EnchantmentImpulseEvent method entity()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/living/EnchantmentImpulseEvent method impulse()Lnet/minecraft/world/phys/Vec3;
+api-game net/weaver/api/game/event/living/EnchantmentImpulseEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/living/EnchantmentImpulseEvent method setImpulse(Lnet/minecraft/world/phys/Vec3;)V
 api-game net/weaver/api/game/event/living/EndermanAngerEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/living/EndermanAngerEvent method <init>(Lnet/minecraft/world/entity/monster/Enderman;Lnet/minecraft/world/entity/player/Player;)V
 api-game net/weaver/api/game/event/living/EndermanAngerEvent method enderman()Lnet/minecraft/world/entity/monster/Enderman;
 api-game net/weaver/api/game/event/living/EndermanAngerEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/living/EndermanBlockEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/EndermanBlockEvent method <init>(Lnet/minecraft/world/entity/monster/Enderman;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/weaver/api/game/event/living/EndermanBlockEvent$Kind;)V
+api-game net/weaver/api/game/event/living/EndermanBlockEvent method enderman()Lnet/minecraft/world/entity/monster/Enderman;
+api-game net/weaver/api/game/event/living/EndermanBlockEvent method kind()Lnet/weaver/api/game/event/living/EndermanBlockEvent$Kind;
+api-game net/weaver/api/game/event/living/EndermanBlockEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/living/EndermanBlockEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/living/EndermanBlockEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/living/EndermanBlockEvent$Kind field PLACE Lnet/weaver/api/game/event/living/EndermanBlockEvent$Kind; static final
+api-game net/weaver/api/game/event/living/EndermanBlockEvent$Kind field TAKE Lnet/weaver/api/game/event/living/EndermanBlockEvent$Kind; static final
+api-game net/weaver/api/game/event/living/EndermanBlockEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/living/EndermanBlockEvent$Kind; static
+api-game net/weaver/api/game/event/living/EndermanBlockEvent$Kind method values()[Lnet/weaver/api/game/event/living/EndermanBlockEvent$Kind; static
+api-game net/weaver/api/game/event/living/EntityBreakDoorEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/EntityBreakDoorEvent method <init>(Lnet/minecraft/world/entity/Mob;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/living/EntityBreakDoorEvent method door()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/living/EntityBreakDoorEvent method mob()Lnet/minecraft/world/entity/Mob;
+api-game net/weaver/api/game/event/living/EntityBreakDoorEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/living/EntityLeashEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/EntityLeashEvent method <init>(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;Lnet/weaver/api/game/event/living/EntityLeashEvent$Kind;Z)V
+api-game net/weaver/api/game/event/living/EntityLeashEvent method dropsLead()Z
+api-game net/weaver/api/game/event/living/EntityLeashEvent method entity()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/living/EntityLeashEvent method holder()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/living/EntityLeashEvent method kind()Lnet/weaver/api/game/event/living/EntityLeashEvent$Kind;
+api-game net/weaver/api/game/event/living/EntityLeashEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/living/EntityLeashEvent$Kind field ATTACH Lnet/weaver/api/game/event/living/EntityLeashEvent$Kind; static final
+api-game net/weaver/api/game/event/living/EntityLeashEvent$Kind field BREAK Lnet/weaver/api/game/event/living/EntityLeashEvent$Kind; static final
+api-game net/weaver/api/game/event/living/EntityLeashEvent$Kind field DETACH Lnet/weaver/api/game/event/living/EntityLeashEvent$Kind; static final
+api-game net/weaver/api/game/event/living/EntityLeashEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/living/EntityLeashEvent$Kind; static
+api-game net/weaver/api/game/event/living/EntityLeashEvent$Kind method values()[Lnet/weaver/api/game/event/living/EntityLeashEvent$Kind; static
 api-game net/weaver/api/game/event/living/FinalizeSpawnEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/living/FinalizeSpawnEvent method <init>(Lnet/minecraft/world/entity/Mob;Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/world/entity/EntitySpawnReason;)V
 api-game net/weaver/api/game/event/living/FinalizeSpawnEvent method level()Lnet/minecraft/world/level/ServerLevelAccessor;
@@ -3524,6 +4094,10 @@ api-game net/weaver/api/game/event/living/GetEquipmentDropChanceEvent method dro
 api-game net/weaver/api/game/event/living/GetEquipmentDropChanceEvent method entity()Lnet/minecraft/world/entity/LivingEntity;
 api-game net/weaver/api/game/event/living/GetEquipmentDropChanceEvent method setDropChance(F)V
 api-game net/weaver/api/game/event/living/GetEquipmentDropChanceEvent method source()Lnet/minecraft/world/damagesource/DamageSource;
+api-game net/weaver/api/game/event/living/GoatRamEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/GoatRamEvent method <init>(Lnet/minecraft/world/entity/animal/goat/Goat;Lnet/minecraft/world/entity/LivingEntity;)V
+api-game net/weaver/api/game/event/living/GoatRamEvent method goat()Lnet/minecraft/world/entity/animal/goat/Goat;
+api-game net/weaver/api/game/event/living/GoatRamEvent method target()Lnet/minecraft/world/entity/LivingEntity;
 api-game net/weaver/api/game/event/living/LivingBreatheEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/living/LivingBreatheEvent method <init>(Lnet/minecraft/world/entity/LivingEntity;Z)V
 api-game net/weaver/api/game/event/living/LivingBreatheEvent method canBreathe()Z
@@ -3668,6 +4242,13 @@ api-game net/weaver/api/game/event/living/LivingVisibilityEvent method lookingEn
 api-game net/weaver/api/game/event/living/LivingVisibilityEvent method modifyVisibility(D)V
 api-game net/weaver/api/game/event/living/LivingVisibilityEvent method setVisibility(D)V
 api-game net/weaver/api/game/event/living/LivingVisibilityEvent method visibility()D
+api-game net/weaver/api/game/event/living/MaceSmashEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/MaceSmashEvent method <init>(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/Entity;DF)V
+api-game net/weaver/api/game/event/living/MaceSmashEvent method attacker()Lnet/minecraft/world/entity/LivingEntity;
+api-game net/weaver/api/game/event/living/MaceSmashEvent method bonus()F
+api-game net/weaver/api/game/event/living/MaceSmashEvent method fallDistance()D
+api-game net/weaver/api/game/event/living/MaceSmashEvent method setBonus(F)V
+api-game net/weaver/api/game/event/living/MaceSmashEvent method target()Lnet/minecraft/world/entity/Entity;
 api-game net/weaver/api/game/event/living/MobDespawnEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/living/MobDespawnEvent method <init>(Lnet/minecraft/world/entity/Mob;)V
 api-game net/weaver/api/game/event/living/MobDespawnEvent method decision()Lnet/weaver/api/game/event/living/MobDespawnEvent$Decision;
@@ -3696,15 +4277,113 @@ api-game net/weaver/api/game/event/living/MobEffectRemoveEvent class final exten
 api-game net/weaver/api/game/event/living/MobEffectRemoveEvent method <init>(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/core/Holder;)V
 api-game net/weaver/api/game/event/living/MobEffectRemoveEvent method effect()Lnet/minecraft/core/Holder;
 api-game net/weaver/api/game/event/living/MobEffectRemoveEvent method entity()Lnet/minecraft/world/entity/LivingEntity;
+api-game net/weaver/api/game/event/living/MobEquipEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/MobEquipEvent method <init>(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/living/MobEquipEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/living/MobEquipEvent method mob()Lnet/minecraft/world/entity/LivingEntity;
+api-game net/weaver/api/game/event/living/MobEquipEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/living/MobEquipEvent method slot()Lnet/minecraft/world/entity/EquipmentSlot;
+api-game net/weaver/api/game/event/living/MobItemTransportEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/MobItemTransportEvent method <init>(Lnet/minecraft/world/entity/PathfinderMob;Lnet/minecraft/world/Container;Lnet/weaver/api/game/event/living/MobItemTransportEvent$Kind;)V
+api-game net/weaver/api/game/event/living/MobItemTransportEvent method container()Lnet/minecraft/world/Container;
+api-game net/weaver/api/game/event/living/MobItemTransportEvent method kind()Lnet/weaver/api/game/event/living/MobItemTransportEvent$Kind;
+api-game net/weaver/api/game/event/living/MobItemTransportEvent method mob()Lnet/minecraft/world/entity/PathfinderMob;
+api-game net/weaver/api/game/event/living/MobItemTransportEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/living/MobItemTransportEvent$Kind field PICK_UP Lnet/weaver/api/game/event/living/MobItemTransportEvent$Kind; static final
+api-game net/weaver/api/game/event/living/MobItemTransportEvent$Kind field PUT_DOWN Lnet/weaver/api/game/event/living/MobItemTransportEvent$Kind; static final
+api-game net/weaver/api/game/event/living/MobItemTransportEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/living/MobItemTransportEvent$Kind; static
+api-game net/weaver/api/game/event/living/MobItemTransportEvent$Kind method values()[Lnet/weaver/api/game/event/living/MobItemTransportEvent$Kind; static
+api-game net/weaver/api/game/event/living/MobPickupItemEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/MobPickupItemEvent method <init>(Lnet/minecraft/world/entity/Mob;Lnet/minecraft/world/entity/item/ItemEntity;)V
+api-game net/weaver/api/game/event/living/MobPickupItemEvent method item()Lnet/minecraft/world/entity/item/ItemEntity;
+api-game net/weaver/api/game/event/living/MobPickupItemEvent method mob()Lnet/minecraft/world/entity/Mob;
 api-game net/weaver/api/game/event/living/MobSplitEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/living/MobSplitEvent method <init>(Lnet/minecraft/world/entity/Mob;I)V
 api-game net/weaver/api/game/event/living/MobSplitEvent method childCount()I
 api-game net/weaver/api/game/event/living/MobSplitEvent method parent()Lnet/minecraft/world/entity/Mob;
+api-game net/weaver/api/game/event/living/MobVariantEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/MobVariantEvent method <init>(Lnet/minecraft/world/entity/Mob;Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/Holder$Reference;)V
+api-game net/weaver/api/game/event/living/MobVariantEvent method level()Lnet/minecraft/world/level/ServerLevelAccessor;
+api-game net/weaver/api/game/event/living/MobVariantEvent method mob()Lnet/minecraft/world/entity/Mob;
+api-game net/weaver/api/game/event/living/MobVariantEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/living/MobVariantEvent method registry()Lnet/minecraft/resources/ResourceKey;
+api-game net/weaver/api/game/event/living/MobVariantEvent method setVariant(Lnet/minecraft/core/Holder$Reference;)V
+api-game net/weaver/api/game/event/living/MobVariantEvent method variant()Lnet/minecraft/core/Holder$Reference;
+api-game net/weaver/api/game/event/living/PandaSneezeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/PandaSneezeEvent method <init>(Lnet/minecraft/world/entity/animal/panda/Panda;Lnet/minecraft/server/level/ServerLevel;)V
+api-game net/weaver/api/game/event/living/PandaSneezeEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/living/PandaSneezeEvent method panda()Lnet/minecraft/world/entity/animal/panda/Panda;
+api-game net/weaver/api/game/event/living/PiglinBarterEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/PiglinBarterEvent method <init>(Lnet/minecraft/world/entity/monster/piglin/Piglin;Lnet/minecraft/world/item/ItemStack;Ljava/util/List;)V
+api-game net/weaver/api/game/event/living/PiglinBarterEvent method input()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/living/PiglinBarterEvent method outcome()Ljava/util/List;
+api-game net/weaver/api/game/event/living/PiglinBarterEvent method piglin()Lnet/minecraft/world/entity/monster/piglin/Piglin;
+api-game net/weaver/api/game/event/living/RideableJumpEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/RideableJumpEvent method <init>(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/player/Player;I)V
+api-game net/weaver/api/game/event/living/RideableJumpEvent method power()I
+api-game net/weaver/api/game/event/living/RideableJumpEvent method rider()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/living/RideableJumpEvent method vehicle()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/living/SheepDyeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/SheepDyeEvent method <init>(Lnet/minecraft/world/entity/animal/sheep/Sheep;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/DyeColor;)V
+api-game net/weaver/api/game/event/living/SheepDyeEvent method color()Lnet/minecraft/world/item/DyeColor;
+api-game net/weaver/api/game/event/living/SheepDyeEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/living/SheepDyeEvent method setColor(Lnet/minecraft/world/item/DyeColor;)V
+api-game net/weaver/api/game/event/living/SheepDyeEvent method sheep()Lnet/minecraft/world/entity/animal/sheep/Sheep;
+api-game net/weaver/api/game/event/living/SheepRegrowWoolEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/SheepRegrowWoolEvent method <init>(Lnet/minecraft/world/entity/animal/sheep/Sheep;)V
+api-game net/weaver/api/game/event/living/SheepRegrowWoolEvent method sheep()Lnet/minecraft/world/entity/animal/sheep/Sheep;
+api-game net/weaver/api/game/event/living/SnifferDigEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/SnifferDigEvent method <init>(Lnet/minecraft/world/entity/animal/sniffer/Sniffer;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/living/SnifferDigEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/living/SnifferDigEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/living/SnifferDigEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/living/SnifferDigEvent method setItem(Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/living/SnifferDigEvent method sniffer()Lnet/minecraft/world/entity/animal/sniffer/Sniffer;
 api-game net/weaver/api/game/event/living/SpawnClusterSizeEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/living/SpawnClusterSizeEvent method <init>(Lnet/minecraft/world/entity/Mob;I)V
 api-game net/weaver/api/game/event/living/SpawnClusterSizeEvent method mob()Lnet/minecraft/world/entity/Mob;
 api-game net/weaver/api/game/event/living/SpawnClusterSizeEvent method setSize(I)V
 api-game net/weaver/api/game/event/living/SpawnClusterSizeEvent method size()I
+api-game net/weaver/api/game/event/living/SpearStabEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/SpearStabEvent method <init>(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/ItemStack;Lnet/weaver/api/game/event/living/SpearStabEvent$Kind;FZZZ)V
+api-game net/weaver/api/game/event/living/SpearStabEvent method attacker()Lnet/minecraft/world/entity/LivingEntity;
+api-game net/weaver/api/game/event/living/SpearStabEvent method damage()F
+api-game net/weaver/api/game/event/living/SpearStabEvent method dealsDamage()Z
+api-game net/weaver/api/game/event/living/SpearStabEvent method dismount()Z
+api-game net/weaver/api/game/event/living/SpearStabEvent method kind()Lnet/weaver/api/game/event/living/SpearStabEvent$Kind;
+api-game net/weaver/api/game/event/living/SpearStabEvent method knockback()Z
+api-game net/weaver/api/game/event/living/SpearStabEvent method setDamage(F)V
+api-game net/weaver/api/game/event/living/SpearStabEvent method setDealsDamage(Z)V
+api-game net/weaver/api/game/event/living/SpearStabEvent method setDismount(Z)V
+api-game net/weaver/api/game/event/living/SpearStabEvent method setKnockback(Z)V
+api-game net/weaver/api/game/event/living/SpearStabEvent method target()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/living/SpearStabEvent method weapon()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/living/SpearStabEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/living/SpearStabEvent$Kind field CHARGE Lnet/weaver/api/game/event/living/SpearStabEvent$Kind; static final
+api-game net/weaver/api/game/event/living/SpearStabEvent$Kind field JAB Lnet/weaver/api/game/event/living/SpearStabEvent$Kind; static final
+api-game net/weaver/api/game/event/living/SpearStabEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/living/SpearStabEvent$Kind; static
+api-game net/weaver/api/game/event/living/SpearStabEvent$Kind method values()[Lnet/weaver/api/game/event/living/SpearStabEvent$Kind; static
+api-game net/weaver/api/game/event/living/VillagerAcquireTradeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/VillagerAcquireTradeEvent method <init>(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/trading/VillagerTrade;Lnet/minecraft/world/item/trading/MerchantOffer;)V
+api-game net/weaver/api/game/event/living/VillagerAcquireTradeEvent method merchant()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/living/VillagerAcquireTradeEvent method offer()Lnet/minecraft/world/item/trading/MerchantOffer;
+api-game net/weaver/api/game/event/living/VillagerAcquireTradeEvent method originalOffer()Lnet/minecraft/world/item/trading/MerchantOffer;
+api-game net/weaver/api/game/event/living/VillagerAcquireTradeEvent method setOffer(Lnet/minecraft/world/item/trading/MerchantOffer;)V
+api-game net/weaver/api/game/event/living/VillagerAcquireTradeEvent method trade()Lnet/minecraft/world/item/trading/VillagerTrade;
+api-game net/weaver/api/game/event/living/VillagerCareerChangeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/VillagerCareerChangeEvent method <init>(Lnet/minecraft/world/entity/npc/villager/Villager;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;)V
+api-game net/weaver/api/game/event/living/VillagerCareerChangeEvent method from()Lnet/minecraft/core/Holder;
+api-game net/weaver/api/game/event/living/VillagerCareerChangeEvent method to()Lnet/minecraft/core/Holder;
+api-game net/weaver/api/game/event/living/VillagerCareerChangeEvent method villager()Lnet/minecraft/world/entity/npc/villager/Villager;
+api-game net/weaver/api/game/event/living/VillagerRestockEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/VillagerRestockEvent method <init>(Lnet/minecraft/world/entity/npc/villager/Villager;)V
+api-game net/weaver/api/game/event/living/VillagerRestockEvent method villager()Lnet/minecraft/world/entity/npc/villager/Villager;
+api-game net/weaver/api/game/event/living/WardenAngerEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/living/WardenAngerEvent method <init>(Lnet/minecraft/world/entity/monster/warden/Warden;Lnet/minecraft/world/entity/Entity;I)V
+api-game net/weaver/api/game/event/living/WardenAngerEvent method amount()I
+api-game net/weaver/api/game/event/living/WardenAngerEvent method setAmount(I)V
+api-game net/weaver/api/game/event/living/WardenAngerEvent method target()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/living/WardenAngerEvent method warden()Lnet/minecraft/world/entity/monster/warden/Warden;
 api-game net/weaver/api/game/event/player/AdvancementProgressEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/player/AdvancementProgressEvent method <init>(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/advancements/AdvancementHolder;Ljava/lang/String;Z)V
 api-game net/weaver/api/game/event/player/AdvancementProgressEvent method advancement()Lnet/minecraft/advancements/AdvancementHolder;
@@ -3725,6 +4404,13 @@ api-game net/weaver/api/game/event/player/AnvilCraftPreEvent method menu()Lnet/m
 api-game net/weaver/api/game/event/player/AnvilCraftPreEvent method output()Lnet/minecraft/world/item/ItemStack;
 api-game net/weaver/api/game/event/player/AnvilCraftPreEvent method player()Lnet/minecraft/world/entity/player/Player;
 api-game net/weaver/api/game/event/player/AnvilCraftPreEvent method right()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/player/ArmorStandManipulateEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/ArmorStandManipulateEvent method <init>(Lnet/minecraft/world/entity/decoration/ArmorStand;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/player/ArmorStandManipulateEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/player/ArmorStandManipulateEvent method playerItem()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/player/ArmorStandManipulateEvent method slot()Lnet/minecraft/world/entity/EquipmentSlot;
+api-game net/weaver/api/game/event/player/ArmorStandManipulateEvent method stand()Lnet/minecraft/world/entity/decoration/ArmorStand;
+api-game net/weaver/api/game/event/player/ArmorStandManipulateEvent method standItem()Lnet/minecraft/world/item/ItemStack;
 api-game net/weaver/api/game/event/player/ArrowLooseEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/player/ArrowLooseEvent method <init>(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;I)V
 api-game net/weaver/api/game/event/player/ArrowLooseEvent method bow()Lnet/minecraft/world/item/ItemStack;
@@ -3736,6 +4422,51 @@ api-game net/weaver/api/game/event/player/ArrowNockEvent method <init>(Lnet/mine
 api-game net/weaver/api/game/event/player/ArrowNockEvent method bow()Lnet/minecraft/world/item/ItemStack;
 api-game net/weaver/api/game/event/player/ArrowNockEvent method hand()Lnet/minecraft/world/InteractionHand;
 api-game net/weaver/api/game/event/player/ArrowNockEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/player/ArrowPickupEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/ArrowPickupEvent method <init>(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/projectile/arrow/AbstractArrow;)V
+api-game net/weaver/api/game/event/player/ArrowPickupEvent method arrow()Lnet/minecraft/world/entity/projectile/arrow/AbstractArrow;
+api-game net/weaver/api/game/event/player/ArrowPickupEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/player/BeaconEffectEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/BeaconEffectEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/effect/MobEffectInstance;Z)V
+api-game net/weaver/api/game/event/player/BeaconEffectEvent method effect()Lnet/minecraft/world/effect/MobEffectInstance;
+api-game net/weaver/api/game/event/player/BeaconEffectEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/player/BeaconEffectEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/player/BeaconEffectEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/player/BeaconEffectEvent method primary()Z
+api-game net/weaver/api/game/event/player/BeaconEffectEvent method setEffect(Lnet/minecraft/world/effect/MobEffectInstance;)V
+api-game net/weaver/api/game/event/player/BookEditEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/BookEditEvent method <init>(Lnet/minecraft/server/level/ServerPlayer;ILjava/util/List;Ljava/lang/String;)V
+api-game net/weaver/api/game/event/player/BookEditEvent method pages()Ljava/util/List;
+api-game net/weaver/api/game/event/player/BookEditEvent method player()Lnet/minecraft/server/level/ServerPlayer;
+api-game net/weaver/api/game/event/player/BookEditEvent method setTitle(Ljava/lang/String;)V
+api-game net/weaver/api/game/event/player/BookEditEvent method signing()Z
+api-game net/weaver/api/game/event/player/BookEditEvent method slot()I
+api-game net/weaver/api/game/event/player/BookEditEvent method title()Ljava/lang/String;
+api-game net/weaver/api/game/event/player/BucketEmptyEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/BucketEmptyEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/Item;Lnet/minecraft/world/entity/LivingEntity;)V
+api-game net/weaver/api/game/event/player/BucketEmptyEvent method bucket()Lnet/minecraft/world/item/Item;
+api-game net/weaver/api/game/event/player/BucketEmptyEvent method entity()Lnet/minecraft/world/entity/LivingEntity;
+api-game net/weaver/api/game/event/player/BucketEmptyEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/player/BucketEmptyEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/player/BucketFillEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/BucketFillEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/player/BucketFillEvent method entity()Lnet/minecraft/world/entity/LivingEntity;
+api-game net/weaver/api/game/event/player/BucketFillEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/player/BucketFillEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/player/BucketFillEvent method result()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/player/BucketFillEvent method setResult(Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/player/BucketFillEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/player/BundleChangeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/BundleChangeEvent method <init>(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;Lnet/weaver/api/game/event/player/BundleChangeEvent$Kind;)V
+api-game net/weaver/api/game/event/player/BundleChangeEvent method bundle()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/player/BundleChangeEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/player/BundleChangeEvent method kind()Lnet/weaver/api/game/event/player/BundleChangeEvent$Kind;
+api-game net/weaver/api/game/event/player/BundleChangeEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/player/BundleChangeEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/player/BundleChangeEvent$Kind field INSERT Lnet/weaver/api/game/event/player/BundleChangeEvent$Kind; static final
+api-game net/weaver/api/game/event/player/BundleChangeEvent$Kind field REMOVE Lnet/weaver/api/game/event/player/BundleChangeEvent$Kind; static final
+api-game net/weaver/api/game/event/player/BundleChangeEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/player/BundleChangeEvent$Kind; static
+api-game net/weaver/api/game/event/player/BundleChangeEvent$Kind method values()[Lnet/weaver/api/game/event/player/BundleChangeEvent$Kind; static
 api-game net/weaver/api/game/event/player/CanPlayerSleepEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/player/CanPlayerSleepEvent method <init>(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;)V
 api-game net/weaver/api/game/event/player/CanPlayerSleepEvent method player()Lnet/minecraft/server/level/ServerPlayer;
@@ -3780,10 +4511,32 @@ api-game net/weaver/api/game/event/player/DatapackSyncEvent class final extends 
 api-game net/weaver/api/game/event/player/DatapackSyncEvent method <init>(Lnet/minecraft/server/players/PlayerList;Lnet/minecraft/server/level/ServerPlayer;)V
 api-game net/weaver/api/game/event/player/DatapackSyncEvent method player()Lnet/minecraft/server/level/ServerPlayer;
 api-game net/weaver/api/game/event/player/DatapackSyncEvent method playerList()Lnet/minecraft/server/players/PlayerList;
+api-game net/weaver/api/game/event/player/ElytraBoostEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/ElytraBoostEvent method <init>(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/player/ElytraBoostEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/player/ElytraBoostEvent method rocket()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/player/ElytraGlideEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/ElytraGlideEvent method <init>(Lnet/minecraft/world/entity/player/Player;)V
+api-game net/weaver/api/game/event/player/ElytraGlideEvent method player()Lnet/minecraft/world/entity/player/Player;
 api-game net/weaver/api/game/event/player/ExperiencePickupEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/player/ExperiencePickupEvent method <init>(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/ExperienceOrb;)V
 api-game net/weaver/api/game/event/player/ExperiencePickupEvent method orb()Lnet/minecraft/world/entity/ExperienceOrb;
 api-game net/weaver/api/game/event/player/ExperiencePickupEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/player/FishingBiteEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/FishingBiteEvent method <init>(Lnet/minecraft/world/entity/projectile/FishingHook;Lnet/minecraft/world/entity/player/Player;)V
+api-game net/weaver/api/game/event/player/FishingBiteEvent method angler()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/player/FishingBiteEvent method hook()Lnet/minecraft/world/entity/projectile/FishingHook;
+api-game net/weaver/api/game/event/player/FishingCatchEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/FishingCatchEvent method <init>(Lnet/minecraft/world/entity/projectile/FishingHook;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Ljava/util/List;)V
+api-game net/weaver/api/game/event/player/FishingCatchEvent method angler()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/player/FishingCatchEvent method hook()Lnet/minecraft/world/entity/projectile/FishingHook;
+api-game net/weaver/api/game/event/player/FishingCatchEvent method items()Ljava/util/List;
+api-game net/weaver/api/game/event/player/FishingCatchEvent method rod()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/player/FishingPullEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/FishingPullEvent method <init>(Lnet/minecraft/world/entity/projectile/FishingHook;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/Entity;)V
+api-game net/weaver/api/game/event/player/FishingPullEvent method angler()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/player/FishingPullEvent method entity()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/player/FishingPullEvent method hook()Lnet/minecraft/world/entity/projectile/FishingHook;
 api-game net/weaver/api/game/event/player/GrindstoneResultEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/player/GrindstoneResultEvent method <init>(Lnet/minecraft/world/inventory/GrindstoneMenu;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V
 api-game net/weaver/api/game/event/player/GrindstoneResultEvent method bottom()Lnet/minecraft/world/item/ItemStack;
@@ -3798,11 +4551,33 @@ api-game net/weaver/api/game/event/player/GrindstoneTakeEvent method menu()Lnet/
 api-game net/weaver/api/game/event/player/GrindstoneTakeEvent method output()Lnet/minecraft/world/item/ItemStack;
 api-game net/weaver/api/game/event/player/GrindstoneTakeEvent method player()Lnet/minecraft/world/entity/player/Player;
 api-game net/weaver/api/game/event/player/GrindstoneTakeEvent method top()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/player/InstrumentPlayEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/InstrumentPlayEvent method <init>(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/core/Holder;)V
+api-game net/weaver/api/game/event/player/InstrumentPlayEvent method instrument()Lnet/minecraft/core/Holder;
+api-game net/weaver/api/game/event/player/InstrumentPlayEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/player/InstrumentPlayEvent method player()Lnet/minecraft/world/entity/player/Player;
 api-game net/weaver/api/game/event/player/ItemCraftedEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/player/ItemCraftedEvent method <init>(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/Container;)V
 api-game net/weaver/api/game/event/player/ItemCraftedEvent method craftingGrid()Lnet/minecraft/world/Container;
 api-game net/weaver/api/game/event/player/ItemCraftedEvent method player()Lnet/minecraft/world/entity/player/Player;
 api-game net/weaver/api/game/event/player/ItemCraftedEvent method result()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/player/ItemDurabilityChangeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/ItemDurabilityChangeEvent method <init>(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;II)V
+api-game net/weaver/api/game/event/player/ItemDurabilityChangeEvent method amount()I
+api-game net/weaver/api/game/event/player/ItemDurabilityChangeEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/player/ItemDurabilityChangeEvent method originalAmount()I
+api-game net/weaver/api/game/event/player/ItemDurabilityChangeEvent method player()Lnet/minecraft/server/level/ServerPlayer;
+api-game net/weaver/api/game/event/player/ItemDurabilityChangeEvent method requested()I
+api-game net/weaver/api/game/event/player/ItemDurabilityChangeEvent method setAmount(I)V
+api-game net/weaver/api/game/event/player/ItemDurabilityChangeEvent method stack()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/player/ItemMendEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/ItemMendEvent method <init>(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/item/ItemStack;II)V
+api-game net/weaver/api/game/event/player/ItemMendEvent method experience()I
+api-game net/weaver/api/game/event/player/ItemMendEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/player/ItemMendEvent method originalRepair()I
+api-game net/weaver/api/game/event/player/ItemMendEvent method player()Lnet/minecraft/server/level/ServerPlayer;
+api-game net/weaver/api/game/event/player/ItemMendEvent method repair()I
+api-game net/weaver/api/game/event/player/ItemMendEvent method setRepair(I)V
 api-game net/weaver/api/game/event/player/ItemPickupEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/player/ItemPickupEvent method <init>(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/item/ItemEntity;)V
 api-game net/weaver/api/game/event/player/ItemPickupEvent method item()Lnet/minecraft/world/entity/item/ItemEntity;
@@ -3833,6 +4608,12 @@ api-game net/weaver/api/game/event/player/ItemTossEvent class final extends net/
 api-game net/weaver/api/game/event/player/ItemTossEvent method <init>(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/entity/item/ItemEntity;)V
 api-game net/weaver/api/game/event/player/ItemTossEvent method item()Lnet/minecraft/world/entity/item/ItemEntity;
 api-game net/weaver/api/game/event/player/ItemTossEvent method player()Lnet/minecraft/server/level/ServerPlayer;
+api-game net/weaver/api/game/event/player/LodestoneBindEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/LodestoneBindEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/player/LodestoneBindEvent method compass()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/player/LodestoneBindEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/player/LodestoneBindEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/player/LodestoneBindEvent method pos()Lnet/minecraft/core/BlockPos;
 api-game net/weaver/api/game/event/player/PermissionsChangedEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/player/PermissionsChangedEvent method <init>(Lnet/minecraft/server/players/NameAndId;Lnet/minecraft/server/permissions/LevelBasedPermissionSet;Z)V
 api-game net/weaver/api/game/event/player/PermissionsChangedEvent method newPermissions()Lnet/minecraft/server/permissions/LevelBasedPermissionSet;
@@ -3865,11 +4646,34 @@ api-game net/weaver/api/game/event/player/PlayerCloneEvent method <init>(Lnet/mi
 api-game net/weaver/api/game/event/player/PlayerCloneEvent method original()Lnet/minecraft/server/level/ServerPlayer;
 api-game net/weaver/api/game/event/player/PlayerCloneEvent method player()Lnet/minecraft/server/level/ServerPlayer;
 api-game net/weaver/api/game/event/player/PlayerCloneEvent method wasDeath()Z
+api-game net/weaver/api/game/event/player/PlayerExhaustionEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/PlayerExhaustionEvent method <init>(Lnet/minecraft/world/entity/player/Player;F)V
+api-game net/weaver/api/game/event/player/PlayerExhaustionEvent method amount()F
+api-game net/weaver/api/game/event/player/PlayerExhaustionEvent method originalAmount()F
+api-game net/weaver/api/game/event/player/PlayerExhaustionEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/player/PlayerExhaustionEvent method setAmount(F)V
 api-game net/weaver/api/game/event/player/PlayerFlyableFallEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/player/PlayerFlyableFallEvent method <init>(Lnet/minecraft/world/entity/player/Player;DF)V
 api-game net/weaver/api/game/event/player/PlayerFlyableFallEvent method distance()D
 api-game net/weaver/api/game/event/player/PlayerFlyableFallEvent method multiplier()F
 api-game net/weaver/api/game/event/player/PlayerFlyableFallEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent method <init>(Lnet/minecraft/world/entity/player/Player;Lnet/weaver/api/game/event/player/PlayerFoodGainEvent$Source;Lnet/minecraft/world/item/ItemStack;IF)V
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent method nutrition()I
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent method originalNutrition()I
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent method originalSaturation()F
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent method saturation()F
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent method setNutrition(I)V
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent method setSaturation(F)V
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent method source()Lnet/weaver/api/game/event/player/PlayerFoodGainEvent$Source;
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent$Source enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent$Source field CAKE Lnet/weaver/api/game/event/player/PlayerFoodGainEvent$Source; static final
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent$Source field EFFECT Lnet/weaver/api/game/event/player/PlayerFoodGainEvent$Source; static final
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent$Source field ITEM Lnet/weaver/api/game/event/player/PlayerFoodGainEvent$Source; static final
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent$Source method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/player/PlayerFoodGainEvent$Source; static
+api-game net/weaver/api/game/event/player/PlayerFoodGainEvent$Source method values()[Lnet/weaver/api/game/event/player/PlayerFoodGainEvent$Source; static
 api-game net/weaver/api/game/event/player/PlayerHarvestCheckEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/player/PlayerHarvestCheckEvent method <init>(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/block/state/BlockState;Z)V
 api-game net/weaver/api/game/event/player/PlayerHarvestCheckEvent method canHarvest()Z
@@ -3881,6 +4685,12 @@ api-game net/weaver/api/game/event/player/PlayerItemBrokenEvent method <init>(Ln
 api-game net/weaver/api/game/event/player/PlayerItemBrokenEvent method item()Lnet/minecraft/world/item/ItemStack;
 api-game net/weaver/api/game/event/player/PlayerItemBrokenEvent method player()Lnet/minecraft/world/entity/player/Player;
 api-game net/weaver/api/game/event/player/PlayerItemBrokenEvent method slot()Lnet/minecraft/world/entity/EquipmentSlot;
+api-game net/weaver/api/game/event/player/PlayerKickEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/PlayerKickEvent method <init>(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/network/chat/Component;)V
+api-game net/weaver/api/game/event/player/PlayerKickEvent method originalReason()Lnet/minecraft/network/chat/Component;
+api-game net/weaver/api/game/event/player/PlayerKickEvent method player()Lnet/minecraft/server/level/ServerPlayer;
+api-game net/weaver/api/game/event/player/PlayerKickEvent method reason()Lnet/minecraft/network/chat/Component;
+api-game net/weaver/api/game/event/player/PlayerKickEvent method setReason(Lnet/minecraft/network/chat/Component;)V
 api-game net/weaver/api/game/event/player/PlayerLoadFromFileEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/player/PlayerLoadFromFileEvent method <init>(Lnet/minecraft/server/level/ServerPlayer;)V
 api-game net/weaver/api/game/event/player/PlayerLoadFromFileEvent method player()Lnet/minecraft/server/level/ServerPlayer;
@@ -3895,6 +4705,11 @@ api-game net/weaver/api/game/event/player/PlayerRespawnedEvent class final exten
 api-game net/weaver/api/game/event/player/PlayerRespawnedEvent method <init>(Lnet/minecraft/server/level/ServerPlayer;Z)V
 api-game net/weaver/api/game/event/player/PlayerRespawnedEvent method endConquered()Z
 api-game net/weaver/api/game/event/player/PlayerRespawnedEvent method player()Lnet/minecraft/server/level/ServerPlayer;
+api-game net/weaver/api/game/event/player/PlayerRiptideEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/PlayerRiptideEvent method <init>(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;F)V
+api-game net/weaver/api/game/event/player/PlayerRiptideEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/player/PlayerRiptideEvent method strength()F
+api-game net/weaver/api/game/event/player/PlayerRiptideEvent method trident()Lnet/minecraft/world/item/ItemStack;
 api-game net/weaver/api/game/event/player/PlayerSaveToFileEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/player/PlayerSaveToFileEvent method <init>(Lnet/minecraft/world/entity/player/Player;Ljava/io/File;)V
 api-game net/weaver/api/game/event/player/PlayerSaveToFileEvent method player()Lnet/minecraft/world/entity/player/Player;
@@ -3917,6 +4732,11 @@ api-game net/weaver/api/game/event/player/PlayerSpawnPhantomsEvent$Decision fiel
 api-game net/weaver/api/game/event/player/PlayerSpawnPhantomsEvent$Decision field DENY Lnet/weaver/api/game/event/player/PlayerSpawnPhantomsEvent$Decision; static final
 api-game net/weaver/api/game/event/player/PlayerSpawnPhantomsEvent$Decision method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/player/PlayerSpawnPhantomsEvent$Decision; static
 api-game net/weaver/api/game/event/player/PlayerSpawnPhantomsEvent$Decision method values()[Lnet/weaver/api/game/event/player/PlayerSpawnPhantomsEvent$Decision; static
+api-game net/weaver/api/game/event/player/PlayerSpectateEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/PlayerSpectateEvent method <init>(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)V
+api-game net/weaver/api/game/event/player/PlayerSpectateEvent method camera()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/player/PlayerSpectateEvent method player()Lnet/minecraft/server/level/ServerPlayer;
+api-game net/weaver/api/game/event/player/PlayerSpectateEvent method target()Lnet/minecraft/world/entity/Entity;
 api-game net/weaver/api/game/event/player/PlayerStartTrackingEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/player/PlayerStartTrackingEvent method <init>(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/entity/Entity;)V
 api-game net/weaver/api/game/event/player/PlayerStartTrackingEvent method player()Lnet/minecraft/server/level/ServerPlayer;
@@ -3940,11 +4760,28 @@ api-game net/weaver/api/game/event/player/PlayerTabListNameFormatEvent method <i
 api-game net/weaver/api/game/event/player/PlayerTabListNameFormatEvent method displayName()Lnet/minecraft/network/chat/Component;
 api-game net/weaver/api/game/event/player/PlayerTabListNameFormatEvent method player()Lnet/minecraft/server/level/ServerPlayer;
 api-game net/weaver/api/game/event/player/PlayerTabListNameFormatEvent method setDisplayName(Lnet/minecraft/network/chat/Component;)V
+api-game net/weaver/api/game/event/player/PlayerToggleSneakEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/PlayerToggleSneakEvent method <init>(Lnet/minecraft/server/level/ServerPlayer;Z)V
+api-game net/weaver/api/game/event/player/PlayerToggleSneakEvent method player()Lnet/minecraft/server/level/ServerPlayer;
+api-game net/weaver/api/game/event/player/PlayerToggleSneakEvent method sneaking()Z
+api-game net/weaver/api/game/event/player/PlayerToggleSprintEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/PlayerToggleSprintEvent method <init>(Lnet/minecraft/server/level/ServerPlayer;Z)V
+api-game net/weaver/api/game/event/player/PlayerToggleSprintEvent method player()Lnet/minecraft/server/level/ServerPlayer;
+api-game net/weaver/api/game/event/player/PlayerToggleSprintEvent method sprinting()Z
 api-game net/weaver/api/game/event/player/PlayerWakeUpEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/player/PlayerWakeUpEvent method <init>(Lnet/minecraft/world/entity/player/Player;ZZ)V
 api-game net/weaver/api/game/event/player/PlayerWakeUpEvent method player()Lnet/minecraft/world/entity/player/Player;
 api-game net/weaver/api/game/event/player/PlayerWakeUpEvent method updateLevel()Z
 api-game net/weaver/api/game/event/player/PlayerWakeUpEvent method wakeImmediately()Z
+api-game net/weaver/api/game/event/player/RecipeDiscoverEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/RecipeDiscoverEvent method <init>(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/item/crafting/RecipeHolder;)V
+api-game net/weaver/api/game/event/player/RecipeDiscoverEvent method player()Lnet/minecraft/server/level/ServerPlayer;
+api-game net/weaver/api/game/event/player/RecipeDiscoverEvent method recipe()Lnet/minecraft/world/item/crafting/RecipeHolder;
+api-game net/weaver/api/game/event/player/ResourcePackStatusEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/ResourcePackStatusEvent method <init>(Lcom/mojang/authlib/GameProfile;Ljava/util/UUID;Lnet/minecraft/network/protocol/common/ServerboundResourcePackPacket$Action;)V
+api-game net/weaver/api/game/event/player/ResourcePackStatusEvent method action()Lnet/minecraft/network/protocol/common/ServerboundResourcePackPacket$Action;
+api-game net/weaver/api/game/event/player/ResourcePackStatusEvent method packId()Ljava/util/UUID;
+api-game net/weaver/api/game/event/player/ResourcePackStatusEvent method profile()Lcom/mojang/authlib/GameProfile;
 api-game net/weaver/api/game/event/player/StatAwardEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/player/StatAwardEvent method <init>(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/stats/Stat;I)V
 api-game net/weaver/api/game/event/player/StatAwardEvent method player()Lnet/minecraft/world/entity/player/Player;
@@ -3978,6 +4815,18 @@ api-game net/weaver/api/game/event/player/UseItemOnBlockEvent$Phase field BLOCK 
 api-game net/weaver/api/game/event/player/UseItemOnBlockEvent$Phase field ITEM Lnet/weaver/api/game/event/player/UseItemOnBlockEvent$Phase; static final
 api-game net/weaver/api/game/event/player/UseItemOnBlockEvent$Phase method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/player/UseItemOnBlockEvent$Phase; static
 api-game net/weaver/api/game/event/player/UseItemOnBlockEvent$Phase method values()[Lnet/weaver/api/game/event/player/UseItemOnBlockEvent$Phase; static
+api-game net/weaver/api/game/event/player/WorkstationResultEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/player/WorkstationResultEvent method <init>(Lnet/minecraft/world/inventory/AbstractContainerMenu;Lnet/weaver/api/game/event/player/WorkstationResultEvent$Kind;Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/player/WorkstationResultEvent method kind()Lnet/weaver/api/game/event/player/WorkstationResultEvent$Kind;
+api-game net/weaver/api/game/event/player/WorkstationResultEvent method menu()Lnet/minecraft/world/inventory/AbstractContainerMenu;
+api-game net/weaver/api/game/event/player/WorkstationResultEvent method result()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/player/WorkstationResultEvent method setResult(Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/player/WorkstationResultEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/player/WorkstationResultEvent$Kind field CARTOGRAPHY_TABLE Lnet/weaver/api/game/event/player/WorkstationResultEvent$Kind; static final
+api-game net/weaver/api/game/event/player/WorkstationResultEvent$Kind field LOOM Lnet/weaver/api/game/event/player/WorkstationResultEvent$Kind; static final
+api-game net/weaver/api/game/event/player/WorkstationResultEvent$Kind field STONECUTTER Lnet/weaver/api/game/event/player/WorkstationResultEvent$Kind; static final
+api-game net/weaver/api/game/event/player/WorkstationResultEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/player/WorkstationResultEvent$Kind; static
+api-game net/weaver/api/game/event/player/WorkstationResultEvent$Kind method values()[Lnet/weaver/api/game/event/player/WorkstationResultEvent$Kind; static
 api-game net/weaver/api/game/event/world/AddServerReloadListenersEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/AddServerReloadListenersEvent method <init>(Lnet/minecraft/server/ReloadableServerResources;)V
 api-game net/weaver/api/game/event/world/AddServerReloadListenersEvent method addListener(Lnet/minecraft/server/packs/resources/PreparableReloadListener;)V
@@ -3987,6 +4836,10 @@ api-game net/weaver/api/game/event/world/AnimalTameEvent class final extends net
 api-game net/weaver/api/game/event/world/AnimalTameEvent method <init>(Lnet/minecraft/world/entity/Mob;Lnet/minecraft/world/entity/player/Player;)V
 api-game net/weaver/api/game/event/world/AnimalTameEvent method animal()Lnet/minecraft/world/entity/Mob;
 api-game net/weaver/api/game/event/world/AnimalTameEvent method tamer()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/world/AreaEffectCloudApplyEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/AreaEffectCloudApplyEvent method <init>(Lnet/minecraft/world/entity/AreaEffectCloud;Lnet/minecraft/world/entity/LivingEntity;)V
+api-game net/weaver/api/game/event/world/AreaEffectCloudApplyEvent method cloud()Lnet/minecraft/world/entity/AreaEffectCloud;
+api-game net/weaver/api/game/event/world/AreaEffectCloudApplyEvent method entity()Lnet/minecraft/world/entity/LivingEntity;
 api-game net/weaver/api/game/event/world/BuildCreativeTabContentsEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/BuildCreativeTabContentsEvent method <init>(Lnet/minecraft/world/item/CreativeModeTab;Lnet/minecraft/world/item/CreativeModeTab$ItemDisplayParameters;Ljava/util/Collection;Ljava/util/Collection;)V
 api-game net/weaver/api/game/event/world/BuildCreativeTabContentsEvent method accept(Lnet/minecraft/world/item/ItemStack;)V
@@ -4014,6 +4867,15 @@ api-game net/weaver/api/game/event/world/ChunkTicketLevelUpdatedEvent method lev
 api-game net/weaver/api/game/event/world/ChunkTicketLevelUpdatedEvent method newLevel()I
 api-game net/weaver/api/game/event/world/ChunkTicketLevelUpdatedEvent method oldLevel()I
 api-game net/weaver/api/game/event/world/ChunkTicketLevelUpdatedEvent method packedChunkPos()J
+api-game net/weaver/api/game/event/world/ContainerLootFillEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/ContainerLootFillEvent method <init>(Lnet/minecraft/world/Container;Lnet/minecraft/world/level/storage/loot/LootTable;Lnet/minecraft/world/level/storage/loot/LootParams;)V
+api-game net/weaver/api/game/event/world/ContainerLootFillEvent method container()Lnet/minecraft/world/Container;
+api-game net/weaver/api/game/event/world/ContainerLootFillEvent method lootTable()Lnet/minecraft/world/level/storage/loot/LootTable;
+api-game net/weaver/api/game/event/world/ContainerLootFillEvent method params()Lnet/minecraft/world/level/storage/loot/LootParams;
+api-game net/weaver/api/game/event/world/CreakingSpawnEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/CreakingSpawnEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)V
+api-game net/weaver/api/game/event/world/CreakingSpawnEvent method heartPos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/world/CreakingSpawnEvent method level()Lnet/minecraft/server/level/ServerLevel;
 api-game net/weaver/api/game/event/world/CreateSpawnPositionEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/CreateSpawnPositionEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/storage/ServerLevelData;)V
 api-game net/weaver/api/game/event/world/CreateSpawnPositionEvent method level()Lnet/minecraft/server/level/ServerLevel;
@@ -4022,6 +4884,14 @@ api-game net/weaver/api/game/event/world/DefaultDataComponentsBoundEvent class f
 api-game net/weaver/api/game/event/world/DefaultDataComponentsBoundEvent method <init>(Lnet/minecraft/core/HolderLookup$Provider;Z)V
 api-game net/weaver/api/game/event/world/DefaultDataComponentsBoundEvent method client()Z
 api-game net/weaver/api/game/event/world/DefaultDataComponentsBoundEvent method registries()Lnet/minecraft/core/HolderLookup$Provider;
+api-game net/weaver/api/game/event/world/EggHatchEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/EggHatchEvent field MAX_CHICKS I static final = 64
+api-game net/weaver/api/game/event/world/EggHatchEvent method <init>(Lnet/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg;ZI)V
+api-game net/weaver/api/game/event/world/EggHatchEvent method chicks()I
+api-game net/weaver/api/game/event/world/EggHatchEvent method egg()Lnet/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg;
+api-game net/weaver/api/game/event/world/EggHatchEvent method hatching()Z
+api-game net/weaver/api/game/event/world/EggHatchEvent method setChicks(I)V
+api-game net/weaver/api/game/event/world/EggHatchEvent method setHatching(Z)V
 api-game net/weaver/api/game/event/world/EnchantedBlockLootEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/EnchantedBlockLootEvent method <init>(Lnet/minecraft/world/level/storage/loot/LootContext;Lnet/minecraft/core/Holder;Lnet/minecraft/world/item/ItemInstance;I)V
 api-game net/weaver/api/game/event/world/EnchantedBlockLootEvent method context()Lnet/minecraft/world/level/storage/loot/LootContext;
@@ -4046,6 +4916,18 @@ api-game net/weaver/api/game/event/world/EnchantmentLevelSetEvent method pos()Ln
 api-game net/weaver/api/game/event/world/EnchantmentLevelSetEvent method power()I
 api-game net/weaver/api/game/event/world/EnchantmentLevelSetEvent method row()I
 api-game net/weaver/api/game/event/world/EnchantmentLevelSetEvent method setEnchantLevel(I)V
+api-game net/weaver/api/game/event/world/EndGatewayTeleportEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/EndGatewayTeleportEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/portal/TeleportTransition;)V
+api-game net/weaver/api/game/event/world/EndGatewayTeleportEvent method destination()Lnet/minecraft/world/level/portal/TeleportTransition;
+api-game net/weaver/api/game/event/world/EndGatewayTeleportEvent method entity()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/world/EndGatewayTeleportEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/world/EndGatewayTeleportEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/world/EndPortalCreateEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/EndPortalCreateEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/block/state/pattern/BlockPattern$BlockPatternMatch;)V
+api-game net/weaver/api/game/event/world/EndPortalCreateEvent method frame()Lnet/minecraft/world/level/block/state/pattern/BlockPattern$BlockPatternMatch;
+api-game net/weaver/api/game/event/world/EndPortalCreateEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/world/EndPortalCreateEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/world/EndPortalCreateEvent method pos()Lnet/minecraft/core/BlockPos;
 api-game net/weaver/api/game/event/world/EntityConstructingEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/EntityConstructingEvent method <init>(Lnet/minecraft/world/entity/Entity;)V
 api-game net/weaver/api/game/event/world/EntityConstructingEvent method entity()Lnet/minecraft/world/entity/Entity;
@@ -4057,6 +4939,12 @@ api-game net/weaver/api/game/event/world/EntityEnteringSectionEvent method newPo
 api-game net/weaver/api/game/event/world/EntityEnteringSectionEvent method newSection()J
 api-game net/weaver/api/game/event/world/EntityEnteringSectionEvent method oldPos()Lnet/minecraft/core/SectionPos;
 api-game net/weaver/api/game/event/world/EntityEnteringSectionEvent method oldSection()J
+api-game net/weaver/api/game/event/world/EntityIgniteEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/EntityIgniteEvent method <init>(Lnet/minecraft/world/entity/Entity;F)V
+api-game net/weaver/api/game/event/world/EntityIgniteEvent method entity()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/world/EntityIgniteEvent method originalSeconds()F
+api-game net/weaver/api/game/event/world/EntityIgniteEvent method seconds()F
+api-game net/weaver/api/game/event/world/EntityIgniteEvent method setSeconds(F)V
 api-game net/weaver/api/game/event/world/EntityInvulnerabilityCheckEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/EntityInvulnerabilityCheckEvent method <init>(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Z)V
 api-game net/weaver/api/game/event/world/EntityInvulnerabilityCheckEvent method entity()Lnet/minecraft/world/entity/Entity;
@@ -4069,6 +4957,12 @@ api-game net/weaver/api/game/event/world/EntityMountEvent method <init>(Lnet/min
 api-game net/weaver/api/game/event/world/EntityMountEvent method mounting()Z
 api-game net/weaver/api/game/event/world/EntityMountEvent method rider()Lnet/minecraft/world/entity/Entity;
 api-game net/weaver/api/game/event/world/EntityMountEvent method vehicle()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/world/EntityShearEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/EntityShearEvent method <init>(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/sounds/SoundSource;Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/world/EntityShearEvent method entity()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/world/EntityShearEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/world/EntityShearEvent method source()Lnet/minecraft/sounds/SoundSource;
+api-game net/weaver/api/game/event/world/EntityShearEvent method tool()Lnet/minecraft/world/item/ItemStack;
 api-game net/weaver/api/game/event/world/EntitySizeEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/EntitySizeEvent method <init>(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Pose;Lnet/minecraft/world/entity/EntityDimensions;Lnet/minecraft/world/entity/EntityDimensions;)V
 api-game net/weaver/api/game/event/world/EntitySizeEvent method entity()Lnet/minecraft/world/entity/Entity;
@@ -4097,6 +4991,12 @@ api-game net/weaver/api/game/event/world/EntityTravelToDimensionEvent class fina
 api-game net/weaver/api/game/event/world/EntityTravelToDimensionEvent method <init>(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/resources/ResourceKey;)V
 api-game net/weaver/api/game/event/world/EntityTravelToDimensionEvent method dimension()Lnet/minecraft/resources/ResourceKey;
 api-game net/weaver/api/game/event/world/EntityTravelToDimensionEvent method entity()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/world/ExperienceBottleEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/ExperienceBottleEvent method <init>(Lnet/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle;I)V
+api-game net/weaver/api/game/event/world/ExperienceBottleEvent method bottle()Lnet/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle;
+api-game net/weaver/api/game/event/world/ExperienceBottleEvent method experience()I
+api-game net/weaver/api/game/event/world/ExperienceBottleEvent method originalExperience()I
+api-game net/weaver/api/game/event/world/ExperienceBottleEvent method setExperience(I)V
 api-game net/weaver/api/game/event/world/ExplosionDetonateEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/ExplosionDetonateEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/ServerExplosion;Ljava/util/List;Ljava/util/List;)V
 api-game net/weaver/api/game/event/world/ExplosionDetonateEvent method blocks()Ljava/util/List;
@@ -4117,6 +5017,16 @@ api-game net/weaver/api/game/event/world/ExplosionStartEvent method level()Lnet/
 api-game net/weaver/api/game/event/world/ExplosionStartEvent method position()Lnet/minecraft/world/phys/Vec3;
 api-game net/weaver/api/game/event/world/ExplosionStartEvent method radius()F
 api-game net/weaver/api/game/event/world/ExplosionStartEvent method source()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/world/FallingBlockLandEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/FallingBlockLandEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/item/FallingBlockEntity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/world/FallingBlockLandEvent method entity()Lnet/minecraft/world/entity/item/FallingBlockEntity;
+api-game net/weaver/api/game/event/world/FallingBlockLandEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/world/FallingBlockLandEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/world/FallingBlockLandEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/world/FireworkExplodeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/FireworkExplodeEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/projectile/FireworkRocketEntity;)V
+api-game net/weaver/api/game/event/world/FireworkExplodeEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/world/FireworkExplodeEvent method rocket()Lnet/minecraft/world/entity/projectile/FireworkRocketEntity;
 api-game net/weaver/api/game/event/world/GameRuleChangedEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/GameRuleChangedEvent method <init>(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/world/level/gamerules/GameRule;Ljava/lang/Object;)V
 api-game net/weaver/api/game/event/world/GameRuleChangedEvent method rule()Lnet/minecraft/world/level/gamerules/GameRule;
@@ -4124,11 +5034,73 @@ api-game net/weaver/api/game/event/world/GameRuleChangedEvent method server()Lne
 api-game net/weaver/api/game/event/world/GameRuleChangedEvent method value()Ljava/lang/Object;
 api-game net/weaver/api/game/event/world/GameShuttingDownEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/GameShuttingDownEvent method <init>()V
+api-game net/weaver/api/game/event/world/GhastlingHatchEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/GhastlingHatchEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+api-game net/weaver/api/game/event/world/GhastlingHatchEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/world/GhastlingHatchEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/world/GhastlingHatchEvent method state()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/world/GolemBuildEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/GolemBuildEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/block/state/pattern/BlockPattern$BlockPatternMatch;)V
+api-game net/weaver/api/game/event/world/GolemBuildEvent method level()Lnet/minecraft/world/level/Level;
+api-game net/weaver/api/game/event/world/GolemBuildEvent method match()Lnet/minecraft/world/level/block/state/pattern/BlockPattern$BlockPatternMatch;
+api-game net/weaver/api/game/event/world/GolemBuildEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/world/GolemBuildEvent method type()Lnet/minecraft/world/entity/EntityType;
+api-game net/weaver/api/game/event/world/HangingBreakEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/HangingBreakEvent method <init>(Lnet/minecraft/world/entity/decoration/BlockAttachedEntity;Lnet/weaver/api/game/event/world/HangingBreakEvent$Cause;Lnet/minecraft/world/damagesource/DamageSource;)V
+api-game net/weaver/api/game/event/world/HangingBreakEvent method cause()Lnet/weaver/api/game/event/world/HangingBreakEvent$Cause;
+api-game net/weaver/api/game/event/world/HangingBreakEvent method entity()Lnet/minecraft/world/entity/decoration/BlockAttachedEntity;
+api-game net/weaver/api/game/event/world/HangingBreakEvent method remover()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/world/HangingBreakEvent method source()Lnet/minecraft/world/damagesource/DamageSource;
+api-game net/weaver/api/game/event/world/HangingBreakEvent$Cause enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/world/HangingBreakEvent$Cause field DAMAGE Lnet/weaver/api/game/event/world/HangingBreakEvent$Cause; static final
+api-game net/weaver/api/game/event/world/HangingBreakEvent$Cause field OBSTRUCTION Lnet/weaver/api/game/event/world/HangingBreakEvent$Cause; static final
+api-game net/weaver/api/game/event/world/HangingBreakEvent$Cause method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/world/HangingBreakEvent$Cause; static
+api-game net/weaver/api/game/event/world/HangingBreakEvent$Cause method values()[Lnet/weaver/api/game/event/world/HangingBreakEvent$Cause; static
+api-game net/weaver/api/game/event/world/HangingPlaceEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/HangingPlaceEvent method <init>(Lnet/minecraft/world/entity/decoration/HangingEntity;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/world/HangingPlaceEvent method entity()Lnet/minecraft/world/entity/decoration/HangingEntity;
+api-game net/weaver/api/game/event/world/HangingPlaceEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/world/HangingPlaceEvent method player()Lnet/minecraft/world/entity/player/Player;
 api-game net/weaver/api/game/event/world/ItemExpireEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/ItemExpireEvent method <init>(Lnet/minecraft/world/entity/item/ItemEntity;)V
 api-game net/weaver/api/game/event/world/ItemExpireEvent method extraLife()I
 api-game net/weaver/api/game/event/world/ItemExpireEvent method item()Lnet/minecraft/world/entity/item/ItemEntity;
 api-game net/weaver/api/game/event/world/ItemExpireEvent method setExtraLife(I)V
+api-game net/weaver/api/game/event/world/ItemFrameChangeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/ItemFrameChangeEvent method <init>(Lnet/minecraft/world/entity/decoration/ItemFrame;Lnet/minecraft/world/entity/player/Player;Lnet/weaver/api/game/event/world/ItemFrameChangeEvent$Kind;Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/world/ItemFrameChangeEvent method frame()Lnet/minecraft/world/entity/decoration/ItemFrame;
+api-game net/weaver/api/game/event/world/ItemFrameChangeEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/world/ItemFrameChangeEvent method kind()Lnet/weaver/api/game/event/world/ItemFrameChangeEvent$Kind;
+api-game net/weaver/api/game/event/world/ItemFrameChangeEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/world/ItemFrameChangeEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/world/ItemFrameChangeEvent$Kind field PLACE Lnet/weaver/api/game/event/world/ItemFrameChangeEvent$Kind; static final
+api-game net/weaver/api/game/event/world/ItemFrameChangeEvent$Kind field ROTATE Lnet/weaver/api/game/event/world/ItemFrameChangeEvent$Kind; static final
+api-game net/weaver/api/game/event/world/ItemFrameChangeEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/world/ItemFrameChangeEvent$Kind; static
+api-game net/weaver/api/game/event/world/ItemFrameChangeEvent$Kind method values()[Lnet/weaver/api/game/event/world/ItemFrameChangeEvent$Kind; static
+api-game net/weaver/api/game/event/world/ItemMergeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/ItemMergeEvent method <init>(Lnet/minecraft/world/entity/item/ItemEntity;Lnet/minecraft/world/entity/item/ItemEntity;)V
+api-game net/weaver/api/game/event/world/ItemMergeEvent method entity()Lnet/minecraft/world/entity/item/ItemEntity;
+api-game net/weaver/api/game/event/world/ItemMergeEvent method other()Lnet/minecraft/world/entity/item/ItemEntity;
+api-game net/weaver/api/game/event/world/LightningStrikeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/LightningStrikeEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LightningBolt;)V
+api-game net/weaver/api/game/event/world/LightningStrikeEvent method bolt()Lnet/minecraft/world/entity/LightningBolt;
+api-game net/weaver/api/game/event/world/LightningStrikeEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/world/LingeringPotionEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/LingeringPotionEvent method <init>(Lnet/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion;Lnet/minecraft/world/entity/AreaEffectCloud;)V
+api-game net/weaver/api/game/event/world/LingeringPotionEvent method cloud()Lnet/minecraft/world/entity/AreaEffectCloud;
+api-game net/weaver/api/game/event/world/LingeringPotionEvent method potion()Lnet/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion;
+api-game net/weaver/api/game/event/world/MapCreateEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/MapCreateEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/saveddata/maps/MapId;Lnet/minecraft/world/level/saveddata/maps/MapItemSavedData;Lnet/weaver/api/game/event/world/MapCreateEvent$Cause;)V
+api-game net/weaver/api/game/event/world/MapCreateEvent method cause()Lnet/weaver/api/game/event/world/MapCreateEvent$Cause;
+api-game net/weaver/api/game/event/world/MapCreateEvent method data()Lnet/minecraft/world/level/saveddata/maps/MapItemSavedData;
+api-game net/weaver/api/game/event/world/MapCreateEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/world/MapCreateEvent method mapId()Lnet/minecraft/world/level/saveddata/maps/MapId;
+api-game net/weaver/api/game/event/world/MapCreateEvent$Cause enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/world/MapCreateEvent$Cause field LOCK Lnet/weaver/api/game/event/world/MapCreateEvent$Cause; static final
+api-game net/weaver/api/game/event/world/MapCreateEvent$Cause field NEW Lnet/weaver/api/game/event/world/MapCreateEvent$Cause; static final
+api-game net/weaver/api/game/event/world/MapCreateEvent$Cause field SCALE Lnet/weaver/api/game/event/world/MapCreateEvent$Cause; static final
+api-game net/weaver/api/game/event/world/MapCreateEvent$Cause method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/world/MapCreateEvent$Cause; static
+api-game net/weaver/api/game/event/world/MapCreateEvent$Cause method values()[Lnet/weaver/api/game/event/world/MapCreateEvent$Cause; static
 api-game net/weaver/api/game/event/world/MobGriefingEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/MobGriefingEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;Z)V
 api-game net/weaver/api/game/event/world/MobGriefingEvent method canGrief()Z
@@ -4154,6 +5126,13 @@ api-game net/weaver/api/game/event/world/ModifyCustomSpawnersEvent class final e
 api-game net/weaver/api/game/event/world/ModifyCustomSpawnersEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Ljava/util/List;)V
 api-game net/weaver/api/game/event/world/ModifyCustomSpawnersEvent method level()Lnet/minecraft/server/level/ServerLevel;
 api-game net/weaver/api/game/event/world/ModifyCustomSpawnersEvent method spawners()Ljava/util/List;
+api-game net/weaver/api/game/event/world/OminousItemSpawnEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/OminousItemSpawnEvent method <init>(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/ItemStack;Z)V
+api-game net/weaver/api/game/event/world/OminousItemSpawnEvent method item()Lnet/minecraft/world/item/ItemStack;
+api-game net/weaver/api/game/event/world/OminousItemSpawnEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/world/OminousItemSpawnEvent method projectile()Z
+api-game net/weaver/api/game/event/world/OminousItemSpawnEvent method setItem(Lnet/minecraft/world/item/ItemStack;)V
+api-game net/weaver/api/game/event/world/OminousItemSpawnEvent method spawner()Lnet/minecraft/world/entity/Entity;
 api-game net/weaver/api/game/event/world/PlayLevelSoundEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/PlayLevelSoundEvent method <init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FF)V
 api-game net/weaver/api/game/event/world/PlayLevelSoundEvent method entity()Lnet/minecraft/world/entity/Entity;
@@ -4173,10 +5152,47 @@ api-game net/weaver/api/game/event/world/PotentialSpawnsEvent method category()L
 api-game net/weaver/api/game/event/world/PotentialSpawnsEvent method level()Lnet/minecraft/server/level/ServerLevel;
 api-game net/weaver/api/game/event/world/PotentialSpawnsEvent method pos()Lnet/minecraft/core/BlockPos;
 api-game net/weaver/api/game/event/world/PotentialSpawnsEvent method spawns()Ljava/util/List;
+api-game net/weaver/api/game/event/world/PrecipitationFormEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/PrecipitationFormEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/weaver/api/game/event/world/PrecipitationFormEvent$Kind;)V
+api-game net/weaver/api/game/event/world/PrecipitationFormEvent method kind()Lnet/weaver/api/game/event/world/PrecipitationFormEvent$Kind;
+api-game net/weaver/api/game/event/world/PrecipitationFormEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/world/PrecipitationFormEvent method newState()Lnet/minecraft/world/level/block/state/BlockState;
+api-game net/weaver/api/game/event/world/PrecipitationFormEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/world/PrecipitationFormEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/world/PrecipitationFormEvent$Kind field ICE Lnet/weaver/api/game/event/world/PrecipitationFormEvent$Kind; static final
+api-game net/weaver/api/game/event/world/PrecipitationFormEvent$Kind field SNOW Lnet/weaver/api/game/event/world/PrecipitationFormEvent$Kind; static final
+api-game net/weaver/api/game/event/world/PrecipitationFormEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/world/PrecipitationFormEvent$Kind; static
+api-game net/weaver/api/game/event/world/PrecipitationFormEvent$Kind method values()[Lnet/weaver/api/game/event/world/PrecipitationFormEvent$Kind; static
+api-game net/weaver/api/game/event/world/ProjectileDeflectEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/ProjectileDeflectEvent method <init>(Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/entity/Entity;Z)V
+api-game net/weaver/api/game/event/world/ProjectileDeflectEvent method byAttack()Z
+api-game net/weaver/api/game/event/world/ProjectileDeflectEvent method deflector()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/world/ProjectileDeflectEvent method projectile()Lnet/minecraft/world/entity/projectile/Projectile;
 api-game net/weaver/api/game/event/world/ProjectileImpactEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/ProjectileImpactEvent method <init>(Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/phys/HitResult;)V
 api-game net/weaver/api/game/event/world/ProjectileImpactEvent method hit()Lnet/minecraft/world/phys/HitResult;
 api-game net/weaver/api/game/event/world/ProjectileImpactEvent method projectile()Lnet/minecraft/world/entity/projectile/Projectile;
+api-game net/weaver/api/game/event/world/RaidFinishEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/RaidFinishEvent method <init>(Lnet/minecraft/world/entity/raid/Raid;Lnet/weaver/api/game/event/world/RaidFinishEvent$Outcome;)V
+api-game net/weaver/api/game/event/world/RaidFinishEvent method outcome()Lnet/weaver/api/game/event/world/RaidFinishEvent$Outcome;
+api-game net/weaver/api/game/event/world/RaidFinishEvent method raid()Lnet/minecraft/world/entity/raid/Raid;
+api-game net/weaver/api/game/event/world/RaidFinishEvent$Outcome enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/world/RaidFinishEvent$Outcome field LOSS Lnet/weaver/api/game/event/world/RaidFinishEvent$Outcome; static final
+api-game net/weaver/api/game/event/world/RaidFinishEvent$Outcome field STOPPED Lnet/weaver/api/game/event/world/RaidFinishEvent$Outcome; static final
+api-game net/weaver/api/game/event/world/RaidFinishEvent$Outcome field VICTORY Lnet/weaver/api/game/event/world/RaidFinishEvent$Outcome; static final
+api-game net/weaver/api/game/event/world/RaidFinishEvent$Outcome method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/world/RaidFinishEvent$Outcome; static
+api-game net/weaver/api/game/event/world/RaidFinishEvent$Outcome method values()[Lnet/weaver/api/game/event/world/RaidFinishEvent$Outcome; static
+api-game net/weaver/api/game/event/world/RaidTriggerEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/RaidTriggerEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/core/BlockPos;)V
+api-game net/weaver/api/game/event/world/RaidTriggerEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/world/RaidTriggerEvent method player()Lnet/minecraft/server/level/ServerPlayer;
+api-game net/weaver/api/game/event/world/RaidTriggerEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/world/RaidWaveEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/RaidWaveEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/raid/Raid;Lnet/minecraft/core/BlockPos;)V
+api-game net/weaver/api/game/event/world/RaidWaveEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/world/RaidWaveEvent method raid()Lnet/minecraft/world/entity/raid/Raid;
+api-game net/weaver/api/game/event/world/RaidWaveEvent method spawnPos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/world/RaidWaveEvent method wave()I
 api-game net/weaver/api/game/event/world/RegisterStructureConversionsEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/RegisterStructureConversionsEvent method <init>(Ljava/util/function/BiConsumer;Lnet/weaver/api/game/event/world/RegisterStructureConversionsEvent$Conversions;)V
 api-game net/weaver/api/game/event/world/RegisterStructureConversionsEvent method register(Ljava/lang/String;Ljava/lang/String;)V
@@ -4184,11 +5200,30 @@ api-game net/weaver/api/game/event/world/RegisterStructureConversionsEvent metho
 api-game net/weaver/api/game/event/world/RegisterStructureConversionsEvent$Conversions interface static abstract extends java/lang/Object
 api-game net/weaver/api/game/event/world/RegisterStructureConversionsEvent$Conversions method biomeMapped(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/Object; abstract
 api-game net/weaver/api/game/event/world/RegisterStructureConversionsEvent$Conversions method trivial(Ljava/lang/String;)Ljava/lang/Object; abstract
+api-game net/weaver/api/game/event/world/ServerStatusEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/ServerStatusEvent method <init>(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/network/protocol/status/ServerStatus;)V
+api-game net/weaver/api/game/event/world/ServerStatusEvent method server()Lnet/minecraft/server/MinecraftServer;
+api-game net/weaver/api/game/event/world/ServerStatusEvent method setDescription(Lnet/minecraft/network/chat/Component;)V
+api-game net/weaver/api/game/event/world/ServerStatusEvent method setPlayers(Ljava/util/Optional;)V
+api-game net/weaver/api/game/event/world/ServerStatusEvent method setStatus(Lnet/minecraft/network/protocol/status/ServerStatus;)V
+api-game net/weaver/api/game/event/world/ServerStatusEvent method status()Lnet/minecraft/network/protocol/status/ServerStatus;
 api-game net/weaver/api/game/event/world/SleepFinishedEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/SleepFinishedEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceKey;)V
 api-game net/weaver/api/game/event/world/SleepFinishedEvent method level()Lnet/minecraft/server/level/ServerLevel;
 api-game net/weaver/api/game/event/world/SleepFinishedEvent method marker()Lnet/minecraft/resources/ResourceKey;
 api-game net/weaver/api/game/event/world/SleepFinishedEvent method setMarker(Lnet/minecraft/resources/ResourceKey;)V
+api-game net/weaver/api/game/event/world/SplashPotionEffectEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/SplashPotionEffectEvent method <init>(Lnet/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/core/Holder;Lnet/minecraft/world/effect/MobEffectInstance;)V
+api-game net/weaver/api/game/event/world/SplashPotionEffectEvent method effect()Lnet/minecraft/core/Holder;
+api-game net/weaver/api/game/event/world/SplashPotionEffectEvent method instance()Lnet/minecraft/world/effect/MobEffectInstance;
+api-game net/weaver/api/game/event/world/SplashPotionEffectEvent method potion()Lnet/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion;
+api-game net/weaver/api/game/event/world/SplashPotionEffectEvent method target()Lnet/minecraft/world/entity/LivingEntity;
+api-game net/weaver/api/game/event/world/StructureGenerateEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/StructureGenerateEvent method <init>(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/level/ChunkPos;Lnet/minecraft/core/Holder;Lnet/minecraft/world/level/levelgen/structure/StructureStart;)V
+api-game net/weaver/api/game/event/world/StructureGenerateEvent method chunkPos()Lnet/minecraft/world/level/ChunkPos;
+api-game net/weaver/api/game/event/world/StructureGenerateEvent method dimension()Lnet/minecraft/resources/ResourceKey;
+api-game net/weaver/api/game/event/world/StructureGenerateEvent method start()Lnet/minecraft/world/level/levelgen/structure/StructureStart;
+api-game net/weaver/api/game/event/world/StructureGenerateEvent method structure()Lnet/minecraft/core/Holder;
 api-game net/weaver/api/game/event/world/TagsUpdatedEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/TagsUpdatedEvent method <init>(Lnet/minecraft/server/ReloadableServerResources;)V
 api-game net/weaver/api/game/event/world/TagsUpdatedEvent method registries()Lnet/minecraft/core/HolderLookup$Provider;
@@ -4199,11 +5234,87 @@ api-game net/weaver/api/game/event/world/VanillaGameEvent method context()Lnet/m
 api-game net/weaver/api/game/event/world/VanillaGameEvent method gameEvent()Lnet/minecraft/core/Holder;
 api-game net/weaver/api/game/event/world/VanillaGameEvent method level()Lnet/minecraft/server/level/ServerLevel;
 api-game net/weaver/api/game/event/world/VanillaGameEvent method position()Lnet/minecraft/world/phys/Vec3;
+api-game net/weaver/api/game/event/world/VehicleDamageEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/VehicleDamageEvent method <init>(Lnet/minecraft/world/entity/vehicle/VehicleEntity;Lnet/minecraft/world/damagesource/DamageSource;F)V
+api-game net/weaver/api/game/event/world/VehicleDamageEvent method amount()F
+api-game net/weaver/api/game/event/world/VehicleDamageEvent method originalAmount()F
+api-game net/weaver/api/game/event/world/VehicleDamageEvent method setAmount(F)V
+api-game net/weaver/api/game/event/world/VehicleDamageEvent method source()Lnet/minecraft/world/damagesource/DamageSource;
+api-game net/weaver/api/game/event/world/VehicleDamageEvent method vehicle()Lnet/minecraft/world/entity/vehicle/VehicleEntity;
+api-game net/weaver/api/game/event/world/VehicleDestroyEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/VehicleDestroyEvent method <init>(Lnet/minecraft/world/entity/vehicle/VehicleEntity;Lnet/minecraft/world/damagesource/DamageSource;)V
+api-game net/weaver/api/game/event/world/VehicleDestroyEvent method source()Lnet/minecraft/world/damagesource/DamageSource;
+api-game net/weaver/api/game/event/world/VehicleDestroyEvent method vehicle()Lnet/minecraft/world/entity/vehicle/VehicleEntity;
 api-game net/weaver/api/game/event/world/VillageSiegeEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/VillageSiegeEvent method <init>(Lnet/minecraft/world/entity/ai/village/VillageSiege;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;)V
 api-game net/weaver/api/game/event/world/VillageSiegeEvent method level()Lnet/minecraft/server/level/ServerLevel;
 api-game net/weaver/api/game/event/world/VillageSiegeEvent method position()Lnet/minecraft/world/phys/Vec3;
 api-game net/weaver/api/game/event/world/VillageSiegeEvent method siege()Lnet/minecraft/world/entity/ai/village/VillageSiege;
+api-game net/weaver/api/game/event/world/WanderingTraderSpawnEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/WanderingTraderSpawnEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;)V
+api-game net/weaver/api/game/event/world/WanderingTraderSpawnEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/world/WanderingTraderSpawnEvent method player()Lnet/minecraft/world/entity/player/Player;
+api-game net/weaver/api/game/event/world/WanderingTraderSpawnEvent method pos()Lnet/minecraft/core/BlockPos;
+api-game net/weaver/api/game/event/world/WeatherChangeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/WeatherChangeEvent method <init>(Lnet/minecraft/server/MinecraftServer;Lnet/weaver/api/game/event/world/WeatherChangeEvent$Kind;ZLnet/weaver/api/game/event/world/WeatherChangeEvent$Cause;)V
+api-game net/weaver/api/game/event/world/WeatherChangeEvent method cause()Lnet/weaver/api/game/event/world/WeatherChangeEvent$Cause;
+api-game net/weaver/api/game/event/world/WeatherChangeEvent method kind()Lnet/weaver/api/game/event/world/WeatherChangeEvent$Kind;
+api-game net/weaver/api/game/event/world/WeatherChangeEvent method server()Lnet/minecraft/server/MinecraftServer;
+api-game net/weaver/api/game/event/world/WeatherChangeEvent method starting()Z
+api-game net/weaver/api/game/event/world/WeatherChangeEvent$Cause enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/world/WeatherChangeEvent$Cause field COMMAND Lnet/weaver/api/game/event/world/WeatherChangeEvent$Cause; static final
+api-game net/weaver/api/game/event/world/WeatherChangeEvent$Cause field NATURAL Lnet/weaver/api/game/event/world/WeatherChangeEvent$Cause; static final
+api-game net/weaver/api/game/event/world/WeatherChangeEvent$Cause field SLEEP Lnet/weaver/api/game/event/world/WeatherChangeEvent$Cause; static final
+api-game net/weaver/api/game/event/world/WeatherChangeEvent$Cause method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/world/WeatherChangeEvent$Cause; static
+api-game net/weaver/api/game/event/world/WeatherChangeEvent$Cause method values()[Lnet/weaver/api/game/event/world/WeatherChangeEvent$Cause; static
+api-game net/weaver/api/game/event/world/WeatherChangeEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/world/WeatherChangeEvent$Kind field RAIN Lnet/weaver/api/game/event/world/WeatherChangeEvent$Kind; static final
+api-game net/weaver/api/game/event/world/WeatherChangeEvent$Kind field THUNDER Lnet/weaver/api/game/event/world/WeatherChangeEvent$Kind; static final
+api-game net/weaver/api/game/event/world/WeatherChangeEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/world/WeatherChangeEvent$Kind; static
+api-game net/weaver/api/game/event/world/WeatherChangeEvent$Kind method values()[Lnet/weaver/api/game/event/world/WeatherChangeEvent$Kind; static
+api-game net/weaver/api/game/event/world/WindChargeBurstEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/WindChargeBurstEvent method <init>(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/weaver/api/game/event/world/WindChargeBurstEvent$Kind;)V
+api-game net/weaver/api/game/event/world/WindChargeBurstEvent method charge()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/world/WindChargeBurstEvent method kind()Lnet/weaver/api/game/event/world/WindChargeBurstEvent$Kind;
+api-game net/weaver/api/game/event/world/WindChargeBurstEvent method owner()Lnet/minecraft/world/entity/Entity;
+api-game net/weaver/api/game/event/world/WindChargeBurstEvent method position()Lnet/minecraft/world/phys/Vec3;
+api-game net/weaver/api/game/event/world/WindChargeBurstEvent method setPosition(Lnet/minecraft/world/phys/Vec3;)V
+api-game net/weaver/api/game/event/world/WindChargeBurstEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/world/WindChargeBurstEvent$Kind field BREEZE Lnet/weaver/api/game/event/world/WindChargeBurstEvent$Kind; static final
+api-game net/weaver/api/game/event/world/WindChargeBurstEvent$Kind field THROWN Lnet/weaver/api/game/event/world/WindChargeBurstEvent$Kind; static final
+api-game net/weaver/api/game/event/world/WindChargeBurstEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/world/WindChargeBurstEvent$Kind; static
+api-game net/weaver/api/game/event/world/WindChargeBurstEvent$Kind method values()[Lnet/weaver/api/game/event/world/WindChargeBurstEvent$Kind; static
+api-game net/weaver/api/game/event/world/WorldBorderChangeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/WorldBorderChangeEvent method <init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/border/WorldBorder;Lnet/weaver/api/game/event/world/WorldBorderChangeEvent$Kind;DDDJ)V
+api-game net/weaver/api/game/event/world/WorldBorderChangeEvent method border()Lnet/minecraft/world/level/border/WorldBorder;
+api-game net/weaver/api/game/event/world/WorldBorderChangeEvent method centerX()D
+api-game net/weaver/api/game/event/world/WorldBorderChangeEvent method centerZ()D
+api-game net/weaver/api/game/event/world/WorldBorderChangeEvent method kind()Lnet/weaver/api/game/event/world/WorldBorderChangeEvent$Kind;
+api-game net/weaver/api/game/event/world/WorldBorderChangeEvent method level()Lnet/minecraft/server/level/ServerLevel;
+api-game net/weaver/api/game/event/world/WorldBorderChangeEvent method size()D
+api-game net/weaver/api/game/event/world/WorldBorderChangeEvent method time()J
+api-game net/weaver/api/game/event/world/WorldBorderChangeEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/world/WorldBorderChangeEvent$Kind field CENTER Lnet/weaver/api/game/event/world/WorldBorderChangeEvent$Kind; static final
+api-game net/weaver/api/game/event/world/WorldBorderChangeEvent$Kind field LERP Lnet/weaver/api/game/event/world/WorldBorderChangeEvent$Kind; static final
+api-game net/weaver/api/game/event/world/WorldBorderChangeEvent$Kind field SIZE Lnet/weaver/api/game/event/world/WorldBorderChangeEvent$Kind; static final
+api-game net/weaver/api/game/event/world/WorldBorderChangeEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/world/WorldBorderChangeEvent$Kind; static
+api-game net/weaver/api/game/event/world/WorldBorderChangeEvent$Kind method values()[Lnet/weaver/api/game/event/world/WorldBorderChangeEvent$Kind; static
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent class final extends net/weaver/api/event/Event
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent method <init>(Lnet/minecraft/core/Holder;Lnet/weaver/api/game/event/world/WorldClockChangeEvent$Kind;JLnet/minecraft/resources/ResourceKey;ZF)V
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent method clock()Lnet/minecraft/core/Holder;
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent method kind()Lnet/weaver/api/game/event/world/WorldClockChangeEvent$Kind;
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent method marker()Lnet/minecraft/resources/ResourceKey;
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent method paused()Z
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent method rate()F
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent method ticks()J
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent$Kind enum static final extends java/lang/Enum
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent$Kind field ADD Lnet/weaver/api/game/event/world/WorldClockChangeEvent$Kind; static final
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent$Kind field MARKER Lnet/weaver/api/game/event/world/WorldClockChangeEvent$Kind; static final
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent$Kind field PAUSE Lnet/weaver/api/game/event/world/WorldClockChangeEvent$Kind; static final
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent$Kind field RATE Lnet/weaver/api/game/event/world/WorldClockChangeEvent$Kind; static final
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent$Kind field SET Lnet/weaver/api/game/event/world/WorldClockChangeEvent$Kind; static final
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent$Kind method valueOf(Ljava/lang/String;)Lnet/weaver/api/game/event/world/WorldClockChangeEvent$Kind; static
+api-game net/weaver/api/game/event/world/WorldClockChangeEvent$Kind method values()[Lnet/weaver/api/game/event/world/WorldClockChangeEvent$Kind; static
 api-game net/weaver/api/game/event/world/XpOrbTargetingEvent class final extends net/weaver/api/event/Event
 api-game net/weaver/api/game/event/world/XpOrbTargetingEvent method <init>(Lnet/minecraft/world/entity/ExperienceOrb;Lnet/minecraft/world/entity/player/Player;)V
 api-game net/weaver/api/game/event/world/XpOrbTargetingEvent method orb()Lnet/minecraft/world/entity/ExperienceOrb;

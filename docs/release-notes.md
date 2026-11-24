@@ -1,8 +1,9 @@
-# Release notes: 2.3.2
+# Release notes: 2.3.3
 
-Weaver is a mod loader for Minecraft 26.3. This beta is for **mod developers
-and testers**. It has been tested on one Windows machine and is not ready for
-players or public servers yet.
+Weaver 2.3.3 is a release for **mod developers, server owners, and testers**.
+It is early software: read the limitations before running a public server. The
+loader now hands a server's mods to joining players, profiles per-mod tick
+cost, and keeps a mod that breaks the start from stopping the server.
 
 ## The API is frozen
 
@@ -12,6 +13,168 @@ changes are not, and the gate checks that against a recorded baseline (4789
 types and members at 2.3.2). Entry points Weaver itself calls are
 marked `@Internal` and are not part of it. See
 [API stability](api-stability.md).
+
+## Changes in 2.3.3
+
+- **69 events NeoForge does not have** ("beyond NeoForge", batches 8 to 8d): leaves
+  decay, blocks burning, fire spreading, ice and snow melting, grass decaying
+  and spreading, farmland drying, sponges, dispensers and droppers, hopper
+  moves, TNT priming, bells, falling blocks starting and landing, sign edits,
+  weather changes, ice and snow formed by weather, the server-list status,
+  entities set on fire, fireworks, item stacks merging, vehicle damage and
+  breaking, paintings and item frames breaking, egg hatching, mobs picking up
+  items, love mode, wool regrowing, charged creepers, piglin bartering,
+  merchant trades, food gained, exhaustion and durability loss; then
+  composters, furnace fuel, raids starting, waves and endings, natural
+  lightning, experience bottles, villager professions and restocks, allay
+  duplication, elytra gliding, Mending, recipe unlocks and kicks; then
+  shearing, cauldron levels, furnace and campfire results and item frames;
+  then brewing fuel, cook times, block-interaction loot, crafters, beehives,
+  vaults, container loot, hanging items, splash and lingering potions, sheep
+  dyeing, creeper lighting, door breaking, endermen, beacons, book edits,
+  sprinting, sneaking and armor stands. See
+  [hooks](hooks.md#beyond-neoforge-batch-8). API additions only (467 lines
+  recorded in the baseline).
+- **49 more beyond NeoForge** (batch 9, 118 in all): lectern books and pages,
+  copper weathering, waxing, tool block transforms (stripping, scraping, paths,
+  tilling), concrete hardening and snow golem trails, coral dying, turtle and
+  sniffer eggs hatching and turtle eggs trampled, sculk sensors, shriekers,
+  warden summons and catalysts, trial spawner mobs, rewards and omens, jukebox
+  songs, respawn anchor charges, redstone dust power, dragon egg teleports,
+  lighting fires (flint and steel, fire charges, lava, lightning), anvils
+  wearing out, fishing bites, catches and pulls, bucket filling and emptying,
+  picking up arrows and tridents, riptide, firework boosts, loom, stonecutter
+  and cartography results, lodestone compasses, spectating, resource pack
+  answers, area effect clouds, golem and wither building, the wandering trader,
+  new maps, world border changes, structure starts, world clock changes, end
+  portals opening, end gateway teleports, ender dragon phases, warden anger,
+  mount jumps, goat rams and armadillo scutes and rolls; `BlockFadeEvent` gets
+  a `CORAL_DEATH` cause. See [hooks](hooks.md#beyond-neoforge-batch-9). API
+  additions only (360 lines recorded in the baseline).
+- **11 more** (batch 10, 129 in all): lightning cleaning copper, enchantment
+  effects replacing blocks (Frost Walker and data-driven ones), sculk spreading
+  and growing, bundle inserts and removals, chiseled bookshelves, finished
+  brushing, decorated pot inserts and shattering, creaking spawns, resin
+  growth and copper golems moving items. `RedstoneWirePowerEvent` now fires
+  with the experimental redstone too. See
+  [hooks](hooks.md#beyond-neoforge-batch-10). API additions only (93 lines).
+- **5 more** (batch 11, 134 in all): sniffers digging up seeds, wind charges
+  bursting (thrown or from a breeze), mace smash damage, vault keys (with a
+  way to reward a player again) and ominous item spawners. See
+  [hooks](hooks.md#beyond-neoforge-batch-11). API additions only (43 lines).
+- **19 more** (batch 12, 153 in all): dried ghasts getting wet and hatching
+  ghastlings, copper golems turning into statues and back, shelves, spear jabs
+  and charges, Lunge and other enchantment pushes, leashes tied, untied and
+  snapping, babies growing up, golden dandelions, spawn variants (cows, pigs,
+  chickens, wolves, cats, frogs, zombie nautiluses), deflected projectiles,
+  conduits turning on, giving Conduit Power and attacking, goat horns, copper
+  bulbs, big dripleaves, panda sneezes and saddles, armor and harnesses put on
+  mobs. See [hooks](hooks.md#beyond-neoforge-batch-12). API additions only
+  (148 lines).
+- **For server owners** (see [server owners](server-admins.md)):
+  - **`/weaver lag`** profiles every mod for a few seconds. It reports
+    milliseconds per tick for each mod's event listeners, entities and block
+    entities, with nothing counted twice. It costs one check per event or tick
+    when not running.
+  - **Safe mode:** a mod that crashes the start is named and left out of the
+    next start. It comes back when its jar changes. `-Dweaver.safeMode=off`
+    turns this off. `examples/safe-mode-proof` checks it on a real server.
+  - **Crash reports name the mod** (`Weaver suspects`). Weaver looks, in order,
+    at:
+    - stack frames from mod jars;
+    - methods a mod's mixin added to game classes (through `@MixinMerged`);
+    - a mod id used in the error message.
+  - **Boot cache:** woven classes are kept in `<data>/cache/mixin`, keyed by
+    the Weaver build, the mod jars, the Mixin version and every config. A
+    restart reuses them. The server proof spends 1.4 to 1.5 s in Mixin on a
+    first start and about 0.6 s on a restart. `-Dweaver.mixin.cache=false`
+    turns it off.
+  - **Less memory after boot:** the boot-only class-byte cache (about 7 MB) and
+    the recorded class names are dropped once boot completes.
+  - **Measured against NeoForge 26.3.0.113** with the same 120 mods (see
+    [benchmarks](benchmarks.md)):
+    - a Weaver restart boots 2.8 s sooner and a first start 1.9 s sooner;
+    - ticks are about 0.8 ms faster;
+    - NeoForge's live heap is 8 to 12 MiB smaller.
+
+- **Mod sync: a server can hand players its mods.** Neither vanilla nor
+  NeoForge can do this: they name the missing mods and stop. When a Weaver
+  server's mods differ from a joining player's, it can offer its own jars and
+  config files over the game connection.
+  - The player sees the list with sizes and decides.
+  - Each file is checked against its SHA-256 and staged.
+  - On the next start, Weaver installs the files before loading mods. Replaced
+    jars go to `mods-disabled/` and replaced configs are backed up.
+  - Sharing is off until the owner turns on `serve-mods` or `serve-configs` in
+    `weaver-sync.properties`.
+  - Declining, or a server that shares nothing, leaves the join exactly as it
+    was.
+  - Tested with real clients and a real server on Linux: decline, accept,
+    restart and join, and an upgrade from another version.
+
+  See [network](network.md#mod-sync-getting-a-servers-mods-while-joining).
+- **Linux end to end:** the two-process multiplayer test has a Bash twin
+  (`examples/multiplayer/run.sh`) that runs real clients under Xvfb with Mesa
+  software OpenGL. All eight checks pass on Ubuntu 24.04. `launch.sh` and
+  `launch.ps1` take extra JVM options (`--jvm-arg`, `WEAVER_JVM_ARGS`). See
+  [compatibility](compatibility.md#linux-and-macos).
+- **CI matrix:**
+  - The build and unit tests run on Linux, Windows and macOS.
+  - Opt-in jobs download the game from Mojang and run the real server proof on
+    Linux and Windows. The Linux job also runs the multiplayer and mod sync
+    test with real clients. They run only when the repository owner sets
+    `WEAVER_ACCEPT_MINECRAFT_EULA`.
+  - A `gpu` job runs the client tests on self-hosted machines with real
+    graphics cards (`WEAVER_GPU_RUNNERS`).
+- **Event dispatch is faster.** `EventBus` counts listener calls once per post
+  instead of once per listener, and it skips the filter call for listeners
+  that have no filter. With 120 listeners, a post costs about 7 ns per listener
+  instead of 12 (microbenchmark on JDK 26). It matters for events fired per
+  entity per tick. The statistics are the same after each post.
+- **Benchmarks against NeoForge:** `examples/bench` builds the same 120-mod
+  pack for Weaver and NeoForge 26.3.0.113 and measures boot time, heap, RSS and
+  tick time on one server. `soak.sh` runs a long session. Results and caveats
+  are in [benchmarks](benchmarks.md).
+- **Mixin configs: `injectors` is read.** The parser looked up a key literally
+  named `injectors.defaultRequire`, so a config's `injectors` object was never
+  checked; a malformed one (not an object, a `defaultRequire` that is not a
+  whole number of 0 or more) now rejects the config with a reason, and a
+  missing custom injection point class is reported (`MIXIN CONFIG WARN
+  reason=injection-point-missing`). The handler audit used 1 for a config that
+  declares no `defaultRequire`; Mixin's default is 0, so handlers Mixin treats
+  as optional are no longer reported as absent.
+- **Boot:** "is this class loaded?" no longer scans every loaded class per
+  question (`LoadedClassIndex`); a server boot asks it about 450 times.
+- **Linux and macOS scripts:** `tools/jdk.sh`, `tools/launcher/launch.sh`,
+  `tools/fetch-game/fetch-server.sh`, `examples/proof/build.sh` and
+  `examples/proof/run-server.sh` run the dedicated-server proof without
+  PowerShell. The server fetch does not accept the Minecraft EULA for you.
+- **Proof fixes:** the proof position comes from the terrain generator instead
+  of the live heightmap (blocks a run left behind moved every position and made
+  a world pass only once), the proofs wait for the area's entities to load
+  before spawning into it, the biome data-map check follows the biome at the
+  proof position instead of assuming a forest, and the `/spreadplayers` check
+  searches 64 blocks and reports an ocean spawn with nowhere to go as
+  audit-only instead of failing. The proof forces the chunks around its
+  position while it runs (nothing keeps their entities loaded on a server
+  without players; entities added there were invisible to lookups) and
+  releases them after. The experience bottle check counts merged experience
+  orbs (vanilla raises an orb's count instead of adding a second orb, so the
+  sum came out short now and then). Checked on many fresh worlds.
+
+### Verified for 2.3.3
+
+- **Unit tests:** 1,061 passed (`api` 326, `core` 549, `api-game` 186) against
+  the real Minecraft 26.3 classpath; 0 failures.
+- **Dedicated-server proof:** `GAME EVENTS PROOF RESULT ok=true checks=621`,
+  `PROOF RESULT ok=true side=server checks=20`, and 272 mixin-applied checks;
+  0 failures.
+- **API baseline:** 5,930 lines, additions only; no removals and no descriptor
+  changes.
+- **Licenses:** `LICENSE`, `NOTICE`, and `README-LICENSE.md` are byte-identical
+  to the 2.3.2 source on GitHub (LGPL-2.1-only); no legal files were changed.
+- The client and two-process multiplayer proofs were not rerun for this build;
+  the macOS game run and a 24-hour soak remain unrecorded.
 
 ## Changes in 2.3.2
 
@@ -90,7 +253,7 @@ The new events were also driven in a client with a test mod, and the sixteen
 ported mods ran together on the new agent. The Windows release gate
 (`tools\verify-ci.ps1`) was not run for that preview.
 
-Version: build `2.3.2`, binary API `2.1.0`, feature level `2.2`
+Version: build `2.3.3`, binary API `2.1.0`, feature level `2.2`
 (see [compatibility](compatibility.md) for what those numbers promise).
 
 ## What is in it
@@ -156,9 +319,9 @@ the test machine) and works from folders with spaces. The list is in
 The release gate is `tools\verify-ci.ps1`. Its 19 steps:
 
 - build with and without the game;
-- unit tests (about 1,020: `api` 301, `core` 506, `api-game` 172,
-  Gradle plugin 32, `sync` 11);
-- a dedicated-server proof with 232 in-game checks;
+- unit tests (1,061 in `api`, `core`, and `api-game` on the 2.3.3 run; the
+  gate also runs the Gradle plugin and `sync` tests);
+- a dedicated-server proof with 621 in-game checks on 2.3.3;
 - a client proof in a single-player world;
 - game tests (`examples/gametest`);
 - a two-process multiplayer test (`examples/multiplayer`);
@@ -174,9 +337,11 @@ The multiplayer test runs a dedicated server and separate clients over
 
 ## Known limitations
 
-- **One machine.** The preview was tested only on Windows 11 with JDK 26,
-  Minecraft 26.3, and an NVIDIA RTX 5070 Ti. Nothing has run on Linux,
-  macOS, another GPU, or a server across a real network.
+- **Tested environments.** Windows 11 with JDK 26, Minecraft 26.3, and an
+  NVIDIA RTX 5070 Ti; Ubuntu 24.04 for the server proof and the two-process
+  client test (Xvfb/Mesa); and a 2-vCPU cloud VM for the benchmarks. CI builds
+  on Linux, Windows, and macOS. No macOS game run, no other GPU, and no server
+  across a real network have been recorded.
 - **Client crashes on the test machine.** The client used to die now and then
   with a native access violation and no `hs_err` file. The launcher now passes
   vanilla's `-XX:StackShadowPages=32`, and no such crash has happened since, but
@@ -191,9 +356,9 @@ The multiplayer test runs a dedicated server and separate clients over
   Code written the NeoForge way ports by moving to `weaver-nf`
   ([the library](nf.md)); NeoForge's event bus (`NeoForge.EVENT_BUS`) is not
   part of it yet.
-- **No launcher integration.** No Minecraft Launcher profile, and no Prism,
-  Modrinth, or CurseForge support. Games start through
-  `tools/launcher/launch.ps1`.
+- **Distribution.** The loader feed is served from the Weaver site; there is no
+  Minecraft Launcher, Prism, Modrinth, or CurseForge integration. Games start
+  through `tools/launcher/launch.ps1` or the Weaver Hub.
 - Each guide's Limitations section lists the rest; for example, biome
   feature changes need a restart.
 

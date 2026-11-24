@@ -397,7 +397,7 @@ Rules for the typed artifact:
 |---|---|---|
 | `WeaverApi.VERSION` | `2.1.0` | Base API version. |
 | `WeaverGameApi.VERSION` | `26.3` | Minecraft version targeted by the typed artifact. |
-| Project version | `2.3.2` | Gradle artifact version for this tree. |
+| Project version | `2.3.3` | Gradle artifact version for this tree. |
 | Jar manifest | `Weaver-Game-Api-Version: 26.3` | Machine-readable typed-artifact version. |
 
 The base API and the game API are separate artifacts with separate versions. A

@@ -12,6 +12,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 import org.objectweb.asm.ClassReader;
@@ -64,6 +65,10 @@ public final class MixinEngine implements MixinRuntime {
     private final Set<String> appliedTargets = ConcurrentHashMap.newKeySet();
     private final Map<String, Integer> sitesByMod = new ConcurrentHashMap<>();
     private final Set<String> transformedClasses = ConcurrentHashMap.newKeySet();
+    /** Woven classes on disk from earlier boots with the same mods; null when off. */
+    private volatile TransformCache transformCache;
+    /** Classes served from that cache this boot (dotted name to entry file). */
+    private final Map<String, java.nio.file.Path> servedFromCache = new ConcurrentHashMap<>();
     private final Map<String, Integer> failuresByConfig = new ConcurrentHashMap<>();
     /** config+target pairs already narrowed out of one class (see {@link #isolate}). */
     private final Set<String> isolatedTargets = ConcurrentHashMap.newKeySet();
@@ -257,6 +262,133 @@ public final class MixinEngine implements MixinRuntime {
         return out;
     }
 
+    /**
+     * Turns on the woven-class cache in {@code dir}. {@code salt} must change whenever anything
+     * outside the armed configs could change a woven class (the loader build, any mod jar, the
+     * side, the Java version). {@code -Dweaver.mixin.cache=false} keeps it off.
+     */
+    public void enableTransformCache(java.nio.file.Path dir, String salt) {
+        if ("false".equalsIgnoreCase(System.getProperty("weaver.mixin.cache", "true")) || dir == null) {
+            Marker.emit("MIXIN CACHE disabled reason=property");
+            return;
+        }
+        this.transformCache = new TransformCache(dir, salt);
+    }
+
+    /** Milliseconds spent weaving (or serving from the cache) so far. */
+    public double transformMsTotal() {
+        double total = 0;
+        synchronized (this.transformMs) {
+            for (double value : this.transformMs) {
+                total += value;
+            }
+        }
+        return total;
+    }
+
+    /**
+     * The woven bytes of a class this boot served from the cache, or {@code null}. Mixin builds a
+     * class's metadata from these, so subclasses woven later see the members its mixins added.
+     */
+    public byte[] servedWoven(String name) {
+        java.nio.file.Path file = this.servedFromCache.get(name.replace('/', '.'));
+        if (file == null) {
+            return null;
+        }
+        try {
+            return TransformCache.wovenOf(file);
+        } catch (java.io.IOException failure) {
+            return null;
+        }
+    }
+
+    /** Cache counters for the boot summary, or {@code null} when the cache is off. */
+    public String transformCacheStats() {
+        TransformCache cache = this.transformCache;
+        return cache == null ? null : cache.stats();
+    }
+
+    /** The content of every armed config and its mixin classes, in arm order. */
+    private synchronized String configsFingerprint() {
+        StringBuilder out = new StringBuilder();
+        for (Map.Entry<String, Registration> entry : this.configs.entrySet()) {
+            Registration registration = entry.getValue();
+            out.append(entry.getKey()).append(' ').append(TransformCache.sha256(registration.configJson));
+            for (String mixin : registration.parsed.mixinClasses()) {
+                byte[] bytes = this.resources.classBytes(mixin);
+                out.append(' ').append(mixin).append('=')
+                        .append(bytes == null ? "missing" : TransformCache.sha256(bytes));
+            }
+            out.append('\n');
+        }
+        return out.toString();
+    }
+
+    /** A class may be cached when no owner config has a plugin (plugins may expect apply hooks). */
+    private boolean cacheable(String dotted) {
+        if (isMixinClass(dotted)) {
+            return false;
+        }
+        for (String key : ownersOf(dotted)) {
+            Registration registration = registrationOf(key);
+            if (registration == null || registration.parsed.pluginClass() != null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** Serves one class from the cache; {@code null} sends it through the engine instead. */
+    private byte[] serveCached(String dotted, String internalName, byte[] bytes, TransformCache.Entry hit,
+                               long start) {
+        try {
+            if (!MixinBridge.localRefsDefined(hit.woven())) {
+                // weave it: the weave makes MixinExtras define what this class links against
+                return null;
+            }
+            long t0 = System.nanoTime();
+            // Mixin may already hold metadata built from the unwoven class; it is rebuilt from the
+            // woven bytes (through the bytecode provider) only if something asks for it.
+            this.servedFromCache.put(dotted, hit.file());
+            MixinBridge.forgetClassInfo(internalName);
+            long t1 = System.nanoTime();
+            for (String key : ownersOf(dotted)) {
+                Registration registration = registrationOf(key);
+                if (registration != null) {
+                    MixinBridge.markHandled(registration.parsed.syntheticName(), dotted);
+                }
+            }
+            long t2 = System.nanoTime();
+            this.transformedClasses.add(dotted);
+            Recorder recorder = new Recorder();
+            recorder.applies.putAll(hit.applies());
+            int sites = attribute(dotted, recorder, true, 0);
+            long t3 = System.nanoTime();
+            // A stored weave passed the handler audit when it was made, and the cache namespace pins
+            // every config, so the audit would find the same; it runs again only when asked to print.
+            if (Boolean.getBoolean("weaver.mixin.audit")) {
+                auditHandlers(dotted, hit.woven());
+            }
+            long t4 = System.nanoTime();
+            if (Boolean.getBoolean("weaver.mixin.cacheDebug")) {
+                Marker.emit("MIXIN CACHE timing target=" + dotted + " lookup=" + Marker.ms(t0 - start)
+                        + " info=" + Marker.ms(t1 - t0) + " handled=" + Marker.ms(t2 - t1)
+                        + " attribute=" + Marker.ms(t3 - t2) + " audit=" + Marker.ms(t4 - t3));
+            }
+            long nanos = System.nanoTime() - start;
+            this.transformMs.add(nanos / 1_000_000.0);
+            Marker.emit("MIXIN TRANSFORM ok=true target=" + dotted + " sites=" + sites
+                    + " bytes=" + bytes.length + "->" + hit.woven().length
+                    + " transform_ms=" + Marker.ms(nanos) + " mode=load-time synthetics=0 cache=hit");
+            return hit.woven();
+        } catch (Throwable failure) {
+            MixinBridge.forgetClassInfo(internalName);
+            Marker.emit("MIXIN CACHE hit-failed target=" + dotted + " reason=" + Marker.oneLine(failure)
+                    + " action=weave");
+            return null;
+        }
+    }
+
     @Override
     public void addConfig(String modId, String configName, byte[] config, ClassLoader modLoader) {
         try {
@@ -280,6 +412,10 @@ public final class MixinEngine implements MixinRuntime {
     private synchronized boolean armConfig(String modId, String configName, byte[] config,
                                            ClassLoader modLoader, String cause) {
         long start = System.nanoTime();
+        TransformCache cache = this.transformCache;
+        if (cache != null && cache.ready()) {
+            cache.disable("config-armed-after-weaving-started:" + modId + "/" + configName);
+        }
         if (!this.booted) {
             reject(modId, configName, "not-booted", "not-booted");
             return false;
@@ -305,6 +441,7 @@ public final class MixinEngine implements MixinRuntime {
         }
 
         ConfigParser.Parsed parsed;
+        long tParse = System.nanoTime();
         try {
             parsed = ConfigParser.parse(modId, configName, config, modLoader, this.side);
         } catch (ConfigParser.Rejected e) {
@@ -334,6 +471,7 @@ public final class MixinEngine implements MixinRuntime {
             return false;
         }
 
+        long tValidate = System.nanoTime();
         // ---- declared metadata: fail closed before the engine ever sees the config -------------
         try {
             validateVersion(parsed);
@@ -372,6 +510,7 @@ public final class MixinEngine implements MixinRuntime {
             }
         }
 
+        long tCensus = System.nanoTime();
         // ---- feature census (evidence + fail-fast for MixinExtras) ------------------------------
         MixinFeatures.Census census;
         try {
@@ -519,9 +658,16 @@ public final class MixinEngine implements MixinRuntime {
             // Pointing it at the declaring mod loader keeps class identity identical to the
             // classes the mixin itself is bound to (measured: Lithium/Sodium plugin NPE without it).
             Thread.currentThread().setContextClassLoader(modLoader);
+            long tSelect = System.nanoTime();
             MixinBridge.addConfig(parsed.syntheticName());
             MixinBridge.forceSelect();
             engineTargets = MixinBridge.selectedTargets(parsed.syntheticName());
+            if (Boolean.getBoolean("weaver.mixin.cacheDebug")) {
+                Marker.emit("MIXIN ARM timing config=" + configName + " pre=" + Marker.ms(tParse - start)
+                        + " parse=" + Marker.ms(tValidate - tParse) + " validate=" + Marker.ms(tCensus - tValidate)
+                        + " census+refmap+live=" + Marker.ms(tSelect - tCensus)
+                        + " engine-select=" + Marker.ms(System.nanoTime() - tSelect));
+            }
         } catch (Throwable t) {
             removeTargetIndex(key, keptTargets);
             cleanupFailed(parsed, parentResources, modLoader, refmap);
@@ -771,14 +917,23 @@ public final class MixinEngine implements MixinRuntime {
         }
     }
 
-    private void validateInjectors(ConfigParser.Parsed parsed, ClassLoader modLoader)
-            throws ConfigParser.Rejected {
-        String injectors = parsed.injectorConfig();
-        if (injectors == null || injectors.isBlank()) {
+    /**
+     * Custom injection point classes ({@code injectors.injectionPoints}) must be loadable from the
+     * mod. Mixin itself only logs a missing one and then fails every injector that names it, so a
+     * missing class is reported here, against the config, while the config still arms.
+     */
+    private void validateInjectors(ConfigParser.Parsed parsed, ClassLoader modLoader) {
+        List<String> points = parsed.injectionPoints();
+        if (points == null || points.isEmpty()) {
             return;
         }
-        if (ResourceRegistry.resource(modLoader, injectors) == null) {
-            throw new ConfigParser.Rejected("injectors-missing:" + injectors, "injectors-missing");
+        for (String point : points) {
+            String resource = point.replace('.', '/') + ".class";
+            if (ResourceRegistry.resource(modLoader, resource) == null
+                    && this.resources.classBytes(point) == null) {
+                Marker.emit("MIXIN CONFIG WARN mod=" + parsed.modId() + " config=" + parsed.configName()
+                        + " reason=injection-point-missing class=" + point);
+            }
         }
     }
 
@@ -1278,6 +1433,21 @@ public final class MixinEngine implements MixinRuntime {
                 Thread.currentThread().setContextClassLoader(loader);
             }
             dumpIfAsked(internalName, bytes, "-input.class");
+            TransformCache cache = this.transformCache;
+            boolean cacheable = cache != null && !cache.disabled() && cacheable(dotted);
+            if (cacheable) {
+                if (!cache.ready()) {
+                    cache.open(configsFingerprint());
+                }
+                TransformCache.Entry hit = cache.find(bytes);
+                if (hit != null) {
+                    byte[] served = serveCached(dotted, internalName, bytes, hit, start);
+                    if (served != null) {
+                        return served;
+                    }
+                }
+            }
+            boolean isolated = false;
             byte[] woven = null;
             // Mixin applies every mixin of a class in one pass and aborts the whole class when one
             // config's injector fails. Keeping the original bytes there silently drops the mixins
@@ -1296,6 +1466,7 @@ public final class MixinEngine implements MixinRuntime {
                         throw failure;
                     }
                     // A clean retry: nothing from the failed attempt may count or linger.
+                    isolated = true;
                     recorder.reset();
                     MixinBridge.forgetClassInfo(internalName);
                 }
@@ -1318,7 +1489,7 @@ public final class MixinEngine implements MixinRuntime {
             this.transformMs.add(nanos / 1_000_000.0);
             this.transformedClasses.add(dotted);
             int sites = attribute(dotted, recorder, changed, engineErrors);
-            auditHandlers(dotted, woven);
+            boolean auditClean = auditHandlers(dotted, woven);
             // Mixin generates helper classes while it applies a mixin (@ModifyArgs builds
             // org/spongepowered/asm/synthetic/args/Args$N). Nothing defines them for us, and the
             // woven class links against them, so define them now — the class was just written and
@@ -1333,6 +1504,10 @@ public final class MixinEngine implements MixinRuntime {
                 Marker.emit("MIXIN SYNTHETIC EAGER ok=false reason=" + Marker.oneLine(t));
             }
             generated += MixinBridge.publishTargetSynthetics(internalName, loader);
+            if (cacheable && auditClean && !isolated && engineErrors == 0 && generated == 0
+                    && recorder.generated.isEmpty()) {
+                cache.store(bytes, woven, recorder.applies());
+            }
             Marker.emit("MIXIN TRANSFORM ok=true target=" + dotted + " sites=" + sites
                     + " bytes=" + bytes.length + "->" + woven.length
                     + " transform_ms=" + Marker.ms(nanos) + " mode=load-time"
@@ -1613,7 +1788,7 @@ public final class MixinEngine implements MixinRuntime {
      * leaves a {@code handler$…} method behind, so counting them is a cheap, always-on check that
      * does not depend on Mixin's log level.
      */
-    private void auditHandlers(String dotted, byte[] woven) {
+    private boolean auditHandlers(String dotted, byte[] woven) {
         try {
             List<String> expected = new ArrayList<>();
             String mod = null;
@@ -1647,7 +1822,7 @@ public final class MixinEngine implements MixinRuntime {
                 }
             }
             if (expected.isEmpty()) {
-                return;
+                return true;
             }
             Set<String> boundMethods = invokedOwnMethods(woven);
             List<String> missing = new ArrayList<>();
@@ -1666,6 +1841,7 @@ public final class MixinEngine implements MixinRuntime {
                         + " missing=" + missing.size()
                         + (missing.isEmpty() ? "" : " handlers=" + String.join(",", missing)));
             }
+            return missing.isEmpty();
         } catch (Throwable t) {
             // Never fail a transform, but never hide the audit's own failure either: an audit that
             // dies silently is the same defect it exists to report.
@@ -1675,22 +1851,8 @@ public final class MixinEngine implements MixinRuntime {
             } catch (Throwable ignored) {
                 // nothing left to do
             }
+            return false;
         }
-    }
-
-    /** {@code injectors.defaultRequire} of a config (Mixin's own default is 1). */
-    private static int defaultRequire(JsonObject config) {
-        try {
-            if (config != null && config.has("injectors") && config.get("injectors").isJsonObject()) {
-                JsonObject injectors = config.getAsJsonObject("injectors");
-                if (injectors.has("defaultRequire")) {
-                    return injectors.get("defaultRequire").getAsInt();
-                }
-            }
-        } catch (Throwable ignored) {
-            // a malformed value keeps Mixin's default
-        }
-        return 1;
     }
 
     /**
@@ -1698,22 +1860,28 @@ public final class MixinEngine implements MixinRuntime {
      * The armed config may have been rewritten to {@code require = 0} for tolerance, and reading the
      * expectation from the rewritten bytes would make every inherited-require handler invisible to
      * the audit — the exact blindness this audit exists to remove.
+     *
+     * <p>A config that declares none gets Mixin's own default, 0 ({@code MixinConfig.InjectorOptions}):
+     * its handlers are optional to Mixin, so the audit does not report them as absent either. Only
+     * {@code injectors.defaultRequire} counts; the key elsewhere in the file is not this setting.
      */
-    private static int shippedDefaultRequire(byte[] originalConfig) {
+    static int shippedDefaultRequire(byte[] originalConfig) {
         if (originalConfig == null || originalConfig.length == 0) {
-            return 1;
+            return 0;
         }
         try {
-            String text = new String(originalConfig, java.nio.charset.StandardCharsets.UTF_8);
-            java.util.regex.Matcher matcher = java.util.regex.Pattern
-                    .compile("\"defaultRequire\"\\s*:\\s*(\\d+)").matcher(text);
-            if (matcher.find()) {
-                return Integer.parseInt(matcher.group(1));
+            JsonElement root = com.google.gson.JsonParser.parseString(
+                    new String(originalConfig, java.nio.charset.StandardCharsets.UTF_8));
+            if (root.isJsonObject() && root.getAsJsonObject().get("injectors") instanceof JsonObject injectors) {
+                Integer value = ConfigParser.readDefaultRequire(injectors);
+                if (value != null) {
+                    return value;
+                }
             }
         } catch (Throwable ignored) {
-            // fall through to Mixin's default
+            // an unreadable config was rejected at arm time; keep Mixin's default
         }
-        return 1;
+        return 0;
     }
 
     /** True when the woven class carries Mixin's callback for a handler method. */

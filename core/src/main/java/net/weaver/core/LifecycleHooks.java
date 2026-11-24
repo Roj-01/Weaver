@@ -32,6 +32,8 @@ public final class LifecycleHooks {
     private static final AtomicBoolean CLIENT_TICKED = new AtomicBoolean();
     private static final AtomicBoolean SERVER_TICKED = new AtomicBoolean();
     private static final AtomicBoolean COMPLETE = new AtomicBoolean();
+    /** Loader housekeeping that runs once boot is complete (caches only boot needs). */
+    private static final java.util.List<Runnable> AFTER_COMPLETE = new java.util.concurrent.CopyOnWriteArrayList<>();
     private static volatile boolean expectedClient;
     private static volatile boolean expectedServer;
     private static volatile String processSide = "client";
@@ -292,6 +294,23 @@ public final class LifecycleHooks {
             call("COMPLETE", WeaverMod::onLoadComplete, ModLifecycleEvent.Phase.LOAD_COMPLETE);
             log.accept("[weaver] LIFECYCLE COMPLETE expected-client=" + expectedClient
                     + " expected-server=" + waitForServer);
+            for (Runnable task : AFTER_COMPLETE) {
+                try {
+                    task.run();
+                } catch (Throwable failure) {
+                    log.accept("[weaver] AFTER BOOT TASK FAILED reason=" + failure);
+                }
+            }
+            AFTER_COMPLETE.clear();
+        }
+    }
+
+    /** Runs {@code task} once boot is complete (at once when it already is). */
+    public static void afterComplete(Runnable task) {
+        if (COMPLETE.get()) {
+            task.run();
+        } else {
+            AFTER_COMPLETE.add(task);
         }
     }
 

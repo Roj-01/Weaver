@@ -75,6 +75,9 @@ public record ModDiagnostic(Severity severity, Type type, String subject, String
         API_SHADOW,
 
         /** A loader policy rejected the load or changed its severity. */
-        POLICY
+        POLICY,
+
+        /** Safe mode left the mod out: it crashed the last start. */
+        SAFE_MODE
     }
 }

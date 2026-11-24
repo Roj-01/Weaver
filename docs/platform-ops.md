@@ -274,7 +274,7 @@ pretty-printed JSON; map-valued fields are sorted by key
 |---|---|---|
 | `schemaVersion` | number | Report schema version, currently `1`. |
 | `loader.name` | string | Always `weaver`. |
-| `loader.version` | string | Loader build version from `Weaver.VERSION`; currently `2.3.2`. This is not `WeaverApi.VERSION`. |
+| `loader.version` | string | Loader build version from `Weaver.VERSION`; currently `2.3.3`. This is not `WeaverApi.VERSION`. |
 | `side` | string | Process side the report was produced for. |
 | `summary.total` | number | Every discovered candidate, including rejected jars. |
 | `summary.loaded` | number | Entries with status `LOADED`. |
@@ -314,7 +314,7 @@ A compact skeleton:
 ```json
 {
   "schemaVersion": 1,
-  "loader": {"name": "weaver", "version": "2.3.2"},
+  "loader": {"name": "weaver", "version": "2.3.3"},
   "side": "client",
   "summary": {"total": 1, "loaded": 1, "rejected": 0, "diagnostics": 0, "cycles": 0},
   "mods": [
@@ -625,7 +625,7 @@ The 2.2 feature level is additive only over 2.1:
 - `GAME_VERSION` and `HOOK_TARGET` remain `26.3`;
 - the loader build version (`Weaver.VERSION`, used in the mod-list
   `loader.version`) is separate from the API version. It is currently
-  `2.3.2`.
+  `2.3.3`.
 
 Only Minecraft 26.3 is implemented. Adding a second game version is not a new
 matrix row: it requires new `HookSpec` sets, Mixin refmaps/remapping for the new

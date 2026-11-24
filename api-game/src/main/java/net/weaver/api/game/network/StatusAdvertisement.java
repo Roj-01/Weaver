@@ -20,7 +20,7 @@ import net.weaver.api.network.ModFingerprints;
  *
  * <pre>{@code
  * "weaver": {
- *   "loader": "2.3.2", "api": "2.1.0",
+ *   "loader": "2.3.3", "api": "2.1.0",
  *   "mods": [ { "id": "aoso_mobs", "version": "1.11.0", "sha256": "…" }, … ],
  *   "truncated": false
  * }

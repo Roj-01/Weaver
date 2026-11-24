@@ -81,6 +81,7 @@ public final class GameNetworkBridge
     };
 
     private static final Map<Connection, BridgeSession> SESSIONS = new ConcurrentHashMap<>();
+    private static volatile boolean clientSyncInstalled;
     private static final AtomicBoolean INSTALLED = new AtomicBoolean();
     private static final AtomicBoolean CODEC_CHECKED = new AtomicBoolean();
     private static final AtomicBoolean NOT_INSTALLED_LOGGED = new AtomicBoolean();
@@ -276,6 +277,25 @@ public final class GameNetworkBridge
     public static NetworkConnection connection(Connection connection)
     {
         return connection == null ? null : SESSIONS.get(connection);
+    }
+
+    /**
+     * Returns the game connection a session belongs to.
+     *
+     * @param session a bridge session
+     * @return the game connection, or {@code null} when the session is closed
+     */
+    @net.weaver.api.annotation.Internal
+    public static Connection connectionOf(BridgeSession session)
+    {
+        for (Map.Entry<Connection, BridgeSession> entry : SESSIONS.entrySet())
+        {
+            if (entry.getValue() == session)
+            {
+                return entry.getKey();
+            }
+        }
+        return null;
     }
 
     /**
@@ -553,6 +573,10 @@ public final class GameNetworkBridge
         {
             return;
         }
+        if (sideOf(connection) == NetworkSide.CLIENT)
+        {
+            net.weaver.api.game.network.sync.ModSyncClient.forget(connection);
+        }
         BridgeSession session = SESSIONS.remove(connection);
         if (session == null)
         {
@@ -609,6 +633,12 @@ public final class GameNetworkBridge
     private static BridgeSession newSession(Connection connection)
     {
         NetworkSide side = sideOf(connection);
+        if (side == NetworkSide.CLIENT && !clientSyncInstalled)
+        {
+            // only a game client has client sessions, so client-only sync classes load here alone
+            clientSyncInstalled = true;
+            BridgeSession.setClientHelloHook(net.weaver.api.game.network.sync.ModSyncClient::holdRequest);
+        }
         BridgeSession.Endpoint endpoint = new BridgeSession.Endpoint()
         {
             @Override

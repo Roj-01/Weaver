@@ -47,6 +47,9 @@ public final class ModLoader implements Closeable {
      * @param log     diagnostic sink
      * @return a loader owning the accepted jars
      */
+    /** Mods safe mode leaves out (mod id, top-level jar), set by the loader for one discovery. */
+    static volatile java.util.function.BiPredicate<String, Path> safeModeSkip;
+
     public static ModLoader discover(Path modsDir, String side, Consumer<String> log) {
         return discover(modsDir, side, log, ModPolicies.fromSystemProperties());
     }
@@ -204,6 +207,15 @@ public final class ModLoader implements Closeable {
                             "side=" + metadata.side() + " process-side=" + side));
                     entries.put(path, entry.withStatus(ModStatus.WRONG_SIDE,
                             "declared side=" + metadata.side() + " process-side=" + side));
+                    closeQuietly(mod);
+                    return null;
+                }
+                java.util.function.BiPredicate<String, Path> skip = safeModeSkip;
+                if (skip != null && parent == null && skip.test(metadata.id(), path)) {
+                    diagnostics.add(new ModDiagnostic(ModDiagnostic.Severity.WARN,
+                            ModDiagnostic.Type.SAFE_MODE, metadata.id(), "crashed the last start"));
+                    entries.put(path, entry.withStatus(ModStatus.SKIPPED_SAFE_MODE,
+                            "safe mode: crashed the last start"));
                     closeQuietly(mod);
                     return null;
                 }

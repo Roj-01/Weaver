@@ -39,6 +39,10 @@ public class WeaverBytecodeProvider implements IClassBytecodeProvider {
     }
 
     static byte[] readClassBytes(String name) throws IOException {
+        byte[] served = net.weaver.mixin.core.MixinEngine.get().servedWoven(name);
+        if (served != null) {
+            return served;
+        }
         byte[] bytes = net.weaver.mixin.core.MixinEngine.get().resources().classBytes(name);
         if (bytes != null) {
             return bytes;

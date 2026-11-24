@@ -144,6 +144,54 @@ class BridgeSessionTest
     }
 
     @Test
+    void theClientHelloHookHoldsTheRequestUntilReleased()
+    {
+        List<String> seen = new CopyOnWriteArrayList<>();
+        BridgeSession.setClientHelloHook((session, mods) ->
+        {
+            seen.add("held");
+            return true;
+        });
+        try
+        {
+            Fixture fixture = new Fixture(UnknownChannelPolicy.REJECT, null);
+            fixture.connect();
+            assertEquals(List.of("held"), seen);
+            assertFalse(fixture.server.isVerified(), "the request waited");
+            assertFalse(fixture.client.isVerified());
+
+            fixture.client.releaseRequest();
+            assertTrue(fixture.server.isVerified());
+            assertTrue(fixture.client.isVerified());
+            fixture.client.releaseRequest();
+            assertEquals(1, fixture.handshakeEvents.get(), "released once");
+        }
+        finally
+        {
+            BridgeSession.setClientHelloHook(null);
+        }
+    }
+
+    @Test
+    void aFailingClientHelloHookDoesNotBlockTheJoin()
+    {
+        BridgeSession.setClientHelloHook((session, mods) ->
+        {
+            throw new IllegalStateException("broken hook");
+        });
+        try
+        {
+            Fixture fixture = new Fixture(UnknownChannelPolicy.REJECT, null);
+            fixture.connect();
+            assertTrue(fixture.server.isVerified());
+        }
+        finally
+        {
+            BridgeSession.setClientHelloHook(null);
+        }
+    }
+
+    @Test
     void payloadsArrivingBeforePlayAreDrainedAfterTheConnectedEvent()
     {
         Fixture fixture = new Fixture(UnknownChannelPolicy.REJECT, null);

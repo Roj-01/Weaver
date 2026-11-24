@@ -15,7 +15,9 @@
     "ServerboundCustomPayloadPacketMixin"
   ],
   "client": [
+    "ClientCommonPacketListenerAccessor",
     "ClientCommonPacketListenerMixin",
+    "ClientConfigurationPacketListenerMixin",
     "ClientHandshakePacketListenerMixin",
     "ClientPacketListenerMixin"
   ]

@@ -62,7 +62,7 @@ class GamePayloadTest
     }
 
     @Test
-    void registerInCopiesTheListAndAppendsTheBridgeType()
+    void registerInCopiesTheListAndAppendsTheBridgeAndModSyncTypes()
     {
         CustomPacketPayload.TypeAndCodec<FriendlyByteBuf, BrandPayload> brand =
                 new CustomPacketPayload.TypeAndCodec<>(BrandPayload.TYPE,
@@ -72,10 +72,11 @@ class GamePayloadTest
         List<CustomPacketPayload.TypeAndCodec<?, ?>> extended =
                 GamePayload.registerIn(original);
 
-        assertEquals(2, extended.size());
+        assertEquals(3, extended.size());
         assertEquals(1, original.size());
         assertEquals(BrandPayload.TYPE, extended.get(0).type());
         assertEquals(GamePayload.TYPE, extended.get(1).type());
+        assertEquals(net.weaver.api.game.network.sync.ModSyncPayload.TYPE, extended.get(2).type());
         assertInstanceOf(GamePayload.class, new GamePayload(new byte[0]));
     }
 
@@ -86,11 +87,16 @@ class GamePayloadTest
                 new CustomPacketPayload.TypeAndCodec<>(GamePayload.TYPE,
                         GamePayload.STREAM_CODEC);
 
-        List<CustomPacketPayload.TypeAndCodec<?, ?>> extended =
-                GamePayload.registerIn(List.of(bridge));
+        CustomPacketPayload.TypeAndCodec<FriendlyByteBuf, net.weaver.api.game.network.sync.ModSyncPayload> sync =
+                new CustomPacketPayload.TypeAndCodec<>(net.weaver.api.game.network.sync.ModSyncPayload.TYPE,
+                        net.weaver.api.game.network.sync.ModSyncPayload.STREAM_CODEC);
 
-        assertEquals(1, extended.size());
+        List<CustomPacketPayload.TypeAndCodec<?, ?>> extended =
+                GamePayload.registerIn(List.of(bridge, sync));
+
+        assertEquals(2, extended.size());
         assertTrue(extended.get(0).type().id().equals(GamePayload.TYPE.id()));
+        assertTrue(extended.get(1).type().id().equals(net.weaver.api.game.network.sync.ModSyncPayload.ID));
         assertFalse(extended.get(0) == bridge);
     }
 }

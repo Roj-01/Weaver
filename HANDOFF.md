@@ -45,9 +45,15 @@ original machine.
   `work/server-26.3`. Get them with `tools/fetch-game` (see its README) or copy
   `work/` from the original `Weaver-v2.rar`. Stale absolute paths in
   `classpath.txt` are rebased automatically, so the folder can live anywhere.
-- **Windows.** Proof and gate scripts are Windows PowerShell 5.1. Gradle builds
-  and unit tests run anywhere (`.github/workflows/ci.yml` runs them on Linux
-  and Windows without game files).
+- **Windows and Linux.** Every proof and gate script is Windows PowerShell 5.1.
+  The launcher, the server proof, the multiplayer and mod sync test, and the
+  benchmark also have Bash twins.
+  - On Linux without a display, `examples/multiplayer/run.sh` starts Xvfb and
+    the clients draw with Mesa's software OpenGL. It sets
+    `SDL_VIDEO_FORCE_EGL=1` because Xvfb has no sRGB GLX visual.
+  - Gradle builds and unit tests run anywhere. `.github/workflows/ci.yml` runs
+    them on Linux, Windows and macOS, and has opt-in jobs that run the real
+    game.
 
 ## 4. How to verify
 
@@ -231,6 +237,103 @@ table with call sites is `docs/hook-inventory.md`.
    `api-game` and the Gradle plugin to Maven, a mod-project template, Linux
    versions of the proof scripts, pushing to GitHub so CI runs, and a non-SNAPSHOT
    release.
+
+### Done after 2.3.2 (branch `feature/beyond-neoforge`)
+
+- **Batches 8 to 8d, beyond NeoForge:** 69 events NeoForge does not have, 70
+  new mixins in `weaver.events.mixins.json`, checks in `GameEventsBeyondProof`
+  (it forces the 9x9 chunks around its position while it runs). Table in
+  `docs/hooks.md` ("Beyond NeoForge").
+- **Batch 9, beyond NeoForge:** 49 more (118 in all), 55 new mixin classes,
+  checks in `GameEventsMoreProof`; the server proof now has 524 checks. Table
+  in `docs/hooks.md` ("Beyond NeoForge (batch 9)"). Shared helpers it added:
+  `support/BucketEvents`, `support/WorldBorderOwner`.
+- **Batch 10:** 11 more (129 in all), 11 new mixin classes, the experimental
+  redstone for `RedstoneWirePowerEvent`, and the goat ram driven in the proof;
+  the server proof now has 549 checks. Helpers: `support/SculkEvents`,
+  `support/BundleEvents`.
+- **Batch 11:** 5 more (134 in all): sniffer digging, wind charge bursts,
+  mace smashes, vault keys, ominous item spawners. 5 new mixin classes plus
+  `VaultServerDataInvoker` (`hasRewardedPlayer` is package-private); the server
+  proof now has 564 checks.
+- **Batch 12:** 19 more (153 in all), 16 new mixin classes (the leash one is
+  an interface mixin on `Leashable`) and `support/LeashEvents`; the server
+  proof now has 621 checks. `ConduitEffectEvent` and the spear charge are
+  covered by the mixin-applied check only (they need a connected player or a
+  moving rider). The instrument check catches the cooldown packet NPE that a
+  detached player causes after the horn plays.
+- `ConfigParser` reads `injectors` properly (the robustness-audit gap above),
+  and the handler audit uses Mixin's real default `defaultRequire` of 0.
+- Boot speed: `LoadedClassIndex` replaces the per-question
+  `getAllLoadedClasses()` scan (the other gap above).
+- Linux proof scripts: `tools/launcher/launch.sh`, `tools/fetch-game/fetch-server.sh`,
+  `tools/jdk.sh`, `examples/proof/build.sh`, `examples/proof/run-server.sh`
+  (dedicated server only; the client proof still needs Windows).
+- Proof stability: fixed test position (generator height), wait for the area's
+  entities to load, seed-independent biome data-map check.
+
+- **Mod sync** (`api-game/.../network/sync`, `ModSyncScreen`, `core/.../sync/PendingSync`):
+  a server shares its mods and configs, the player agrees on a screen, and the
+  files are downloaded by SHA-256 and installed on the next start. See
+  `docs/network.md` ("Mod sync"). Two traps:
+  - The client must hold back its `SelectKnownPacks` answer as well as the
+    bridge request (`ClientConfigurationPacketListenerMixin`). Otherwise the
+    server finishes configuration and lets the player in unchecked.
+  - Under SDL, key codes are scancodes: Enter is 40, not GLFW's 257.
+- **Linux multiplayer test:** `examples/multiplayer/build.sh` and `run.sh`. It
+  runs real clients and passes all 8 checks, 4 of them for mod sync.
+  `WEAVER_MP_ONLY=sync` runs only the sync checks.
+- **CI matrix** in `.github/workflows/ci.yml`:
+  - The build runs on Linux, Windows and macOS.
+  - Game proofs run on Linux and Windows when the variable
+    `WEAVER_ACCEPT_MINECRAFT_EULA=true` is set.
+  - The GPU job runs when `WEAVER_GPU_RUNNERS` lists self-hosted runners.
+- **Server-owner features** (`docs/server-admins.md`):
+  - `/weaver lag`: `ModProfiler` in `api`, timing in `EventBus.invokeTimed`
+    and the two `CrashShield*` tick mixins, command in
+    `api-game/.../command/WeaverCommands`.
+  - Safe mode: `core/SafeMode`, `ModLoader.safeModeSkip`, `api/ModBlame`, plus
+    `ServerStartFailureMixin` and `CrashReportProblemsMixin`.
+  - Boot cache: `mixin/.../TransformCache`, hooked in `MixinEngine.transform`.
+    - A class is not cached when it contains `$md$` (a per-boot renamed
+      `@Unique` method) or `org/spongepowered/asm/synthetic`.
+    - A class that links against MixinExtras `LocalRef` implementations is
+      served only once they are defined.
+    - Mixin rebuilds a served class's `ClassInfo` from the cached bytes through
+      `WeaverBytecodeProvider`.
+  - After-boot trims: `LifecycleHooks.afterComplete`.
+- **Benchmarks:** `examples/bench` (see its README) and `docs/benchmarks.md`.
+  The same 120-mod pack runs on Weaver and on NeoForge 26.3.0.113 (installed
+  by `fetch-neoforge.sh` into `work/neoforge-26.3`), with 400 cows.
+  - **Where Weaver is ahead:**
+    - boot: a restart is 2.8 s faster and a first start 1.9 s, in every run;
+    - tick time: 8.5 to 8.6 vs 9.35 ms, faster in all six paired runs, by a
+      small margin.
+  - **Where NeoForge is ahead:** live heap (8 to 12 MiB less).
+  - **RSS:** a tie.
+
+  The harness turns off `pause-when-empty-seconds`. Without that, 26.3 stops
+  ticking an empty server after 60 s and `/tick query` returns stale samples.
+  A JFR profile found `EventBus.dispatch` at 14% of the server thread: one
+  atomic per listener, and a filter call even with no filter. Fixed. What is
+  left to make faster:
+  - **Heap:** Weaver holds about 24 MiB over vanilla (after the trims). Most of
+    it is Sponge Mixin's own state: the `ClassInfo` cache, and the 323 mixin
+    `ClassNode`s in `MixinInfo$State`. For finding holders,
+    `/home/claude/tools/hprof_refs.py` walks a heap dump; it lives outside the
+    repo.
+  - **Boot:** a restart costs 2.3 s over vanilla, a first start 3.2 s. Mixin's
+    prepare of the event config is about 0.9 s of that, and the boot cache
+    cannot skip it, because Mixin must know every mixin to weave the few
+    uncached classes. To time it, run with `-Dweaver.mixin.cacheDebug=true`,
+    which writes `MIXIN ARM timing` and `MIXIN CACHE timing` lines.
+
+Next ideas for events beyond NeoForge: sculk veins spreading over faces
+(`MultifaceSpreader`), crafter input from hoppers, sniffers digging seeds,
+breeze wind charges, mace smash attacks, vault key use, ominous item spawners,
+pale moss growth, the client-side events of the client proof (it still needs
+Windows), and driving the wandering trader and resource pack answers in a
+proof that has a real player connection.
 
 ## 7. Reference data
 

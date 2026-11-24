@@ -48,6 +48,16 @@ public abstract class ServerCommonPacketListenerMixin
     {
         try
         {
+            if (packet != null && packet.payload()
+                    instanceof net.weaver.api.game.network.sync.ModSyncPayload sync)
+            {
+                PacketUtils.ensureRunningOnSameThread(packet,
+                        (ServerCommonPacketListener) (Object) this,
+                        server.packetProcessor());
+                net.weaver.api.game.network.sync.ModSyncServer.onPayload(connection, sync.body());
+                callback.cancel();
+                return;
+            }
             if (packet == null || !(packet.payload() instanceof GamePayload payload))
             {
                 return;

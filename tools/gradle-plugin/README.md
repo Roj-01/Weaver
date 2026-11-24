@@ -29,8 +29,8 @@ weaver {
 
 | Property | Environment variable | Default |
 | --- | --- | --- |
-| `apiJar` | `WEAVER_API_JAR` | `<root>/api/build/libs/api-2.3.2.jar` |
-| `gameApiJar` | `WEAVER_GAME_API_JAR` | `<root>/api-game/build/libs/api-game-2.3.2.jar` |
+| `apiJar` | `WEAVER_API_JAR` | `<root>/api/build/libs/api-2.3.3.jar` |
+| `gameApiJar` | `WEAVER_GAME_API_JAR` | `<root>/api-game/build/libs/api-game-2.3.3.jar` |
 | `gameDir` | `WEAVER_GAME_DIR` | `<root>/work/game-26.3` |
 | `serverDir` | `WEAVER_SERVER_DIR` | `<root>/work/server-26.3` |
 | `agentJar` | `WEAVER_AGENT_JAR` | `<root>/core/build/agent/weaver-agent.jar` |

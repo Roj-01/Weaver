@@ -63,9 +63,16 @@ Index for Weaver 2.2 on Minecraft 26.3. Start with the
   server-to-client sync.
 - [Networking API](network.md) - game-free payload and channel types, bounded
   buffers, TCP transport, handshake and play phases, network events, security
-  limits, and the installed Minecraft 26.3 payload bridge.
+  limits, the installed Minecraft 26.3 payload bridge, and mod sync (a server
+  hands joining players its mods).
 
 ## Guides
+
+- [For server owners](server-admins.md) - mod sync, `/weaver lag` (which mod
+  costs the tick), safe mode for a mod that breaks the start, crash reports
+  that name the mod, and the boot cache.
+- [Benchmarks](benchmarks.md) - boot time, memory and tick time of the same
+  120-mod pack on Weaver, NeoForge and vanilla, with the method and its limits.
 
 - [Architecture](architecture.md) - runtime layers and modules, the `SYSTEM`
   and `SHARED` class-space modes, boot and transform order, the mod lifecycle,

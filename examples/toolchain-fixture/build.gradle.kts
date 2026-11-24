@@ -37,9 +37,9 @@ weaver {
     optionalDependencies.put("fixture-optional", "1.0.0")
 
     apiJar.set(System.getenv("WEAVER_API_JAR")
-        ?: weaverRoot.resolve("api/build/libs/api-2.3.2.jar").absolutePath)
+        ?: weaverRoot.resolve("api/build/libs/api-2.3.3.jar").absolutePath)
     gameApiJar.set(System.getenv("WEAVER_GAME_API_JAR")
-        ?: weaverRoot.resolve("api-game/build/libs/api-game-2.3.2.jar").absolutePath)
+        ?: weaverRoot.resolve("api-game/build/libs/api-game-2.3.3.jar").absolutePath)
     agentJar.set(System.getenv("WEAVER_AGENT_JAR")
         ?: weaverRoot.resolve("core/build/agent/weaver-agent.jar").absolutePath)
     launcher.set(System.getenv("WEAVER_LAUNCHER")

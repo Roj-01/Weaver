@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 2,
+  "id": "weavermp_consent",
+  "name": "Weaver Multiplayer Test: mod sync answer",
+  "version": "1.0.0",
+  "mainClass": "net.weaver.mpconsent.ConsentMod",
+  "minecraft": "26.3",
+  "side": "client"
+}

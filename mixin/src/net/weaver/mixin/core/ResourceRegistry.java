@@ -239,6 +239,23 @@ public final class ResourceRegistry {
         return bytes;
     }
 
+    /**
+     * Drops every cached class buffer. Boot reads each class several times (arming, preparing,
+     * transforming); after boot the cache only holds memory, so the loader trims it then. Later
+     * reads go back to the loader.
+     *
+     * @return the bytes freed
+     */
+    public long trim() {
+        long bytes = 0;
+        for (byte[] buffer : this.bytesCache.values()) {
+            bytes += buffer.length;
+        }
+        this.bytesCache.clear();
+        this.cacheOrder.clear();
+        return bytes;
+    }
+
     /** Number of cached class buffers (diagnostics). */
     public int cacheSize() {
         return this.bytesCache.size();

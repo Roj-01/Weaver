@@ -3,7 +3,10 @@ package net.weaver.proof;
 import com.mojang.serialization.Codec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
@@ -41,8 +44,14 @@ final class ProofDataMaps {
         Integer apple = SELL_VALUE.get(Items.APPLE.builtInRegistryHolder());
         boolean merged = oak != null && oak == 4 && birch == null && diamond != null && diamond == 250
                 && emerald != null && emerald == 50 && stick == null && apple == null;
-        Integer danger = BIOME_DANGER.get(level.getBiome(base));
-        boolean biome = danger != null && danger == 2;
+        // The biome at the proof position depends on the world's seed, so the
+        // expected value follows the biome found there: the tag entry gives 2,
+        // the plain id gives 1, and any other biome has no value.
+        Holder<Biome> here = level.getBiome(base);
+        Integer danger = BIOME_DANGER.get(here);
+        Integer expectedDanger = here.is(BiomeTags.IS_FOREST) ? Integer.valueOf(2)
+                : here.is(Biomes.PLAINS) ? Integer.valueOf(1) : null;
+        boolean biome = java.util.Objects.equals(danger, expectedDanger);
 
         DataMaps.Sync sync = DataMaps.lastSync();
         PayloadBuffer out = PayloadBuffer.writer();
@@ -53,6 +62,7 @@ final class ProofDataMaps {
                 && !maps.containsKey(BIOME_DANGER.id().toString())
                 && maps.get(SELL_VALUE.id().toString()).contains("\"minecraft:diamond\":250");
         proof.check(merged && biome && synced, "data maps oak=" + oak + " birch=" + birch + " diamond=" + diamond
-                + " emerald=" + emerald + " stick=" + stick + " apple=" + apple + " danger=" + danger + " synced=" + synced);
+                + " emerald=" + emerald + " stick=" + stick + " apple=" + apple + " danger=" + danger
+                + " expectedDanger=" + expectedDanger + " biome=" + here.getRegisteredName() + " synced=" + synced);
     }
 }

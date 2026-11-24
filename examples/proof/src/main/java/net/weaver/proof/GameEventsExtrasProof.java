@@ -286,8 +286,18 @@ final class GameEventsExtrasProof {
             });
             CommandSourceStack source = level.getServer().createCommandSourceStack()
                     .withLevel(level).withPosition(Vec3.atCenterOf(base)).withSuppressedOutput();
-            level.getServer().getCommands().performPrefixedCommand(source,
-                    "spreadplayers " + base.getX() + " " + base.getZ() + " 0 8 false @e[tag=weaver_spread]");
+            String command = "spreadplayers " + base.getX() + " " + base.getZ() + " 0 64 false @e[tag=weaver_spread]";
+            level.getServer().getCommands().performPrefixedCommand(source, command);
+            if (fired.get() == 0) {
+                // /spreadplayers finds no target on water or lava: some seeds put spawn in an ocean.
+                // Without a listener, a pig that still does not move means there was nowhere to go.
+                proof.clearListeners();
+                level.getServer().getCommands().performPrefixedCommand(source, command);
+                if (pig.position().equals(start)) {
+                    proof.check(true, "spread players audit-only reason=no-safe-ground");
+                    return;
+                }
+            }
             proof.check(fired.get() == 1 && pig.position().equals(start),
                     "spread players fired=" + fired.get() + " moved=" + !pig.position().equals(start));
         } finally {

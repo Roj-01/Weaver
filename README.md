@@ -7,15 +7,16 @@ classloader and no isolation layer.
 
 ## Status
 
-**Developer preview.** For mod developers and testers, not yet for players:
-the APIs may change, and testing so far is one Windows machine. Start with
+**Release 2.3.3.** For mod developers, server owners, and testers. The loader
+ships a server's mods to joining players, reports which mod costs the tick,
+and keeps a mod that breaks the start from stopping the server. Start with
 [getting started](docs/getting-started.md); what is tested and what is not is
 in the [release notes](docs/release-notes.md).
 
 Weaver 2.2 is the current feature level. The binary API version intentionally
 stays `2.1.0` (`WeaverApi.FEATURE_LEVEL` is `2.2`, `WeaverApi.GAME_VERSION` and
 `WeaverApi.HOOK_TARGET` are `26.3`, and the build version is
-`2.3.2`). The API is frozen from 2.3.2: see
+`2.3.3`). The API is frozen from 2.3.2: see
 [API stability](docs/api-stability.md). Implemented in this tree:
 
 - loader core: agent boot, mod discovery, metadata, dependency ordering,

@@ -1118,9 +1118,11 @@ also performs a lazy codec round-trip after the first inbound bridge packet; if
 ## Joining servers through Weaver Hub
 
 A Weaver server tells launchers what it runs, and a client started by Weaver
-Hub tells the Hub when a server needs another set of mods. Game and server never
-send mod files to each other: the Hub fetches them from the registry, checked by
-SHA-256, and restarts the game into the server.
+Hub tells the Hub when a server needs another set of mods. With the Hub, game and
+server don't send mod files to each other: the Hub fetches them from the registry,
+checked by SHA-256, and restarts the game into the server. Without the Hub, a
+server can share its own files over the game connection instead (see
+[Mod sync](#mod-sync-getting-a-servers-mods-while-joining)).
 
 ### The status advertisement
 
@@ -1129,7 +1131,7 @@ next to the vanilla ones:
 
 ```json
 "weaver": {
-  "loader": "2.3.2", "api": "2.1.0",
+  "loader": "2.3.3", "api": "2.1.0",
   "mods": [ { "id": "aoso_mobs", "version": "1.11.0", "sha256": "…" } ],
   "truncated": false
 }
@@ -1186,6 +1188,106 @@ Weaver Hub (`electron/join/`):
 5. **For a vanilla server:** links only the client-only jars into a
    one-session folder. The instance's `mods/` is untouched.
 6. Restarts the game with `--quickPlayMultiplayer`.
+
+## Mod sync: getting a server's mods while joining
+
+NeoForge and vanilla tell a player which mods are missing and stop there. A Weaver
+server can offer the files itself. The player sees the list and decides, and the
+game installs the files on the next start. No launcher, website or account is
+needed, and private or modified mods work too.
+
+### For server owners
+
+Sharing is off until you turn it on. The first time a player asks, the server
+writes `weaver-sync.properties` next to `server.properties` with everything off:
+
+```properties
+# the mods this server loaded with side "both", and any jar in weaver-sync/mods/
+serve-mods=true
+# the files under weaver-sync/config/, installed into the player's config folder
+serve-configs=false
+# the largest file offered, in MiB
+max-file-mb=64
+```
+
+- **`serve-mods`** offers every loaded mod with side `both` (the exact jar the
+  server loaded, by its boot-time SHA-256) and any extra jar in
+  `weaver-sync/mods/`.
+- **`serve-configs`** offers the files under `weaver-sync/config/` (up to 8
+  folders deep). Each one is installed at the same relative path in the player's
+  Weaver config folder.
+- Share only files you may redistribute: check each mod's license.
+- The settings are read again for every player, so changing them needs no
+  restart.
+- `-Dweaver.sync.settings=PATH` and `-Dweaver.sync.folder=PATH` move the file and
+  the folder. `-Dweaver.sync.serveMods=true|false` and
+  `-Dweaver.sync.serveConfigs=true|false` override the file.
+
+### What the player sees
+
+1. **The server's `HELLO` arrives** and lists mods the player lacks, or has in a
+   version the server would refuse (the same `networkCompatible` rule the server
+   applies). The client holds back its handshake request and its answer to the
+   server's `SelectKnownPacks`, so the server keeps the connection in
+   configuration and does not let the player in unchecked.
+2. **The client asks for the offer** (`LIST`). If the server shares nothing, does
+   not share every missing mod, or does not answer within 15 seconds, the join
+   goes on as before and the server refuses it with its usual reason.
+3. **A screen lists the files**, with name, version or path, and size. It says
+   the files come from the server, that mods can do anything on the computer, and
+   that replaced mods and changed settings are kept. The player picks
+   **Download** or **Don't download**. Escape declines.
+4. **On Download**, the files come one at a time in 256 KiB chunks over the same
+   connection. Each file is checked against the SHA-256 the server announced
+   before it is staged in `<data>/sync/pending/<sha256>.bin`. Then a plan is
+   written (`plan.txt`), and the client disconnects with a message asking for a
+   restart. A wrong hash, a broken chunk, or a closed connection stages nothing
+   and installs nothing.
+5. **On the next start**, before any mod is discovered, Weaver checks every
+   staged file against its hash again, then installs:
+   - New jars go into `mods/`.
+   - A replaced version goes to `mods-disabled/`. A jar the player changed since
+     the download is left alone.
+   - Config files are installed, and the files they replace are copied first to
+     `<data>/sync/backup/<time>/`.
+
+   If any staged file is missing or wrong, nothing is changed and the plan is
+   renamed `plan.failed`. The log shows `MOD SYNC APPLIED ...` or
+   `MOD SYNC NOT APPLIED reason=...`.
+
+The player joins again and the handshake passes.
+
+### Limits and safety
+
+- **What the client trusts:** only what it asked for. A file name must match
+  `[A-Za-z0-9][A-Za-z0-9._+-]*.jar` (at most 128 characters). A config path must
+  have 1 to 8 plain segments: no `..`, no absolute paths, no drive letters, no
+  backslashes. Anything else rejects the offer.
+- **Size limits:** at most 256 files per offer, 256 MiB per file, and 1 GiB in
+  total. `-Dweaver.sync.maxTotalMb` changes the total limit.
+- **What the server serves:** only the files in the offer it last built, and only
+  by SHA-256. A request for anything else gets an error.
+- **Download limit:** each connection may fetch at most twice the size of its
+  offer, plus 1 MiB. A client cannot make the server send the same files again
+  and again.
+- **Stopping a download:** the player can press **Don't download** or Escape
+  during a download. Nothing is installed and the connection closes.
+- **Turning it off:** `-Dweaver.sync.client=false` turns it off on the client.
+  Games started by Weaver Hub leave this to the Hub.
+- **The payload:** `weaver:mod_sync` is registered next to `weaver:bridge` in
+  both directions. Peers without it decode it as an unknown payload and ignore
+  it.
+
+Implemented by:
+
+- `ModSyncProtocol`, `ModSyncPayload`, `ModSyncServer` and `ModSyncClient`
+  (`api-game`, internal).
+- `ModSyncScreen` (`api-game` client GUI).
+- `ModSyncPlan` and `ModSyncFiles` (`api`, internal).
+- `PendingSync` (`core`, run by `LoaderAgent` before mod discovery).
+
+The two-process test is `examples/multiplayer/run.sh`. Its `sync-*` checks cover
+decline, accept, restart and install, and an upgrade from another version.
 
 ## Tests and proof
 

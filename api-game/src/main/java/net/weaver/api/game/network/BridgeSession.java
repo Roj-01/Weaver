@@ -148,6 +148,8 @@ public final class BridgeSession implements NetworkConnection
     private volatile boolean helloSent;
     private volatile boolean helloSeen;
     private volatile boolean requestSent;
+    /** A client whose request waits for mod sync (see {@link #setClientHelloHook}). */
+    private volatile boolean requestHeld;
     private volatile boolean requestSeen;
     private volatile boolean unsupported;
     private volatile int queuedBytes;
@@ -409,6 +411,43 @@ public final class BridgeSession implements NetworkConnection
     }
 
     /**
+     * Called on a client when the server's {@code HELLO} arrived, with the mods the
+     * server announced. Returning {@code true} holds the handshake request back
+     * until {@link #releaseRequest()}: Weaver's mod sync uses it to offer the
+     * server's files to the player before the server would refuse the join.
+     */
+    @net.weaver.api.annotation.Internal
+    @FunctionalInterface
+    public interface ClientHelloHook
+    {
+        boolean holdRequest(BridgeSession session, List<NetworkModInfo> serverMods);
+    }
+
+    private static volatile ClientHelloHook clientHelloHook;
+
+    /** Installs the client hello hook, or removes it with {@code null}. */
+    @net.weaver.api.annotation.Internal
+    public static void setClientHelloHook(ClientHelloHook hook)
+    {
+        clientHelloHook = hook;
+    }
+
+    /** Sends a request held back by the client hello hook (no effect otherwise). */
+    @net.weaver.api.annotation.Internal
+    public synchronized void releaseRequest()
+    {
+        if (!requestHeld)
+        {
+            return;
+        }
+        requestHeld = false;
+        if (helloSeen && outboundReady && !requestSent)
+        {
+            sendRequest();
+        }
+    }
+
+    /**
      * Marks the client's outbound configuration protocol as ready.
      *
      * <p>This is the point at which the client may send its handshake request.
@@ -422,7 +461,7 @@ public final class BridgeSession implements NetworkConnection
             return;
         }
         outboundReady = true;
-        if (helloSeen && !requestSent)
+        if (helloSeen && !requestSent && !requestHeld)
         {
             sendRequest();
         }
@@ -602,7 +641,20 @@ public final class BridgeSession implements NetworkConnection
                 logger.accept("[weaver] HUB LINK failed reason=" + failure);
             }
         }
-        if (outboundReady && !requestSent)
+        ClientHelloHook hook = clientHelloHook;
+        if (hook != null && !requestSent)
+        {
+            try
+            {
+                requestHeld = hook.holdRequest(this, announcement.mods());
+            }
+            catch (RuntimeException | LinkageError failure)
+            {
+                requestHeld = false;
+                logger.accept("[weaver] MOD SYNC hello hook failed reason=" + failure);
+            }
+        }
+        if (outboundReady && !requestSent && !requestHeld)
         {
             sendRequest();
         }

@@ -1378,6 +1378,320 @@ with a listener added in mod initialization.
 The full map of NeoForge events against Weaver, and the batches still planned,
 is in [Hook inventory](hook-inventory.md).
 
+### Beyond NeoForge (batch 8)
+
+Batch 8 added the first 32, batch 8b 14 more, batch 8c 4 and batch 8d 19
+(69 in all). NeoForge has
+no event for any of these; Paper and Bukkit plugins and Fabric
+mods have asked for most of them. They follow the same rules as the events
+above: typed, posted on `EventBus.GAME` with the level's logical side, and
+built only while someone listens (`GameEvents.hasListeners`), so they cost
+nothing on hot paths otherwise.
+
+| Event | Fired from | Cancel | Changeable |
+|---|---|---|---|
+| `LeavesDecayEvent` (`.block`) | `LeavesBlock#randomTick`, before the drops | leaves stay | no |
+| `BlockBurnEvent` (`.block`) | `FireBlock#checkBurnOut`, once the burn chance passed | block stays | no |
+| `FireSpreadEvent` (`.block`) | `FireBlock#tick`, before a new fire is placed | no fire there | no |
+| `BlockFadeEvent` (`.block`) | `IceBlock#melt`, `SnowLayerBlock#randomTick`, `SpreadingSnowyBlock#randomTick` (decay), `FarmlandBlock#randomTick` (drying); `cause()` says which | block stays | no |
+| `BlockSpreadEvent` (`.block`) | `SpreadingSnowyBlock#randomTick`, grass or mycelium onto dirt | dirt stays | no |
+| `SpongeAbsorbEvent` (`.block`) | `SpongeBlock#tryAbsorbWater` entry | water stays, sponge dry | no |
+| `DispenseItemEvent` (`.block`) | `DispenserBlock#dispenseFrom` and `DropperBlock#dispenseFrom`, before the behavior or the insert | slot keeps its item | no |
+| `HopperTransferEvent` (`.block`) | `HopperBlockEntity`: push (`ejectItems`), pull and pickup (`suckInItems`, also hopper minecarts) | nothing moves | no |
+| `TntPrimeEvent` (`.block`) | `TntBlock#prime`, before `PrimedTnt` is created | `prime` returns `false`, block stays | no |
+| `BellRingEvent` (`.block`) | `BellBlock#attemptToRing`, before the ring | `attemptToRing` returns `false` | no |
+| `BlockFallEvent` (`.block`) | `FallingBlock#tick`, before `FallingBlockEntity.fall` | block stays | no |
+| `SignChangeEvent` (`.block`) | `SignBlockEntity#updateSignText`, after vanilla's edit check | old text kept | `lines()` |
+| `WeatherChangeEvent` (`.world`) | `ServerLevel#advanceWeatherCycle` (`NATURAL`), `#resetWeatherCycle` (`SLEEP`), `MinecraftServer#setWeatherParameters` (`COMMAND`); only real changes | weather stays | no |
+| `PrecipitationFormEvent` (`.world`) | `ServerLevel#tickPrecipitation`, ice and snow | block not placed | no |
+| `FallingBlockLandEvent` (`.world`) | `FallingBlockEntity#tick`, before the block is placed | block not placed (entity breaks as vanilla's failed landing) | no |
+| `ServerStatusEvent` (`.world`) | `MinecraftServer#buildServerStatus` exit | no | `setStatus`, `setDescription`, `setPlayers` |
+| `EntityIgniteEvent` (`.world`) | `Entity#igniteForSeconds`, server only | not set on fire | `seconds` |
+| `FireworkExplodeEvent` (`.world`) | `FireworkRocketEntity#explode` entry | rocket removed without burst or damage | no |
+| `ItemMergeEvent` (`.world`) | `ItemEntity#tryToMerge` entry | items stay apart | no |
+| `VehicleDamageEvent` (`.world`) | `VehicleEntity#hurtServer` entry (minecarts, boats) | no damage | `amount` |
+| `VehicleDestroyEvent` (`.world`) | `VehicleEntity#hurtServer`, before `destroy` or the creative removal | vehicle stays | no |
+| `HangingBreakEvent` (`.world`) | `BlockAttachedEntity#tick` (`OBSTRUCTION`), `#hurtServer` (`DAMAGE`) | it stays, nothing dropped | no |
+| `EggHatchEvent` (`.world`) | `ThrownEgg#onHit`, with vanilla's own roll | no | `hatching`, `chicks` (0..64) |
+| `MobPickupItemEvent` (`.living`) | the `pickUpItem` call in `Mob#aiStep` | item stays on the ground | no |
+| `AnimalLoveEvent` (`.living`) | `Animal#setInLove` entry | no love mode | no |
+| `SheepRegrowWoolEvent` (`.living`) | `Sheep#ate` entry | wool not regrown | no |
+| `CreeperChargeEvent` (`.living`) | `Creeper#thunderHit`, before the powered flag is set | creeper stays uncharged | no |
+| `PiglinBarterEvent` (`.living`) | `PiglinAi#stopHoldingOffHandItem`, after the barter roll | nothing thrown | `outcome()` |
+| `VillagerAcquireTradeEvent` (`.living`) | each `VillagerTrade#getOffer` in the offer-filling loops of `AbstractVillager` | offer skipped | `offer` (`null` skips) |
+| `PlayerFoodGainEvent` (`.player`) | `FoodProperties#onConsume` (`ITEM`), `CakeBlock#eat` (`CAKE`), `SaturationMobEffect` (`EFFECT`) | nothing gained | `nutrition`, `saturation` |
+| `PlayerExhaustionEvent` (`.player`) | `Player#causeFoodExhaustion`, before `FoodData#addExhaustion` | no exhaustion | `amount` |
+| `ItemDurabilityChangeEvent` (`.player`) | `ItemStack#processDurabilityChange` exit, after Unbreaking | no durability lost | `amount` |
+| `ComposterFillEvent` (`.block`) | `ComposterBlock#addLayer`, the rolled layer count | no layer (item still used) | `layers` |
+| `FurnaceBurnEvent` (`.block`) | `AbstractFurnaceBlockEntity#serverTick`, the burn duration of new fuel | fuel not lit, kept | `burnTime` |
+| `RaidTriggerEvent` (`.world`) | `Raids#createOrExtendRaid`, after vanilla's checks | no raid, not extended | no |
+| `RaidWaveEvent` (`.world`) | `Raid#spawnGroup` exit | no | no |
+| `RaidFinishEvent` (`.world`) | `Raid#tick` setting victory or loss, `Raid#stop` of a running raid | no | no |
+| `LightningStrikeEvent` (`.world`) | `ServerLevel#tickThunder`, before the bolt is added | no bolt | no |
+| `ExperienceBottleEvent` (`.world`) | `ThrownExperienceBottle#onHit`, before the orbs | no experience | `experience` |
+| `VillagerCareerChangeEvent` (`.living`) | `Villager#setVillagerData` with another profession, villager in the world | profession and trades kept | no |
+| `VillagerRestockEvent` (`.living`) | `Villager#restock` entry | trades stay used | no |
+| `AllayDuplicateEvent` (`.living`) | `Allay#duplicateAllay` entry | no new allay | no |
+| `ElytraGlideEvent` (`.player`) | `Player#tryToStartFallFlying`, before `startFallFlying` | keeps falling | no |
+| `ItemMendEvent` (`.player`) | `ExperienceOrb#repairPlayerItems`, the repair computed from the orb | no repair, experience goes to the player | `repair` |
+| `RecipeDiscoverEvent` (`.player`) | `ServerRecipeBook#addRecipes`, per new non-special recipe | recipe stays locked | no |
+| `PlayerKickEvent` (`.player`) | `ServerCommonPacketListenerImpl#disconnect` on a game connection, not while stopping | player stays | `reason` |
+| `EntityShearEvent` (`.world`) | `shear` entry of sheep, mooshrooms, snow golems, bogged, copper golems, sulfur cubes | not sheared, nothing dropped | no |
+| `CauldronLevelChangeEvent` (`.block`) | `LayeredCauldronBlock#lowerFillLevel` (`USE`), `handlePrecipitation` (`PRECIPITATION`), `receiveStalactiteDrip` (`DRIPSTONE`), also on empty cauldrons | cauldron unchanged | no |
+| `ItemCookEvent` (`.block`) | `AbstractFurnaceBlockEntity#serverTick` before `burn` (`FURNACE`), `CampfireBlockEntity#cookTick` before the drop (`CAMPFIRE`) | no result | `result` |
+| `ItemFrameChangeEvent` (`.world`) | `ItemFrame#interact`, before `setItem` (`PLACE`) or `setRotation` (`ROTATE`) | frame unchanged, `PASS` | no |
+| `BrewingFuelEvent` (`.block`) | `BrewingStandBlockEntity#serverTick`, the uses of new fuel | no | `uses` |
+| `FurnaceCookTimeEvent` (`.block`) | `AbstractFurnaceBlockEntity#getTotalCookTime` exit (recipe-based) | no | `cookTime` |
+| `BlockHarvestLootEvent` (`.block`) | `Block#dropFromBlockInteractLootTable`: berries, glow berries, honeycomb, pumpkin seeds, block transforms | nothing drops | `drops()` |
+| `CrafterCraftEvent` (`.block`) | `CrafterBlock#dispenseFrom`, the assembled result | craft fails, ingredients kept | `result` |
+| `BeehiveEnterEvent` (`.block`) | `BeehiveBlockEntity#addOccupant` entry | bee stays outside | no |
+| `VaultRewardEvent` (`.block`) | `VaultBlockEntity.Server#tryInsertKey`, the resolved rewards | key refused and kept | `rewards()` |
+| `ContainerLootFillEvent` (`.world`) | `LootTable#fill` entry | container stays empty | no |
+| `HangingPlaceEvent` (`.world`) | `HangingEntityItem#useOn`, server side, once the entity fits | nothing placed, item kept | no |
+| `SplashPotionEffectEvent` (`.world`) | `ThrownSplashPotion#onHitAsPotion`, each `addEffect` and `applyInstantaneousEffect` | that entity skips that effect | no |
+| `LingeringPotionEvent` (`.world`) | `ThrownLingeringPotion#onHitAsPotion`, before the cloud is added | no cloud | the cloud |
+| `SheepDyeEvent` (`.living`) | `DyeItem#interactLivingEntity`, before `Sheep#setColor` | color and dye kept | `color` |
+| `CreeperIgniteEvent` (`.living`) | `Creeper#ignite` entry | not lit | no |
+| `EntityBreakDoorEvent` (`.living`) | `BreakDoorGoal#tick`, before the door is removed | door stays | no |
+| `EndermanBlockEvent` (`.living`) | `Enderman.EndermanTakeBlockGoal#tick` (`TAKE`), `EndermanLeaveBlockGoal#tick` (`PLACE`) | block and hands unchanged | no |
+| `BeaconEffectEvent` (`.player`) | `BeaconBlockEntity#applyEffects`, each player's primary and secondary effect | not given this time | `effect` |
+| `BookEditEvent` (`.player`) | `ServerGamePacketListenerImpl#updateBookContents` and `#signBook` | book unchanged | `pages()`, `title` |
+| `PlayerToggleSprintEvent` (`.player`) | `ServerGamePacketListenerImpl#handlePlayerCommand`, a real change | server keeps the old state | no |
+| `PlayerToggleSneakEvent` (`.player`) | `ServerGamePacketListenerImpl#handlePlayerInput`, a real change | server keeps the old state | no |
+| `ArmorStandManipulateEvent` (`.player`) | `ArmorStand#swapItem` entry | nothing swapped | no |
+
+Notes:
+
+- `TntPrimeEvent`: fire burning a TNT block removes the block before it primes
+  it (vanilla order), so canceling the prime there leaves no TNT; cancel
+  `BlockBurnEvent` to keep it.
+- `MobPickupItemEvent` hooks the call site, so subclass overrides of
+  `pickUpItem` are covered; mobs that pick items up through their own brain
+  behaviors (allays, piglins admiring gold) are not.
+- `HopperTransferEvent` for pulls fires per slot vanilla tries, before vanilla
+  knows whether the hopper has room.
+- `EggHatchEvent` keeps vanilla's odds and random calls exactly when nobody
+  changes the result.
+
+- `RaidTriggerEvent` also fires when an omen raises the level of the raid
+  already running; `pos()` is where the omen triggered.
+- `LightningStrikeEvent`: a skeleton trap horse rolled for the strike is
+  spawned before the bolt, so canceling the bolt leaves the horse.
+
+- `ItemCookEvent`: a furnace replacement that does not fit the output slot is
+  ignored (vanilla checked the original result's room); bucket fills and
+  empties of cauldrons are item interactions and do not fire
+  `CauldronLevelChangeEvent`.
+
+- `BlockHarvestLootEvent` changes only the drops: the block still changes as
+  vanilla makes it (berries picked, pumpkin carved). The sprint and sneak
+  events are server-side: the player's own client may show the change until
+  it resyncs.
+
+The server proof (`GameEventsBeyondProof`) drives 54 of them through vanilla
+code once canceled or changed and once not, and restores what it touched; fire
+and grass spreading, snow melting, weather forming blocks, falling blocks
+landing, hopper pulls, droppers, cake and the Saturation effect, the natural
+weather cycle, hanging entities losing their support, raids starting, raid
+waves and wins, natural lightning, kicks, campfires, beacons, door breaking,
+endermen, books, sprinting, sneaking and vaults depend on chance, a village, a
+connected player,
+light, biome or a 100-tick check and are covered by the mixin-applied check.
+
+### Beyond NeoForge (batch 9)
+
+Batch 9 adds 49 more (118 beyond NeoForge in all), with the same rules as batch
+8: typed, posted on `EventBus.GAME` with the level's logical side, and built
+only while someone listens.
+
+| Event | Fired from | Cancel | Changeable |
+|---|---|---|---|
+| `LecternBookEvent` (`.block`) | `LecternBlock#placeBook` (`PLACE`), `LecternMenu#clickMenuButton` take button (`TAKE`) | book stays where it is | no |
+| `LecternPageTurnEvent` (`.block`) | `LecternBlockEntity#setPage`, only real changes | page stays | `page` |
+| `BlockWeatheringEvent` (`.block`) | random tick of every weathering copper block, lantern, chain, bars and lightning rod (`ChangeOverTimeBlock#changeOverTime`) | block stays | `newState` |
+| `BlockWaxEvent` (`.block`) | `HoneycombItem#useOn`, once a waxed form exists | nothing happens, honeycomb kept | `waxedState` |
+| `BlockTransformEvent` (`.block`) | `BlockTransformer#transformBlock`: axes (strip, scrape, wax off), shovels (path), hoes (till), data-driven transforms | this transform skipped, tool unused | `newState` |
+| `BlockFormEvent` (`.block`) | `ConcretePowderBlock` (`onLand`, `getStateForPlacement`, `updateShape`), `SnowGolem#aiStep` | block stays | `newState` |
+| `BlockFadeEvent` (`.block`) | new cause `CORAL_DEATH`: `tick` of coral blocks, plants, fans and wall fans | coral stays alive | no |
+| `BlockEggHatchEvent` (`.block`) | `TurtleEggBlock#randomTick`, `SnifferEggBlock#tick`; `stage()`, `hatching()` | nothing this time (a sniffer egg retries after its usual delay) | no |
+| `TurtleEggTrampleEvent` (`.block`) | `TurtleEggBlock#destroyEgg`, once the break roll passed | eggs stay | no |
+| `SculkSensorActivateEvent` (`.block`) | `SculkSensorBlock#activate` (also calibrated sensors) | sensor stays inactive | `power` |
+| `SculkShriekEvent` (`.block`) | `SculkShriekerBlockEntity#shriek` | no shriek | no |
+| `WardenSummonEvent` (`.block`) | `SculkShriekerBlockEntity#trySummonWarden` at warning level 4 | no warden | no |
+| `SculkCatalystEvent` (`.block`) | `SculkCatalystBlockEntity.CatalystListener#handleGameEvent`, before the cursors are added | no sculk spreads | `charge` |
+| `TrialSpawnerSpawnEvent` (`.block`) | `TrialSpawner#spawnMob`, before the mob is added | mob not added | no |
+| `TrialSpawnerRewardEvent` (`.block`) | `TrialSpawner#ejectReward`, after the loot roll | nothing ejected | `items()` |
+| `TrialSpawnerOminousEvent` (`.block`) | `TrialSpawner#applyOminous` entry | stays normal | no |
+| `JukeboxPlayEvent` / `JukeboxStopEvent` (`.block`) | `JukeboxSongPlayer#play` / `#stop` | song does not start / no | no |
+| `RespawnAnchorChargeEvent` (`.block`) | `RespawnAnchorBlock#charge` entry (players and dispensers) | charge stays | no |
+| `RedstoneWirePowerEvent` (`.block`) | `DefaultRedstoneWireEvaluator#updatePowerStrength` and (batch 10) `ExperimentalRedstoneWireEvaluator#updatePowerStrength`, on the computed strength | dust keeps its power | `power` |
+| `DragonEggTeleportEvent` (`.block`) | `DragonEggBlock#teleport`, once a free spot was found | egg stays | no |
+| `BlockIgniteEvent` (`.block`) | `FlintAndSteelItem#useOn`, `FireChargeItem#useOn` (fire and lighting campfires, candles), `LavaFluid#randomTick`, `LightningBolt#spawnFire` | not lit | no |
+| `AnvilDamageEvent` (`.block`) | `AnvilMenu#onTake` (`USE`), `FallingBlockEntity#causeFallDamage` (`FALL`), after the 12 % or fall roll | anvil stays | `newState` (`null` breaks it) |
+| `FishingBiteEvent` (`.player`) | `FishingHook#catchingFish`, at the bite | fish swims off | no |
+| `FishingCatchEvent` (`.player`) | `FishingHook#retrieve`, after the loot roll | nothing caught | `items()` |
+| `FishingPullEvent` (`.player`) | `FishingHook#pullEntity` entry | entity not pulled | no |
+| `BucketFillEvent` (`.player`) | `BucketItem#use` and the dispenser's empty-bucket behavior, around `BucketPickup#pickupBlock` | nothing picked up | `result` |
+| `BucketEmptyEvent` (`.player`) | `BucketItem#emptyContents`, `SolidBucketItem#emptyContents` (players and dispensers) | nothing placed | no |
+| `ArrowPickupEvent` (`.player`) | `AbstractArrow#playerTouch`, for arrows and tridents the player may take | stays on the ground | no |
+| `PlayerRiptideEvent` (`.player`) | `TridentItem#releaseUsing`, before the launch | not launched | no |
+| `ElytraBoostEvent` (`.player`) | `FireworkRocketItem#use` while gliding | no boost, rocket kept | no |
+| `WorkstationResultEvent` (`.player`) | `LoomMenu`, `StonecutterMenu`, `CartographyTableMenu` result setup | result slot empty | `result` |
+| `LodestoneBindEvent` (`.player`) | `CompassItem#useOn` on a lodestone | compass unchanged | no |
+| `PlayerSpectateEvent` (`.player`) | `ServerPlayer#setCamera`, real changes only | camera stays | no |
+| `ResourcePackStatusEvent` (`.player`) | `ServerCommonPacketListenerImpl#handleResourcePackResponse`, on the server thread | no | no |
+| `AreaEffectCloudApplyEvent` (`.world`) | `AreaEffectCloud#serverTick`, per entity | that entity gets no effects this time | no |
+| `GolemBuildEvent` (`.world`) | `CarvedPumpkinBlock#trySpawnGolem` (snow, iron, copper golems), `WitherSkullBlock#checkSpawn` (wither) | blocks stay, nothing spawns | no |
+| `WanderingTraderSpawnEvent` (`.world`) | `WanderingTraderSpawner#spawn`, before the spawn | no trader | no |
+| `MapCreateEvent` (`.world`) | `MapItem` new, zoomed and locked map data, before it is stored | no | the data object |
+| `WorldBorderChangeEvent` (`.world`) | `WorldBorder#setCenter`, `#setSize`, `#lerpSizeBetween`, for a server level's border | border stays | no |
+| `StructureGenerateEvent` (`.world`) | `ChunkGenerator#tryGenerateStructure`, on world generation threads | structure does not start there | no |
+| `WorldClockChangeEvent` (`.world`) | `ServerClockManager#setTotalTicks`, `#addTicks`, `#moveToTimeMarker`, `#setPaused`, `#setRate` | clock stays | no |
+| `EndPortalCreateEvent` (`.world`) | `EnderEyeItem#useOn`, when the frame is complete | eye placed, no portal | no |
+| `EndGatewayTeleportEvent` (`.world`) | `EndGatewayBlock#getPortalDestination` exit | not teleported | no |
+| `DragonPhaseChangeEvent` (`.living`) | `EnderDragonPhaseManager#setPhase`, server only | phase stays | `phase` |
+| `WardenAngerEvent` (`.living`) | `Warden#increaseAngerAt` entry | anger stays | `amount` |
+| `RideableJumpEvent` (`.living`) | `handleStartJump` of horses, camels and nautiluses, server side | no rearing or dash on the server | no |
+| `GoatRamEvent` (`.living`) | `RamTarget#tick`, before the hit | ram ends without damage | no |
+| `ArmadilloScuteEvent` (`.living`) | `Armadillo#customServerAiStep` (`TIME`), `#brushOffScute` (`BRUSH`) | no scute | no |
+| `ArmadilloRollEvent` (`.living`) | `Armadillo#rollUp`, `#rollOut`, only when it changes | stays as it is | no |
+
+Notes:
+
+- `BlockWeatheringEvent`: `changeOverTime` is an interface method, so the hook
+  sits on each vanilla block's random tick and, while someone listens, runs the
+  same roll (`0.05688889`) and next-state lookup itself. A modded block that
+  calls `changeOverTime` from its own code is not covered.
+- `RedstoneWirePowerEvent` changes the strength vanilla compares with the
+  current power, so a kept power stops the update and its neighbor updates as
+  an unchanged power does. With the experimental redstone (batch 10) the whole
+  wire network is computed first: changing one wire's power does not change
+  what its neighbors were computed from in that update.
+- `StructureGenerateEvent` runs on world generation threads: listeners must be
+  thread safe and must not touch the level.
+- `BlockIgniteEvent` for lighting a campfire or candle fires at the block
+  change, so the flint and steel or fire charge is still used; placing fire is
+  checked where vanilla asks whether fire fits, so a canceled placement uses
+  nothing.
+- `WorldBorderChangeEvent` fires only for a border handed out by a server level
+  (`ServerLevel#getWorldBorder`), never for the client's copy.
+
+The server proof (`GameEventsMoreProof`) drives 47 of the 49 once canceled
+or changed and once not where vanilla's result can be checked (goat rams since
+batch 10, through the ram behavior itself). The wandering trader and resource
+pack answers need a player in the level or a connection; so do some paths of
+driven events (snow golem trails, lightning fire, falling anvils, zoomed and
+locked maps, camel and nautilus jumps). Those are covered by the
+mixin-applied check. Rolls vanilla makes with the random source it is given
+are forced with a source that always returns zero; rolls on the level's random
+are retried until they pass.
+
+### Beyond NeoForge (batch 10)
+
+Batch 10 adds 11 more (129 beyond NeoForge in all) and brings the
+experimental redstone to `RedstoneWirePowerEvent`.
+
+| Event | Fired from | Cancel | Changeable |
+|---|---|---|---|
+| `LightningCopperCleanEvent` (`.block`) | `LightningBolt#clearCopperOnLightningStrike` (the struck block, `struck()`) and `#randomStepCleaningCopper` (each step of the walk) | oxidation stays | `newState` |
+| `EnchantmentReplaceBlockEvent` (`.block`) | `ReplaceDisk#apply` (Frost Walker) and `ReplaceBlock#apply`, data-driven enchantment effects | block stays | `newState` |
+| `SculkSpreadEvent` (`.block`) | `SculkVeinBlock#attemptPlaceSculk` (`SCULK`), `SculkBlock#attemptUseCharge` (`GROWTH`), not during world generation | block stays (charge used) | `newState` |
+| `BundleChangeEvent` (`.player`) | `BundleItem#overrideStackedOnOther`, `#overrideOtherStackedOnMe` and dropping while using (`INSERT`, `REMOVE`) | bundle unchanged | no |
+| `ChiseledBookshelfEvent` (`.block`) | `ChiseledBookShelfBlock#addBook`, `#removeBook` | slot unchanged | no |
+| `BrushCompleteEvent` (`.block`) | `BrushableBlockEntity#brushingCompleted`, after the loot roll | nothing drops, block stays suspicious | `item` |
+| `DecoratedPotInsertEvent` (`.block`) | `DecoratedPotBlock#useItemOn`, before the item goes in | item stays in hand | no |
+| `DecoratedPotShatterEvent` (`.block`) | `DecoratedPotBlock#onProjectileHit`, before it cracks | pot stays whole | no |
+| `ResinSpreadEvent` (`.block`) | `CreakingHeartBlockEntity#spreadResin`, per resin clump | no resin there | `newState` |
+| `CreakingSpawnEvent` (`.world`) | `CreakingHeartBlockEntity#spawnProtector` entry | no creaking | no |
+| `MobItemTransportEvent` (`.living`) | `TransportItemsBetweenContainers#pickUpItems`, `#putDownItem` (copper golems) | nothing moves, the mob looks elsewhere | no |
+
+Notes:
+
+- `BundleChangeEvent` for `REMOVE` shows a copy of the stack that would come
+  out (the selected one, or the first), read from the bundle before vanilla
+  takes it.
+- `BrushCompleteEvent` rolls the block's loot table before it fires (vanilla
+  rolls it later in the same call, and a rolled table is not rolled again), so
+  `item()` is the real find.
+
+The server proof drives all 11 and the experimental redstone, which it runs
+through its own `ExperimentalRedstoneWireEvaluator` because the feature flag is
+off on the proof world.
+
+### Beyond NeoForge (batch 11)
+
+Batch 11 adds 5 more (134 beyond NeoForge in all), from the newest parts of the
+game: sniffers, wind charges, the mace, vaults and ominous trial spawners.
+
+| Event | Fired from | Cancel | Changeable |
+|---|---|---|---|
+| `SnifferDigEvent` (`.living`) | `Sniffer#dropSeed`, once per item the digging loot table gives | nothing pops out | `item` |
+| `WindChargeBurstEvent` (`.world`) | `AbstractWindCharge#explode`, from hitting an entity, a block, or bursting on its own (`THROWN`, `BREEZE`) | no burst, no knockback (the charge is used up) | `position` |
+| `MaceSmashEvent` (`.living`) | `MaceItem#getAttackDamageBonus`, when the fall adds damage (after Density) | no fall bonus | `bonus` |
+| `VaultKeyUseEvent` (`.block`) | `VaultBlockEntity.Server#tryInsertKey`, before the vault checks the item | vault ignores the item, key kept | `rewardAgain` |
+| `OminousItemSpawnEvent` (`.world`) | `OminousItemSpawner#spawnItem`, before the item drops or flies | nothing comes out (the spawner still goes) | `item` |
+
+Notes:
+
+- `VaultKeyUseEvent` says whether the item is the vault's key (`validKey()`)
+  and whether this vault already rewarded the player (`alreadyRewarded()`).
+  `setRewardAgain(true)` rewards a player again, for a vault that hands out
+  loot on every key, which NeoForge has no hook for.
+- `OminousItemSpawnEvent#projectile()` describes the original item; a
+  replacement item decides for itself whether it flies or drops.
+- `MaceSmashEvent` only fires when the smash gives a bonus and the hit comes
+  straight from a living attacker.
+
+The server proof drives all 5, each with a change and a cancel.
+
+### Beyond NeoForge (batch 12)
+
+Batch 12 adds 19 more (153 beyond NeoForge in all): dried ghasts, copper golem
+statues, shelves, spears, leashes, growing up, spawn variants and a handful of
+small block and mob behaviors.
+
+| Event | Fired from | Cancel | Changeable |
+|---|---|---|---|
+| `DriedGhastHydrationEvent` (`.block`) | `DriedGhastBlock#tickWaterlogged` (wetter) and `#tick` (drying out) | hydration stays | `newHydration` (0 to 3) |
+| `GhastlingHatchEvent` (`.world`) | `DriedGhastBlock#spawnGhastling` | no ghastling, block stays | no |
+| `CopperGolemStatueEvent` (`.living`) | `CopperGolem#turnToStatue` (`TO_STATUE`), `WeatheringCopperGolemStatueBlock#useItemOn` with an axe (`REVIVE`) | golem stays a golem, or statue stays a statue | no |
+| `ShelfSwapEvent` (`.block`) | `ShelfBlock#swapSingleItem` (`SINGLE`), `#swapHotbar` (`HOTBAR`) | nothing moves | no |
+| `SpearStabEvent` (`.living`) | `PiercingWeapon#attack` (`JAB`), `KineticWeapon#damageEntities` (`CHARGE`), before `LivingEntity#stabAttack` | not hit | `damage`, `dealsDamage`, `knockback`, `dismount` |
+| `EnchantmentImpulseEvent` (`.living`) | `ApplyEntityImpulse#apply` (Lunge and data-driven `apply_impulse` effects) | no push | `impulse` |
+| `EntityLeashEvent` (`.living`) | `Leashable#setLeashedTo` (`ATTACH`), `#dropLeash` (`DETACH`), from `#tickLeash` when pulled too far (`BREAK`); not on load | not tied, or the leash holds | no |
+| `BabyGrowUpEvent` (`.living`) | `AgeableMob#setAge`, crossing from baby to adult | stays a baby | no |
+| `AgeLockEvent` (`.living`) | `AgeableMob#setAgeLocked` (golden dandelion; tadpoles and axolotls too) | nothing changes, dandelion kept | no |
+| `MobVariantEvent` (`.living`) | `VariantUtils#selectVariantToSpawn` in `finalizeSpawn` of cows, pigs, chickens, wolves, cats, frogs, zombie nautiluses | default variant | `variant` |
+| `ProjectileDeflectEvent` (`.world`) | `Projectile#deflect` (breezes, players hitting it) | not deflected | no |
+| `ConduitActivateEvent` (`.block`) | `ConduitBlockEntity#serverTick`, when the frame check turns it on or off | stays as it was | no |
+| `ConduitEffectEvent` (`.block`) | `ConduitBlockEntity#applyEffects`, per player | that player gets nothing | `effect` |
+| `ConduitAttackEvent` (`.block`) | `ConduitBlockEntity#updateAndAttackTarget` | no damage | `damage` |
+| `InstrumentPlayEvent` (`.player`) | `InstrumentItem#use` (goat horns), on the server | no sound, no cooldown | no |
+| `CopperBulbToggleEvent` (`.block`) | `CopperBulbBlock#checkAndFlip`, on a rising signal | light stays (signal still recorded) | no |
+| `BigDripleafTiltEvent` (`.block`) | `BigDripleafBlock#setTiltAndScheduleTick`, `#resetTilt` | tilt stays | no |
+| `PandaSneezeEvent` (`.living`) | `Panda#afterSneeze`, on the server | no sound, no jumping pandas, no slime ball | no |
+| `MobEquipEvent` (`.living`) | `Equippable#equipOnTarget` (saddles, horse and wolf armor, llama carpets, happy ghast harnesses) | player keeps the item | no |
+
+Notes:
+
+- `MobVariantEvent#setVariant` takes a holder from the same registry as
+  `registry()`; `null` keeps the default.
+- `CopperGolemStatueEvent` for `REVIVE` has no golem yet (`golem()` is
+  `null`); for `TO_STATUE` there is no player.
+- A canceled `BabyGrowUpEvent` fires again as the baby keeps aging, so a
+  listener that keeps a baby small cancels every time.
+- A canceled spring-back in `BigDripleafTiltEvent` leaves the leaf tilted until
+  a redstone signal or another tilt resets it.
+- Happy ghast riders already go through `EntityMountEvent`, nautilus dashes
+  through `RideableJumpEvent` and nautilus taming through `AnimalTameEvent`.
+- `support/LeashEvents` keeps restores on load out of `EntityLeashEvent` and
+  tells snaps from untying.
+
+The server proof drives 18 of them with a change and a cancel, including the
+spear jab (the charge needs a moving rider and is covered by the mixin-applied
+check). `ConduitEffectEvent` needs a connected player and is covered by the
+mixin-applied check.
+
 ## Related
 
 - [Hook inventory](hook-inventory.md)

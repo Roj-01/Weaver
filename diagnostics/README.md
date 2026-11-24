@@ -13,7 +13,7 @@ and ranks likely mod candidates.
 ## Run
 
 ```powershell
-java -jar diagnostics/build/libs/diagnostics-2.3.2.jar <crash-report.txt> [options]
+java -jar diagnostics/build/libs/diagnostics-2.3.3.jar <crash-report.txt> [options]
 ```
 
 | Option | Meaning |

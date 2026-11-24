@@ -103,8 +103,20 @@ public final class LoaderAgent {
                     "client".equals(side) ? "true" : "false"));
             log.accept("[weaver] AGENT premain side=" + side + " modsDir=" + modsDir
                     + " integratedServer=" + integratedServer);
-            loader = ModLoader.discover(modsDir, side, log,
-                    ModPolicies.fromSystemProperties(), dataDir.resolve("jij"));
+            // a mod sync plan the previous run downloaded (after the player agreed) goes in first
+            net.weaver.core.sync.PendingSync.apply(modsDir, configDir, dataDir, log);
+            // a mod that crashed the last start is left out until its jar changes (safe mode)
+            java.util.Map<String, SafeMode.Skip> safeSkips = SafeMode.beforeDiscovery(dataDir, log);
+            Path safeData = dataDir;
+            ModLoader.safeModeSkip = safeSkips.isEmpty() ? null
+                    : (id, jar) -> SafeMode.skips(safeSkips, id, jar, safeData, log);
+            try {
+                loader = ModLoader.discover(modsDir, side, log,
+                        ModPolicies.fromSystemProperties(), dataDir.resolve("jij"));
+            } finally {
+                ModLoader.safeModeSkip = null;
+            }
+            LifecycleHooks.afterComplete(() -> SafeMode.bootComplete(safeData));
             if (net.weaver.core.watch.ModWatchService.isEnabled()) {
                 net.weaver.core.watch.ModWatchService.shared().start(modsDir, log);
             }
@@ -116,6 +128,11 @@ public final class LoaderAgent {
                             jar.metadata().compatibleVersions()))
                     .toList());
             net.weaver.api.network.ModFingerprints.install(Weaver.VERSION, fingerprints(loader.mods(), log));
+            java.util.Map<String, Path> jars = new java.util.LinkedHashMap<>();
+            for (ModJar jar : loader.mods()) {
+                jars.put(jar.metadata().id(), jar.path());
+            }
+            net.weaver.api.network.ModSyncFiles.install(modsDir, configDir, dataDir, jars);
             space = ClassSpace.create(instrumentation, side, loader.mods(), log);
             if (net.weaver.core.dev.HotSwapService.isEnabled()) {
                 // config files reload when edited, as everything else does in a dev run
@@ -170,15 +187,19 @@ public final class LoaderAgent {
 
             engine = MixinEngine.get();
             engine.side(side);
-            engine.setLoadedProbe(dotted -> {
-                for (Class<?> loaded : instrumentation.getAllLoadedClasses()) {
-                    if (loaded.getName().equals(dotted)) {
-                        return true;
-                    }
-                }
-                return false;
+            LoadedClassIndex loadedClasses = LoadedClassIndex.install(instrumentation);
+            engine.setLoadedProbe(loadedClasses::isLoaded);
+            MixinEngine trimmed = engine;
+            LifecycleHooks.afterComplete(() -> {
+                long freed = trimmed.resources().trim();
+                int names = loadedClasses.release(instrumentation);
+                log.accept("[weaver] AFTER BOOT trimmed class-cache-bytes=" + freed + " recorded-names=" + names
+                        + " transform_ms_total=" + String.format(java.util.Locale.ROOT, "%.1f", trimmed.transformMsTotal())
+                        + " mixin-cache=" + trimmed.transformCacheStats());
             });
             engine.boot(space.gameLoader());
+            engine.enableTransformCache(dataDir.resolve("cache").resolve("mixin"),
+                    transformCacheSalt(side, net.weaver.api.network.ModFingerprints.all()));
             if ("client".equals(side)) {
                 installClientFeatureMixins(space.gameLoader(), log);
             }
@@ -203,6 +224,12 @@ public final class LoaderAgent {
                     WeaverApi.GAME_VERSION);
             log.accept("[weaver] " + versions.message());
             installGameEventFactory(space.gameLoader(), log);
+            try {
+                Class.forName("net.weaver.api.game.command.WeaverCommands", true, space.gameLoader())
+                        .getMethod("install").invoke(null);
+            } catch (ReflectiveOperationException | LinkageError unavailable) {
+                log.accept("[weaver] WEAVER COMMANDS unavailable reason=" + unavailable);
+            }
             NetworkBridgeInstall.activate(space.gameLoader(), networkBridgeArmed,
                     advertisedMods(loader.mods(), log), log);
             ModPacksInstall.install(space.gameLoader(), loader.mods(), log);
@@ -215,6 +242,8 @@ public final class LoaderAgent {
             engine.emitIndex();
             engine.emitStats();
             ClassLoadAudit.log(instrumentation, log, "after-all-transformers");
+            log.accept("[weaver] LOADED CLASS INDEX questions=" + loadedClasses.questions()
+                    + " scans=" + loadedClasses.scans());
             log.accept("[weaver] AGENT READY side=" + side + " mods=" + loader.mods().size()
                     + " configs=" + configs + " class-space=" + (space.shared() ? "shared" : "system"));
         } catch (ModPolicyException failure) {
@@ -512,6 +541,31 @@ public final class LoaderAgent {
     }
 
     /** The SHA-256 of each mod jar, by mod id; a jar that cannot be read is left out and logged. */
+    /**
+     * Everything outside the armed configs that can change a woven class: this loader build, the
+     * Mixin, MixinExtras and ASM jars, the side, the Java version and every mod jar.
+     */
+    static String transformCacheSalt(String side, java.util.Map<String, String> mods) {
+        StringBuilder salt = new StringBuilder("weaver=").append(Weaver.VERSION)
+                .append(" side=").append(side)
+                .append(" java=").append(Runtime.version().feature());
+        for (String probe : new String[] {"net.weaver.core.LoaderAgent", "org.spongepowered.asm.mixin.Mixins",
+                "com.llamalad7.mixinextras.MixinExtrasBootstrap", "org.objectweb.asm.ClassReader"}) {
+            salt.append(' ').append(probe).append('=');
+            try {
+                java.security.CodeSource source = Class.forName(probe, false, LoaderAgent.class.getClassLoader())
+                        .getProtectionDomain().getCodeSource();
+                Path jar = Path.of(source.getLocation().toURI());
+                salt.append(jar.getFileName()).append(':').append(java.nio.file.Files.size(jar)).append(':')
+                        .append(java.nio.file.Files.getLastModifiedTime(jar).toMillis());
+            } catch (Exception | LinkageError unknown) {
+                salt.append("absent");
+            }
+        }
+        new java.util.TreeMap<>(mods).forEach((id, sha) -> salt.append(" mod:").append(id).append('=').append(sha));
+        return salt.toString();
+    }
+
     static java.util.Map<String, String> fingerprints(List<ModJar> mods, java.util.function.Consumer<String> log) {
         java.util.Map<String, String> sha = new java.util.LinkedHashMap<>();
         for (ModJar mod : mods) {

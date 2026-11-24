@@ -1,9 +1,24 @@
 name: CI
 
-# Builds and tests Weaver without Minecraft game files, which cannot be
-# redistributed. This is gate step B (no-game build) plus the standalone
-# Gradle plugin build, on Linux and Windows. The game proofs (steps H-L of
-# tools/verify-ci.ps1) still need a local work/game-26.3 and run on a dev machine.
+# Three layers:
+#
+# 1. build (every push, no game files): the no-game build and every unit test,
+#    plus the standalone Gradle plugin, on Linux, Windows and macOS, each on its
+#    own GitHub-hosted machine.
+# 2. game-proof (opt-in): downloads Minecraft 26.3 from Mojang on the runner (it
+#    is never stored in the repository or the cache of a fork) and runs the real
+#    game:
+#    - Linux: the server proof, then the two-process multiplayer test with real
+#      clients under Xvfb and Mesa, including mod sync.
+#    - Windows: the server proof.
+#    Running the server means accepting the Minecraft EULA
+#    (https://aka.ms/MinecraftEULA), so these jobs run only when the repository
+#    owner sets the variable WEAVER_ACCEPT_MINECRAFT_EULA to "true" (Settings >
+#    Secrets and variables > Actions > Variables).
+# 3. gpu (opt-in): the same client tests on self-hosted machines with real
+#    graphics cards. Hosted runners have none. Set WEAVER_GPU_RUNNERS to a JSON
+#    list of runner label sets, for example
+#    [["self-hosted","linux","nvidia"],["self-hosted","windows","amd"]].
 
 on:
   push:
@@ -25,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
 
@@ -58,6 +73,15 @@ jobs:
           set -o pipefail
           ./gradlew -p tools/gradle-plugin build --console=plain 2>&1 | tee plugin.gradle.log
 
+      - name: Check the shell scripts parse
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          for script in tools/launcher/launch.sh tools/fetch-game/*.sh examples/proof/*.sh examples/multiplayer/*.sh \
+              examples/bench/*.sh; do
+            [ -f "$script" ] && bash -n "$script"
+          done
+
       - name: Annotate failures
         if: failure()
         shell: bash
@@ -72,3 +96,152 @@ jobs:
             **/build/reports/tests/
             **/build/test-results/
           retention-days: 7
+
+  game-proof-linux:
+    name: game proof (linux, real server and clients)
+    needs: build
+    if: vars.WEAVER_ACCEPT_MINECRAFT_EULA == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '26'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install a virtual display and software OpenGL
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb libgl1-mesa-dri libegl1 libegl-mesa0 libgles2 mesa-utils
+
+      - name: Download Minecraft 26.3 from Mojang
+        run: |
+          chmod +x gradlew
+          bash tools/fetch-game/fetch-game.sh --only meta,logging,client,libs,natives
+          bash tools/fetch-game/fetch-server.sh
+
+      - name: Accept the Minecraft EULA (the repository owner opted in)
+        run: echo "eula=true" > work/server-26.3/eula.txt
+
+      - name: Build with the game
+        run: ./gradlew build :core:agentJar --console=plain
+
+      - name: Server proof
+        run: |
+          bash examples/proof/build.sh
+          bash examples/proof/run-server.sh
+
+      - name: Multiplayer and mod sync (two processes, real clients)
+        run: |
+          bash examples/multiplayer/build.sh
+          bash examples/multiplayer/run.sh
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-proof-linux-logs
+          path: |
+            examples/proof/out/logs/
+            examples/multiplayer/out/logs/
+          retention-days: 14
+
+  game-proof-windows:
+    name: game proof (windows, real server)
+    needs: build
+    if: vars.WEAVER_ACCEPT_MINECRAFT_EULA == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '26'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Download Minecraft 26.3 from Mojang
+        shell: bash
+        run: bash tools/fetch-game/fetch-game.sh --only meta,logging,client,libs,natives
+
+      - name: Download the server
+        shell: pwsh
+        run: ./tools/fetch-game/fetch-server.ps1
+
+      - name: Accept the Minecraft EULA (the repository owner opted in)
+        shell: pwsh
+        run: Set-Content -Path work/server-26.3/eula.txt -Value "eula=true"
+
+      - name: Build with the game
+        shell: bash
+        run: ./gradlew build :core:agentJar --console=plain
+
+      - name: Server proof
+        shell: pwsh
+        run: |
+          ./examples/proof/build.ps1
+          ./examples/proof/run-server.ps1
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-proof-windows-logs
+          path: examples/proof/out/logs/
+          retention-days: 14
+
+  gpu:
+    name: gpu (${{ join(matrix.runner, ' ') }})
+    needs: build
+    if: vars.WEAVER_ACCEPT_MINECRAFT_EULA == 'true' && vars.WEAVER_GPU_RUNNERS != ''
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: ${{ fromJSON(vars.WEAVER_GPU_RUNNERS || '[["self-hosted","gpu"]]') }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '26'
+
+      - name: Download Minecraft 26.3 from Mojang
+        shell: bash
+        run: |
+          bash tools/fetch-game/fetch-game.sh --only meta,logging,client,libs,natives
+          if [ "$RUNNER_OS" = Windows ]; then pwsh ./tools/fetch-game/fetch-server.ps1; else bash tools/fetch-game/fetch-server.sh; fi
+          echo "eula=true" > work/server-26.3/eula.txt
+
+      - name: Build with the game
+        shell: bash
+        run: |
+          chmod +x gradlew || true
+          ./gradlew build :core:agentJar --console=plain
+
+      - name: Multiplayer and mod sync on the real graphics card
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            pwsh ./examples/multiplayer/build.ps1
+            pwsh ./examples/multiplayer/run.ps1
+          else
+            bash examples/multiplayer/build.sh
+            bash examples/multiplayer/run.sh
+          fi
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpu-logs-${{ join(matrix.runner, '-') }}
+          path: examples/multiplayer/out/logs/
+          retention-days: 14

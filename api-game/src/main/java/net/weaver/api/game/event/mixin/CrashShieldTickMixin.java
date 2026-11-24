@@ -18,6 +18,24 @@ public abstract class CrashShieldTickMixin {
     @WrapOperation(method = "guardEntityTick(Ljava/util/function/Consumer;Lnet/minecraft/world/entity/Entity;)V",
             at = @At(value = "INVOKE", target = "Ljava/util/function/Consumer;accept(Ljava/lang/Object;)V"))
     private void weaver$guardEntity(Consumer<Object> tick, Object value, Operation<Void> original) {
+        if (net.weaver.api.profile.ModProfiler.active && value instanceof Entity profiled) {
+            long nested = net.weaver.api.profile.ModProfiler.nested();
+            long started = System.nanoTime();
+            try {
+                weaver$guardEntityTick(tick, value, original);
+            } finally {
+                net.weaver.api.profile.ModProfiler.add(
+                        profiled.getType().builtInRegistryHolder().key().identifier().getNamespace(),
+                        net.weaver.api.profile.ModProfiler.ENTITIES, System.nanoTime() - started
+                                - (net.weaver.api.profile.ModProfiler.nested() - nested));
+            }
+            return;
+        }
+        weaver$guardEntityTick(tick, value, original);
+    }
+
+    @org.spongepowered.asm.mixin.Unique
+    private static void weaver$guardEntityTick(Consumer<Object> tick, Object value, Operation<Void> original) {
         if (!CrashShield.ENABLED) {
             original.call(tick, value);
             return;

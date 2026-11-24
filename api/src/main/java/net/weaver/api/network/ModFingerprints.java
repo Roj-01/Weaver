@@ -32,7 +32,13 @@ public final class ModFingerprints
         return sha256ById.get(modId);
     }
 
-    /** The loader build version, such as {@code 2.3.2}; empty before boot. */
+    /** Every known fingerprint, by mod id. */
+    public static Map<String, String> all()
+    {
+        return sha256ById;
+    }
+
+    /** The loader build version, such as {@code 2.3.3}; empty before boot. */
     public static String loaderVersion()
     {
         return loaderVersion;
